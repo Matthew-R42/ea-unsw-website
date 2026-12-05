@@ -1953,8 +1953,10 @@ header.site-head .brand-text b, header.site-head.light .brand-text b, :root[data
 
 /* 19 Nov: hovering the navbar lightbulb no longer tilts it; it rises a little and "switches on" (bright yellow with a soft glow, straight on, no flicker) */
 header.site-head .brand .bulb { transition: color .25s ease, filter .35s ease, transform .3s ease; }
+/* 5 Dec: real EA bulb sits 2px higher so it lines up with the middle of the "Effective Altruism / UNSW" text */
+header.site-head .brand .bulb { transform: translateY(-2px); }
 header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb {
-  transform: translateY(-3px) !important;
+  transform: translateY(-5px) !important;
   color: #ffd21f !important;
   filter: drop-shadow(0 0 5px rgba(255, 190, 0, .95)) drop-shadow(0 0 14px rgba(255, 190, 0, .6));
 }
@@ -1963,7 +1965,9 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 }
 
 /* 19 Nov: the footer bulb has no hover effect at all */
-.foot .brand:hover .bulb, .foot .brand:focus-visible .bulb { transform: none; color: var(--ink); filter: none; animation: none; }
+.foot .brand:hover .bulb, .foot .brand:focus-visible .bulb { transform: translateY(-1.5px); color: var(--ink); filter: none; animation: none; }
+/* 5 Dec: footer bulb raised to match the navbar one (scaled to its smaller size), so it lines up with the middle of the text */
+.foot .brand .bulb { transform: translateY(-1.5px); }
 
 /* 19 Nov: "Come to our events" and the event list are one section */
 .can-events { margin-top: 36px; }
