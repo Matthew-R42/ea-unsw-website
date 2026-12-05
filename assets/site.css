@@ -16,7 +16,7 @@
   --sun: #ffda1f;
   --sun-deep: #f0b51f;
   --mist: #d6d6d3;
-  --display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --display: "Merriweather", Georgia, "Times New Roman", serif;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --hand: "Shantell Sans", "Comic Sans MS", "Segoe Print", cursive;
@@ -31,7 +31,7 @@
 html { background: var(--night); scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; }
 img, svg { max-width: 100%; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.04; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.015em; line-height: 1.14; margin: 0; text-wrap: balance; }
 p { margin: 0; }
 a { color: var(--teal-strong); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 a:hover { color: var(--deep); }
@@ -2131,7 +2131,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 .pp-text .role { font-weight: 600; color: #b88a00; }
 :root[data-theme="dark"] .pp-text .role { color: var(--sun); }
 .pp-text .study { color: var(--ink-soft); }
-/* 23 Nov: pop-up labels in the headline font (Bricolage Grotesque), "Why I joined" answer as a Newsreader italic quote */
+/* 23 Nov: pop-up labels in the headline font (Merriweather), "Why I joined" answer as a Newsreader italic quote */
 .pp-more { gap: 6px; }
 .pp-more .hand { font: 700 13px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); margin-top: 14px; }
 .pp-more .hand:first-child { margin-top: 0; }
