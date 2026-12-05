@@ -106,6 +106,8 @@ a:hover { color: var(--deep); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 84px 96px; }
 .hero h1 { color: #fff; font-size: clamp(46px, 7.2vw, 98px); font-weight: 800; line-height: .96; margin: 22px 0 26px; }
+/* 6 Dec: home hero headline stays in the old headline font (rest of the titles are Merriweather) */
+.hero h1 { font-family: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.025em; }
 .hero h1 .em { color: var(--sun); position: relative; display: inline-block; font-weight: 500; }
 .hero h1 .squiggle { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 104%; height: .22em; overflow: visible; }
 .hero h1 .squiggle path { fill: none; stroke: var(--sun); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1s .9s ease forwards; }
