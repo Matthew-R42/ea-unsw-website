@@ -2335,6 +2335,6 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 .causes-more { margin: 28px auto 0; font-weight: 700; }
 .causes-more a { color: var(--ink); }
 /* 8 Dec: What is EA: the "pressing problems" title sits on one line (it wraps on narrow screens) */
-@media (min-width: 761px) { #causes .upcoming-head h2 { max-width: none; white-space: nowrap; font-size: min(3.5vw, 44px); } }
+@media (min-width: 761px) { #causes .upcoming-head h2 { max-width: none; white-space: nowrap; font-size: clamp(32px, 4.2vw, 50px); } }
 /* the italic "are" must flow as ordinary text, not as a separate flex item */
 #causes .upcoming-head h2 { display: block; }
