@@ -2384,3 +2384,15 @@ a.lens-ex b { text-align: center; }
 #prioritise a.lens-ex img.art { margin-left: 12px; }
 #prioritise a.lens-ex { column-gap: 24px; }
 @media (max-width: 760px) { #prioritise a.lens-ex img.art { margin-left: 6px; } #prioritise a.lens-ex { column-gap: 14px; } }
+/* 8 Dec: more whitespace in the prioritising section */
+#prioritise .upcoming-head h2 { margin-bottom: 48px; }
+#prioritise .lens-sub { margin-bottom: 10px; }
+#prioritise .lens-tap { margin-bottom: 28px; }
+#prioritise .lens-say { margin: 28px 0; line-height: 1.7; }
+@media (min-width: 981px) {
+  #prioritise .toggles { margin-top: 0; }
+  #prioritise a.lens-ex { margin-top: 0; }
+  #prioritise .lens-figure svg { margin-top: 24px; }
+  #prioritise .itn-more { margin-top: 84px; }
+  #prioritise .itn-say { padding-top: 44px; }
+}
