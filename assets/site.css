@@ -2491,3 +2491,7 @@ a.lens-ex b { text-align: center; }
 .more-card { border: 0; border-radius: 0; background: none; overflow: visible; }
 .more-card img { border-radius: var(--radius); }
 @media (min-width: 701px) { .more-card { padding-right: 0; } }
+/* 8 Dec: no button; the sentence itself is the link */
+.more-card p a { color: inherit; text-underline-offset: 3px; }
+@media (min-width: 701px) { .more-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "text"; max-width: 880px; } }
+@media (max-width: 700px) { .more-card { grid-template-areas: "img" "title" "text"; } }
