@@ -2344,3 +2344,5 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 @media (min-width: 600px) { #prioritise .upcoming-head h2 { max-width: none; white-space: nowrap; font-size: min(3.8vw, 50px); } }
 .itn-note { max-width: 34em; margin: 36px auto 0; text-align: center; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.5; color: var(--ink); text-wrap: balance; }
 .itn-note a { color: inherit; }
+/* 8 Dec: the ITN note sits on one line on wide screens (it wraps where one line would be too small to read) */
+@media (min-width: 1000px) { .itn-note { max-width: none; width: max-content; margin-inline: 0; margin-left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: min(1.3vw, 18px); } }
