@@ -2312,7 +2312,7 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 /* 8 Dec: What is EA: the example's intro line is upright, not italic */
 .ex-band .together.ex-lead { font-style: normal; }
 /* 8 Dec: What is EA: the paragraph under "Which one would you choose?" is ordinary body text, justified, as wide as the two charity columns */
-.choose-text { max-width: 1080px; margin: 0 auto 24px; text-align: justify; text-align-last: center; hyphens: auto; text-wrap: pretty; }
+.choose-text { max-width: 1080px; margin: 0 auto 24px; text-align: justify; text-align-last: center; hyphens: manual; text-wrap: pretty; }
 
 /* 8 Dec: footer on phones (when logo, copyright and Arc can't share a line): EA logo left, Arc right, copyright underneath */
 @media (max-width: 600px) {
