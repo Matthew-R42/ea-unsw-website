@@ -2400,3 +2400,6 @@ a.lens-ex b { text-align: center; }
 @media (min-width: 981px) { #prioritise .itn-say { padding-top: 24px; margin-bottom: -5px; } }
 .itn-more b { font-weight: inherit; text-decoration: none; }
 #prioritise .toggles { margin-bottom: 0; } #prioritise .lens-say { margin-top: 12px; }
+/* 8 Dec: question buttons: white when ticked, faded and dashed when not (no yellow) */
+#prioritise .toggle[aria-pressed="true"], #prioritise .toggle[aria-pressed="true"]:hover { background: #fff; color: #111; border: 2px solid #111; }
+#prioritise .toggle[aria-pressed="false"], #prioritise .toggle[aria-pressed="false"]:hover { background: transparent; color: var(--ink-soft); border: 2px dashed var(--ink-soft); }
