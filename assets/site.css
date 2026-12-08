@@ -2405,3 +2405,5 @@ a.lens-ex b { text-align: center; }
 #prioritise .toggle[aria-pressed="false"], #prioritise .toggle[aria-pressed="false"]:hover { background: transparent; color: var(--ink-soft); border: 2px dashed var(--ink-soft); }
 /* 8 Dec: ITN paragraph centred against the formula box again */
 @media (min-width: 981px) { #prioritise .itn-say { padding-top: 10px; margin-bottom: 28px; } }
+/* 8 Dec: circles higher; the formula box below stays where it is */
+@media (min-width: 981px) { #prioritise .lens-figure svg { position: relative; top: -32px; } }
