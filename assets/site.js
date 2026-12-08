@@ -205,7 +205,7 @@
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         ctx.globalAlpha = p.free ? p.a : 0.95;
-        ctx.fillStyle = p.free ? '#a9dfe6' : (p.heart ? '#ffffff' : '#ffda1f');
+        ctx.fillStyle = p.free ? '#a9dfe6' : (p.heart ? '#ffda1f' : '#ffffff');
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);
         ctx.fill();
