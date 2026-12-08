@@ -2469,3 +2469,5 @@ a.lens-ex b { text-align: center; }
 .more-btn { flex: none; padding: 12px 22px; border: 2px solid #111; border-radius: 999px; background: var(--sun); color: #111; font-weight: 700; text-decoration: none; }
 .more-btn:hover, .more-btn:focus-visible { color: #111; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) { .more-card { flex-direction: column; text-align: center; padding: 24px 20px; } }
+/* 8 Dec: What is EA, light mode: blue only at the top, yellow only at the bottom; everything between is plain */
+:root:not([data-theme="dark"]) #principles, :root:not([data-theme="dark"]) #prioritise, :root:not([data-theme="dark"]) #causes, :root:not([data-theme="dark"]) #more { background: var(--paper); }
