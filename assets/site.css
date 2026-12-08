@@ -2440,3 +2440,20 @@ a.lens-ex b { text-align: center; }
 .pr-lead { max-width: 760px; text-align: left; margin-bottom: 12px; }
 /* 8 Dec: principles intro larger, so it fills its three lines */
 @media (min-width: 981px) { .pr-lead { font-size: 19.6px; } }
+/* 8 Dec: cause areas as three coloured cards (video, tag, statement, one link), after effectivealtruism.org and EA Australia */
+.area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.area { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); color: #fff; }
+.area-health { background: #8f1d2c; }
+.area-animals { background: #1f3fae; }
+.area-risks { background: #a94a06; }
+.area .yt { border: 0; border-radius: 0; }
+.area .yt .play { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: #111; }
+.area .yt .play::after { border-left: 18px solid #111; border-top-width: 11px; border-bottom-width: 11px; }
+.area-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 24px; }
+.area .area-tag { align-self: flex-start; margin: 0; padding: 4px 12px; border: 1.5px solid rgba(255,255,255,.75); border-radius: 999px; font-size: 13.5px; color: #fff; }
+.area h3 { margin: 0; color: #fff; font-size: clamp(22px, 2.1vw, 26px); line-height: 1.25; text-wrap: balance; }
+.area .area-body p { color: #fff; }
+.area p:not(.area-tag) { margin: 0; opacity: .88; font-size: 16px; line-height: 1.55; }
+.area a { margin-top: auto; padding-top: 8px; align-self: flex-start; color: #fff; font-weight: 700; text-underline-offset: 4px; }
+.area a:hover, .area a:focus-visible { color: #fff; }
+@media (max-width: 900px) { .area-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
