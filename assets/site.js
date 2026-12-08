@@ -152,8 +152,8 @@
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var bw = ar.width, bh = ar.height, bx = ar.left - hr.left, by = ar.top - hr.top;
-      /* 8 Dec: bulb 1.15x bigger (may spill past the art box into the hero, which the canvas covers) */
-      var scale = Math.min(bw / 17, bh / 26.5) * 0.9 * 1.15;
+      /* 8 Dec: bulb 1.25x bigger (may spill past the art box into the hero, which the canvas covers) */
+      var scale = Math.min(bw / 17, bh / 26.5) * 0.9 * (W < 700 ? 1.15 : 1.25);   /* phones: no room for more */
       var ox = bx + (bw - 15.28 * scale) / 2, oy = by + (bh - 24 * scale) / 2;
       var old = parts;
       parts = [];
