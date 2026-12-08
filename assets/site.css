@@ -2571,3 +2571,8 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
   .pg-head h2 { display: inline; }
   .pg-head span { display: inline; margin-left: 10px; }
 }
+/* trial: details in each box, and each week's events scroll sideways */
+.ev-date.pg-when { display: block; line-height: 1.6; }
+.pg-body .ev-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; scrollbar-width: thin; }
+.pg-body .ev-row > .ev-box { flex: 0 0 360px; scroll-snap-align: start; }
+@media (max-width: 700px) { .pg-body .ev-row > .ev-box { flex-basis: 74%; } }
