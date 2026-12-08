@@ -2298,3 +2298,7 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 
 /* 5 Dec: P.S. about FredSoc */
 .ps-note { margin: 30px auto 0; font-size: 1.05rem; font-style: italic; }
+
+/* 8 Dec: What is EA: the hero's wave takes the example band's colour, so the two join with no pale line between */
+.page-hero:has(+ .ea-band) .edge path { fill: #e3f3f5; }
+:root[data-theme="dark"] .page-hero:has(+ .ea-band) .edge path { fill: #0d262c; }
