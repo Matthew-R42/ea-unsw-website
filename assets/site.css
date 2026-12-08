@@ -2354,3 +2354,5 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 .pp-card > span > span { text-decoration: underline; text-underline-offset: 3px; }
 .pp-card:hover, .pp-card:focus-visible { box-shadow: 6px 6px 0 var(--ink); }
 @media (max-width: 600px) { .pp-card { grid-template-columns: 1fr; } .pp-card img { height: 160px; } }
+/* 8 Dec: "Three questions" centred under the section title */
+#prioritise .lens-sub { text-align: center; margin: -16px auto 28px; }
