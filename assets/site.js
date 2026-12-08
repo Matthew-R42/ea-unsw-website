@@ -302,6 +302,7 @@
         $$('.m-' + id.slice(5), fig).forEach(function (m) { m.classList.toggle('off', off); });
       });
       fig.classList.toggle('all', key === '111');
+      fig.setAttribute('data-n', key.split('1').length - 1);   /* how many are ticked */
       say.innerHTML = LINES[key];   /* fixed text above, with a few words in italics */
       $$('.lens-ex').forEach(function (ex) { ex.hidden = ex.getAttribute('data-key') !== key; });
     }
