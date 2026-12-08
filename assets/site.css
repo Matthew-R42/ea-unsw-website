@@ -2372,3 +2372,9 @@ a.lens-ex b { text-align: center; }
 #prioritise a.lens-ex { margin-top: 24px; }
 #prioritise .lens-figure svg { display: block; width: 370px; max-width: 100%; margin: 0 auto; }
 .itn-more { margin-top: 24px; }
+/* 8 Dec: ITN sentence is four lines, its last line level with the bottom of the read-more box */
+@media (min-width: 981px) {
+  #prioritise .lens { align-items: stretch; }
+  #prioritise .lens > div:first-child { display: flex; flex-direction: column; }
+  #prioritise .itn-say { margin-top: auto; padding-top: 20px; margin-bottom: -5px; font-size: 21px; line-height: 1.5; max-width: 430px; }
+}
