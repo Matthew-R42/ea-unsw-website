@@ -2355,20 +2355,13 @@ a.lens-ex b { text-align: center; }
 #prioritise .upcoming-head { margin-bottom: 0; }
 #prioritise .upcoming-head h2 { margin-bottom: 12px; }
 #prioritise .lens { align-items: start; }
-.itn-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; margin-top: 40px; }
-.itn-foot p { margin: 0; font-size: 19px; line-height: 1.55; color: var(--ink); }
-.itn-foot p a { color: inherit; font-weight: 700; }
-.itn-foot img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; }
-@media (max-width: 760px) { .itn-foot { grid-template-columns: 1fr; gap: 20px; } }
 #prioritise .upcoming-head h2 { margin-bottom: 24px; }
-.itn-foot img { max-width: 360px; margin: 0 auto; }
-/* 8 Dec: only the diagram is boxed, with its link underneath */
-.itn-foot figure { margin: 0 auto; width: 100%; max-width: 396px; text-align: center; }
-.itn-box { display: block; padding: 16px; border: 2px solid var(--ink); border-radius: var(--radius); background: #fff; }
-.itn-foot figcaption { margin-top: 10px; font-size: 16px; color: var(--ink); }
-.itn-foot figcaption a { color: inherit; font-weight: 700; }
 /* 8 Dec: the example card and diagram box stay put on hover */
-#prioritise a.lens-ex:hover, #prioritise a.lens-ex:focus-visible, #prioritise .itn-box:hover, #prioritise .itn-box:focus-visible { transform: none; box-shadow: none; }
-/* 8 Dec: close the gap under the problem card: footnote text starts right below it */
-.itn-foot { margin-top: 20px; align-items: start; }
-@media (min-width: 981px) { .itn-foot p { margin-top: -34px; } }
+#prioritise a.lens-ex:hover, #prioritise a.lens-ex:focus-visible { transform: none; box-shadow: none; }
+/* 8 Dec: graphic "read more" box under the problem card; the ITN sentence sits under the circles */
+.itn-more { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 16px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; color: #111; text-decoration: none; }
+.itn-more img { display: block; width: 100%; height: auto; }
+.itn-more span { font-size: 18px; line-height: 1.4; text-align: center; }
+.itn-more b { text-decoration: underline; text-underline-offset: 3px; }
+.itn-say { margin: 8px auto 0; max-width: 30em; text-align: center; font-size: 18px; line-height: 1.55; color: var(--ink); text-wrap: balance; }
+@media (max-width: 480px) { .itn-more { grid-template-columns: 120px minmax(0, 1fr); gap: 12px; } .itn-more span { font-size: 16px; } }
