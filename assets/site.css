@@ -2633,3 +2633,4 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 @media (max-width: 960px) { .past-grid li { flex-basis: calc((100% - 16px) / 2); } }
 @media (max-width: 520px) { .past-grid li { flex-basis: 100%; } }
 .foot-legal a[href="code-of-conduct.html"] { white-space: nowrap; }
+.kind-heart { animation: none; }   /* 8 Dec: moved by site.js, with gravity */

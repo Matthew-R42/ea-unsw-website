@@ -425,6 +425,17 @@
       var s = doc.createElement('span'); s.className = 'kl'; s.textContent = ch; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); k.appendChild(s);
     });
     k.setAttribute('tabindex', '0'); k.setAttribute('role', 'button');
+    /* each heart is thrown (vx, vy in px/s) and then pulled down by gravity, fading as it falls */
+    function fall(h, vx, vy, spin) {
+      if (!h.animate) return;
+      var T = 0.75, G = 1500, frames = [];
+      for (var f = 0; f <= 15; f++) {
+        var t = T * f / 15;
+        frames.push({ offset: f / 15, opacity: f < 9 ? 1 : (15 - f) / 6,
+          transform: 'translate(' + (vx * t).toFixed(1) + 'px,' + (vy * t + G * t * t / 2).toFixed(1) + 'px) rotate(' + (spin * t).toFixed(0) + 'deg)' });
+      }
+      h.animate(frames, { duration: T * 1000, easing: 'linear', fill: 'forwards' });
+    }
     function spread(e) {
       if (calm) return;
       k.classList.remove('hug'); void k.offsetWidth; k.classList.add('hug');
@@ -437,11 +448,8 @@
         var a = turn + i / n * Math.PI * 2, d = 55 + Math.random() * 35, h = doc.createElement('span');
         h.className = 'kind-heart'; h.style.left = ox; h.style.top = oy;
         h.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 C3 12 1 8 3 5 C5 2 9 3 10 6 C11 3 15 2 17 5 C19 8 17 12 10 17 Z" fill="#ffda1f"/></svg>';
-        h.style.setProperty('--tx', (Math.cos(a) * d * 1.3).toFixed(1) + 'px');
-        h.style.setProperty('--ty', (Math.sin(a) * d).toFixed(1) + 'px');
-        h.style.setProperty('--r', (Math.random() * 80 - 40).toFixed(0) + 'deg');
-        h.style.animationDelay = (Math.random() * 40).toFixed(0) + 'ms';
         k.appendChild(h); parts.push(h);
+        fall(h, Math.cos(a) * d * 3.6, Math.sin(a) * d * 3 - 260, Math.random() * 500 - 250);
       }
       parts.forEach(function (p) {
         var gone = function () { if (p.parentNode) p.remove(); };
