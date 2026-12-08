@@ -2365,7 +2365,6 @@ a.lens-ex b { text-align: center; }
 .itn-more b { text-decoration: underline; text-underline-offset: 3px; }
 .itn-say { margin: 8px auto 0; max-width: 30em; text-align: center; font-size: 18px; line-height: 1.55; color: var(--ink); text-wrap: balance; }
 @media (max-width: 480px) { .itn-more { grid-template-columns: 120px minmax(0, 1fr); gap: 12px; } .itn-more span { font-size: 16px; } }
-/* 8 Dec: text left, picture right inside the read-more box */
-.itn-more { grid-template-columns: minmax(0, 1fr) 190px; }
-.itn-more img { order: 2; }
-@media (max-width: 480px) { .itn-more { grid-template-columns: minmax(0, 1fr) 120px; } }
+/* 8 Dec: ITN sentence under the problem card (left), read-more box under the circles (right) */
+.itn-say { margin: 20px 0 0; max-width: none; text-align: left; text-wrap: wrap; }
+.itn-more { max-width: 440px; margin: 8px auto 0; }
