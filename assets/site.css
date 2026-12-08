@@ -2538,7 +2538,7 @@ p.coc-callout.wrap { margin-block: 0; font-size: clamp(21px, 2.4vw, 30px); text-
 /* one underline under the words and the heart (text-decoration skips over the svg, so it is drawn as a line) */
 p.coc-callout.wrap a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 94% / 100% 2px no-repeat; }
 /* 8 Dec: text tucked up into the wave so the section is slimmer still */
-.coc-top { position: relative; z-index: 2; margin-top: -18px; padding: 0 0 6px; }
+.coc-top { position: relative; z-index: 2; margin-top: -11px; padding: 0 0 6px; }
 p.coc-callout.wrap { text-align: left; }
 p.coc-callout.wrap { max-width: var(--wrap); margin-inline: auto; }
 p.coc-callout.wrap { padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); }
