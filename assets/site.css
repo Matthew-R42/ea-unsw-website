@@ -2591,3 +2591,10 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
   .pg-body .ev-car-btn.prev { left: -8px; }
   .pg-body .ev-car-btn.next { right: -8px; }
 }
+/* trial: no empty band under the boxes, each week closes right below them */
+.timeline.pg-list .wk.pg-wk { padding-block: 18px 0; min-height: 0; }
+.pg-body > :last-child, .pg-body .ev-car { margin-bottom: 0; }
+.pg-body .ev-car-track { padding-bottom: 18px; }
+.timeline.pg-list .wk.pg-wk.wk-rest { padding-bottom: 18px; }
+.timeline.pg-list { gap: 0; }   /* the old timeline left a 40px gap between weeks */
+.pg-body .ev-car-track { padding-bottom: 20px; }
