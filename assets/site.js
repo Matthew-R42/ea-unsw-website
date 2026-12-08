@@ -149,12 +149,12 @@
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var bw = ar.width, bh = ar.height, bx = ar.left - hr.left, by = ar.top - hr.top;
-      /* 8 Dec: bulb 1.3x bigger (may spill past the art box into the hero, which the canvas covers) */
-      var scale = Math.min(bw / 17, bh / 26.5) * 0.9 * 1.3;
+      /* 8 Dec: bulb 1.15x bigger (may spill past the art box into the hero, which the canvas covers) */
+      var scale = Math.min(bw / 17, bh / 26.5) * 0.9 * 1.15;
       var ox = bx + (bw - 15.28 * scale) / 2, oy = by + (bh - 24 * scale) / 2;
       var old = parts;
       parts = [];
-      samples(W < 700 ? 600 : 1050).forEach(function (pt) {
+      samples(W < 700 ? 500 : 850).forEach(function (pt) {
         parts.push({
           tx: ox + pt.x * scale, ty: oy + pt.y * scale,
           heart: pt.heart, r: (pt.heart ? 1.5 : 1.3) + Math.random() * 1.3,
@@ -169,22 +169,26 @@
         else { p.x = Math.random() * W; p.y = Math.random() * H; p.vx = (Math.random() - 0.5) * 0.4; p.vy = (Math.random() - 0.5) * 0.4; }
         if (calm && !p.free) { p.x = p.tx; p.y = p.ty; }
       });
-      /* each yellow dot glows: one soft yellow sprite, drawn behind every yellow dot */
-      glow.r = Math.max(10, 1.1 * scale);
-      var gs = Math.ceil(glow.r * 2 * dpr); glow.spr = doc.createElement('canvas'); glow.spr.width = glow.spr.height = gs;
-      var sc = glow.spr.getContext('2d'), sg = sc.createRadialGradient(gs / 2, gs / 2, 0, gs / 2, gs / 2, gs / 2);
-      sg.addColorStop(0, 'rgba(255,218,31,1)'); sg.addColorStop(0.35, 'rgba(255,218,31,.35)'); sg.addColorStop(1, 'rgba(255,218,31,0)');
-      sc.fillStyle = sg; sc.fillRect(0, 0, gs, gs);
+      /* background glow in the shape of the lightbulb (heart included): the bulb drawn once, blurred, behind the dots.
+         Drawn off to the left with its shadow shifted back into place, so only the soft shadow shows (works in every browser). */
+      glow.spr = doc.createElement('canvas'); glow.spr.width = canvas.width; glow.spr.height = canvas.height;
+      var gc = glow.spr.getContext('2d'), L = glow.spr.width + 200;
+      gc.setTransform(dpr * scale, 0, 0, dpr * scale, ox * dpr - L, oy * dpr);
+      gc.lineJoin = gc.lineCap = 'round'; gc.lineWidth = 0.6;
+      gc.fillStyle = gc.strokeStyle = '#000'; gc.shadowOffsetX = L;
+      [[3.2, 'rgba(255,218,31,.5)'], [1.2, 'rgba(255,218,31,.22)']].forEach(function (pass) {
+        gc.shadowBlur = pass[0] * scale * dpr; gc.shadowColor = pass[1];
+        shapes.forEach(function (sh) { gc.fill(sh); gc.stroke(sh); });
+      });
       if (calm) { glow.a = 1; draw(0); }
     }
 
     function draw(now) {
       ctx.clearRect(0, 0, W, H);
-      if (glow.spr) {
-        /* the glow comes from the yellow dots themselves: faint while they fly in, full once the bulb has formed */
-        ctx.globalAlpha = 0.05 + 0.07 * glow.a;
-        var gr = glow.r, gd = gr * 2;
-        for (var q = 0; q < parts.length; q++) { var d = parts[q]; if (!d.free && !d.heart) ctx.drawImage(glow.spr, d.x - gr, d.y - gr, gd, gd); }
+      if (glow.spr && glow.a > 0.01) {
+        /* the bulb-shaped glow fades in as the dots settle into the bulb */
+        ctx.globalAlpha = 0.42 * glow.a;
+        ctx.drawImage(glow.spr, 0, 0, W, H);
         ctx.globalAlpha = 1;
       }
       for (var i = 0; i < parts.length; i++) {
