@@ -2309,3 +2309,5 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 @media (max-width: 760px) { .intro-copy h2 { text-align: center; text-wrap: balance; } }
 /* 8 Dec: What is EA: the two prices are centred under their charity */
 .charity-col .price { justify-content: center; }
+/* 8 Dec: What is EA: the example's intro line is upright, not italic */
+.ex-band .together.ex-lead { font-style: normal; }
