@@ -2521,3 +2521,6 @@ a.lens-ex b { text-align: center; }
 .coc .coc-urgent { padding: 14px 18px; border: 2px solid var(--ink); border-radius: 12px; }
 .band.coc-band { background: var(--paper); }
 .coc-note a { white-space: nowrap; }
+/* 8 Dec: Code of Conduct callout, first thing in the events list */
+.coc-callout { max-width: none; margin: 0 0 40px; padding: 18px 24px; border: 2px solid #111; border-radius: var(--radius); background: var(--sun); color: #111; text-align: center; font-size: clamp(18px, 1.9vw, 22px); font-weight: 600; }
+.coc-callout a { color: #111; font-weight: 800; text-underline-offset: 4px; white-space: nowrap; }
