@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:opsz,wght@18..144,400..900&amp;family=Inter:wght@400;600&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@1,6..72,400&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@1,8..60,500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261211v">
+<link rel="stylesheet" href="assets/site.css?v=20261211w">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -179,7 +179,12 @@
     <div class="subcomm-panel" id="subcom" data-reveal>
       <div class="subcomm-inner">
       <h2>Want to join?</h2>
-      <a class="btn btn-sun" href="subcommittee.html">Apply for subcommittee <span class="arrow">&rarr;</span></a>
+      <!-- Until the form is ready the button opens this note. The form page is subcommittee.html. -->
+      <button type="button" class="btn btn-sun" popovertarget="sub-later">Apply for subcommittee <span class="arrow">&rarr;</span></button>
+      <div class="sub-later" id="sub-later" popover>
+        <p>We&rsquo;ll add a sign-up form later. For now, just DM one of us on <a href="https://discord.gg/EmkWTpc3vR">Discord</a>.</p>
+        <button type="button" class="btn" popovertarget="sub-later" popovertargetaction="hide">Close</button>
+      </div>
       <p><span class="first-sentence">Our subcomm applications are open! It&rsquo;s a great way to meet people who care about doing good, and to help shape what EA UNSW does next.</span> <br>If you&rsquo;re unsure about whether to apply, please err on the side of applying. We&rsquo;d always love for you to help us, no matter your experience level :)</p>
       </div>
     </div>

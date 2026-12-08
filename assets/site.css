@@ -2602,3 +2602,8 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .timeline.pg-list .wk.pg-wk { padding-top: 30px; }
 .pg-body .ev-car-track { padding-bottom: 30px; }
 .timeline.pg-list .wk.pg-wk.wk-rest { padding-bottom: 30px; }
+/* 8 Dec: note shown by "Apply for subcommittee" until the form is ready */
+.sub-later { max-width: min(440px, calc(100vw - 40px)); padding: 28px; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); color: var(--ink); text-align: center; }
+.sub-later::backdrop { background: rgba(5, 35, 42, .55); }
+.subcomm-panel .sub-later p { margin: 0 0 18px; font-size: 19px; color: var(--ink); }
+.sub-later p a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
