@@ -180,7 +180,17 @@
       var heart = new Path2D('M7.6 7.9 C6.4 6.1 3.5 6.5 3.55 9.3 C3.6 11.5 5.4 13.6 6.7 14.9 C8.4 13.8 11.7 11.3 11.75 9.2 C11.8 6.4 8.9 6.1 7.6 7.9 Z');
       gc.fillStyle = gc.strokeStyle = '#000'; gc.shadowOffsetX = L; gc.lineJoin = 'round';
       /* a wide soft halo over the whole heart, then light along the heart's own line so it radiates from the dots */
-      gc.shadowBlur = 8 * scale * dpr; gc.shadowColor = 'rgba(255,218,31,.6)'; gc.fill(heart);
+      /* canvas shadows only reach so far, so the far spill is a big soft radial light centred on the heart */
+      var spill = glow.spr.getContext('2d');
+      spill.save();
+      spill.setTransform(dpr * scale, 0, 0, dpr * scale, ox * dpr, oy * dpr);
+      spill.shadowColor = 'transparent';
+      var far = spill.createRadialGradient(7.65, 10.2, 0, 7.65, 10.2, 22);
+      far.addColorStop(0, 'rgba(255,218,31,.75)'); far.addColorStop(.25, 'rgba(255,218,31,.46)');
+      far.addColorStop(.55, 'rgba(255,218,31,.17)'); far.addColorStop(.8, 'rgba(255,218,31,.05)'); far.addColorStop(1, 'rgba(255,218,31,0)');
+      spill.fillStyle = far; spill.fillRect(-15, -13, 46, 47);
+      spill.restore();
+      gc.shadowBlur = 8 * scale * dpr; gc.shadowColor = 'rgba(255,218,31,.5)'; gc.fill(heart);
       [[1.7, 4.5, 'rgba(255,218,31,.9)'], [1.3, 1.8, 'rgba(255,218,31,.7)']].forEach(function (pass) {
         gc.lineWidth = pass[0]; gc.shadowBlur = pass[1] * scale * dpr; gc.shadowColor = pass[2]; gc.stroke(heart);
       });
