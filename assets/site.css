@@ -2607,3 +2607,4 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .sub-later::backdrop { background: rgba(5, 35, 42, .55); }
 .subcomm-panel .sub-later p { margin: 0 0 18px; font-size: 19px; color: var(--ink); }
 .sub-later p a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.sub-later .btn, .sub-later .btn:hover, .sub-later .btn:active { box-shadow: none; }
