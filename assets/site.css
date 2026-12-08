@@ -2323,3 +2323,11 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 }
 /* 8 Dec: What is EA: intro paragraph inside the cause areas section */
 #causes .choose-text { margin: -16px auto 32px; }
+
+/* 8 Dec: What is EA: "Read more" links as the last section */
+.more-links { list-style: none; margin: 28px auto 0; padding: 0; max-width: 1080px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.more-links a { display: grid; gap: 4px; height: 100%; padding: 18px 22px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.more-links a:hover, .more-links a:focus-visible { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+.more-links b { font: 800 19px/1.25 var(--display); }
+.more-links span { font-size: 15.5px; color: var(--ink-soft); }
+@media (max-width: 640px) { .more-links { grid-template-columns: 1fr; } }
