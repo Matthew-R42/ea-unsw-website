@@ -2531,3 +2531,6 @@ p.coc-callout.wrap a { color: var(--ink); }
 .coc-top { padding: 36px 0 40px; }
 p.coc-callout.wrap { margin-block: 0; font-size: clamp(21px, 2.4vw, 30px); text-wrap: balance; }
 .coc-top + .strip-bar { border-top: 2px solid var(--line); padding-top: 16px; }
+/* 8 Dec: as large as fits on one line, in a slimmer section (phones keep two lines so it stays readable) */
+.coc-top { padding: 12px 0 14px; }
+@media (min-width: 701px) { p.coc-callout.wrap { white-space: nowrap; font-size: min(35.5px, calc((100vw - 90px) / 31)); } }
