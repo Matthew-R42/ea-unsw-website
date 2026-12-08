@@ -409,7 +409,7 @@
       for (var i = 0; i < n; i++) {
         var a = turn + i / n * Math.PI * 2, d = 55 + Math.random() * 35, h = doc.createElement('span');
         h.className = 'kind-heart'; h.style.left = ox; h.style.top = oy;
-        h.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 C3 12 1 8 3 5 C5 2 9 3 10 6 C11 3 15 2 17 5 C19 8 17 12 10 17 Z" fill="#ffda1f" stroke="#0a2a30" stroke-width="1.5"/></svg>';
+        h.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 C3 12 1 8 3 5 C5 2 9 3 10 6 C11 3 15 2 17 5 C19 8 17 12 10 17 Z" fill="#ffda1f"/></svg>';
         h.style.setProperty('--tx', (Math.cos(a) * d * 1.3).toFixed(1) + 'px');
         h.style.setProperty('--ty', (Math.sin(a) * d).toFixed(1) + 'px');
         h.style.setProperty('--r', (Math.random() * 80 - 40).toFixed(0) + 'deg');
@@ -571,7 +571,7 @@
      against the $50,000 it costs to train one guide dog */
   (function () {
     var box = $('#impact');
-    if (!box) return;
+    if (!box || !$('#give-dots')) return;
     var OP = 50, DOG = 50000, input = $('#give'), range = $('#give-range'), c = $('#give-dots'), ctx = c.getContext('2d');
     var LO = Math.log(50), HI = Math.log(50000), COLS = 50, S = 14;
     var win = $('.icard.win'), card = $('#dog-card'), moment = $('#dog-moment'), wasFull = false, wave = 0, lastOps = 0;
@@ -1346,4 +1346,25 @@
   window.addEventListener('resize', check);
   window.addEventListener('load', check);  /* web fonts change line widths; fonts.ready can resolve before they even start loading */
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', check);
+})();
+
+/* Spinning badges: spread the letters so the text exactly fills the ring, leaving no gap where it wraps round.
+   The textLength attribute does this in Chrome, but Firefox (and LibreWolf) ignore it on <textPath>. */
+(function () {
+  'use strict';
+  var rings = [].slice.call(document.querySelectorAll('.badge textPath[textLength]'));
+  rings.forEach(function (tp) { tp.removeAttribute('textLength'); tp.removeAttribute('lengthAdjust'); });
+  function fit() {
+    rings.forEach(function (tp) {
+      var ref = tp.getAttribute('href') || tp.getAttribute('xlink:href');
+      var path = ref && tp.ownerSVGElement.querySelector(ref), text = tp.parentNode;
+      if (!path || !path.getTotalLength) return;
+      text.style.letterSpacing = '0px';
+      var natural = text.getComputedTextLength(), n = text.getNumberOfChars();
+      if (natural && n) text.style.letterSpacing = ((path.getTotalLength() - natural) / n) + 'px';
+    });
+  }
+  fit();
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
 })();

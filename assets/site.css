@@ -16,7 +16,7 @@
   --sun: #ffda1f;
   --sun-deep: #f0b51f;
   --mist: #d6d6d3;
-  --display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --display: "Merriweather", Georgia, "Times New Roman", serif;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --hand: "Shantell Sans", "Comic Sans MS", "Segoe Print", cursive;
@@ -31,7 +31,7 @@
 html { background: var(--night); scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; }
 img, svg { max-width: 100%; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.04; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.015em; line-height: 1.14; margin: 0; text-wrap: balance; }
 p { margin: 0; }
 a { color: var(--teal-strong); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 a:hover { color: var(--deep); }
@@ -106,6 +106,8 @@ a:hover { color: var(--deep); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 84px 96px; }
 .hero h1 { color: #fff; font-size: clamp(46px, 7.2vw, 98px); font-weight: 800; line-height: .96; margin: 22px 0 26px; }
+/* 6 Dec: home hero headline stays in the old headline font (rest of the titles are Merriweather) */
+.hero h1 { font-family: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.025em; }
 .hero h1 .em { color: var(--sun); position: relative; display: inline-block; font-weight: 500; }
 .hero h1 .squiggle { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 104%; height: .22em; overflow: visible; }
 .hero h1 .squiggle path { fill: none; stroke: var(--sun); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1s .9s ease forwards; }
@@ -1849,7 +1851,7 @@ main > section:has(+ section.join) { background-color: color-mix(in srgb, var(--
 .fellow-cta { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 56px; align-items: center; }
 .fellow-cta .fellow-poster { display: block; width: 100%; margin: 0; border: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, .18); rotate: -1.5deg; transition: rotate .25s ease, transform .25s ease; }
 .fellow-cta .fellow-poster:hover, .fellow-cta .fellow-poster:focus-visible { rotate: 0deg; transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0, 0, 0, .22); }
-.fellow-cta .fellow-poster img { display: block; width: 100%; height: auto; aspect-ratio: auto; }
+.fellow-cta .fellow-poster img { display: block; width: 100%; height: auto; aspect-ratio: auto 840 / 1188; }  /* reserve the A4 space before the lazy image loads, so the page does not grow mid-scroll */
 .fellow-copy h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; max-width: 17ch; text-wrap: balance; }
 .fellow-copy .actions { margin-top: 24px; }
 @media (max-width: 760px) {
@@ -1953,8 +1955,10 @@ header.site-head .brand-text b, header.site-head.light .brand-text b, :root[data
 
 /* 19 Nov: hovering the navbar lightbulb no longer tilts it; it rises a little and "switches on" (bright yellow with a soft glow, straight on, no flicker) */
 header.site-head .brand .bulb { transition: color .25s ease, filter .35s ease, transform .3s ease; }
+/* 5 Dec: real EA bulb sits 2px higher so it lines up with the middle of the "Effective Altruism / UNSW" text */
+header.site-head .brand .bulb { transform: translateY(-2px); }
 header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb {
-  transform: translateY(-3px) !important;
+  transform: translateY(-5px) !important;
   color: #ffd21f !important;
   filter: drop-shadow(0 0 5px rgba(255, 190, 0, .95)) drop-shadow(0 0 14px rgba(255, 190, 0, .6));
 }
@@ -1963,7 +1967,9 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 }
 
 /* 19 Nov: the footer bulb has no hover effect at all */
-.foot .brand:hover .bulb, .foot .brand:focus-visible .bulb { transform: none; color: var(--ink); filter: none; animation: none; }
+.foot .brand:hover .bulb, .foot .brand:focus-visible .bulb { transform: translateY(-1.5px); color: var(--ink); filter: none; animation: none; }
+/* 5 Dec: footer bulb raised to match the navbar one (scaled to its smaller size), so it lines up with the middle of the text */
+.foot .brand .bulb { transform: translateY(-1.5px); }
 
 /* 19 Nov: "Come to our events" and the event list are one section */
 .can-events { margin-top: 36px; }
@@ -2127,7 +2133,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 .pp-text .role { font-weight: 600; color: #b88a00; }
 :root[data-theme="dark"] .pp-text .role { color: var(--sun); }
 .pp-text .study { color: var(--ink-soft); }
-/* 23 Nov: pop-up labels in the headline font (Bricolage Grotesque), "Why I joined" answer as a Newsreader italic quote */
+/* 23 Nov: pop-up labels in the headline font (Merriweather), "Why I joined" answer as a Newsreader italic quote */
 .pp-more { gap: 6px; }
 .pp-more .hand { font: 700 13px/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); margin-top: 14px; }
 .pp-more .hand:first-child { margin-top: 0; }
@@ -2177,7 +2183,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 :root:not([data-theme="dark"]) .ea-band { background: #e3f3f5; }
 :root:not([data-theme="dark"]) .hero .edge path { fill: #e3f3f5; }
 :root:not([data-theme="dark"]) .intro-band { background-color: var(--paper); }
-.intro-photo img { aspect-ratio: auto; }  /* keep the stall photo at the user's own crop shape */
+.intro-photo img { aspect-ratio: auto 1000 / 850; }  /* keep the stall photo at the user's own crop shape, with its space reserved before it loads */
 /* 24 Nov: events hero trivia photo is zoomed in (16:9 crop) and wider than the usual hero photo */
 .page-hero-art.hero-photo.trivia-photo { width: min(100%, 600px); }
 .trivia-photo img { aspect-ratio: 16 / 9; }
@@ -2213,3 +2219,83 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 @media (max-width: 760px) { .fellow-cta .fellow-poster { rotate: 0deg; } }
 /* 26 Nov: tapping anywhere closes the team pop-up */
 .person-pop { cursor: pointer; }
+
+/* What is EA: worked example (5 Dec 2026) */
+.ex-lead { margin: 0 auto 40px; }
+.charities { display: grid; gap: clamp(44px, 6vw, 80px); max-width: 1080px; margin: 0 auto; }
+.charity-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.charity-row.flip .charity { order: 2; }
+.charity-photo { margin: 0; }
+.charity-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; border: 2px solid var(--ink); }
+.charity-photo figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); }
+.charity-photo figcaption a { color: inherit; }
+.charity { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 3vw, 34px); background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); }
+.charity .who { font: 600 18px/1.2 var(--hand); color: var(--teal-strong); }
+.charity h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; margin: 0; }
+.charity p:not(.who):not(.price) { font-size: 17px; color: var(--ink-soft); text-wrap: pretty; }
+.charity .price { margin-top: auto; padding-top: 14px; border-top: 2px dashed rgba(17, 17, 17, .2); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.charity .price b { font: 800 clamp(38px, 4.4vw, 54px)/1 var(--display); letter-spacing: -0.04em; }
+.charity .price span { font: 600 17px var(--hand); color: var(--ink-soft); }
+:root[data-theme="dark"] .charity { box-shadow: 6px 6px 0 rgba(0, 0, 0, .5); }
+:root[data-theme="dark"] .charity .who { color: #5cc6d6; }
+:root[data-theme="dark"] .charity .price { border-top-color: rgba(255, 255, 255, .2); }
+.ex-band2 { background: var(--paper); }
+.ex-band2 .upcoming-head h2 { margin: 0 0 44px; }
+.ex-band2 .compare { max-width: 1000px; margin: 0 auto; }
+.ex-center { text-align: center; margin-inline: auto; }
+.ex-band2 .punch { margin-top: 44px; }
+.ex-band2 .together { margin-top: 30px; }
+.ex-band2 .punch-sub { max-width: 34em; }
+@media (max-width: 760px) { .charity-row { grid-template-columns: 1fr; gap: 18px; } .charity-row .charity-photo { order: -1; } .charity-row.flip .charity { order: 0; } }
+.charity .soc { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.charity .soc img { width: 64px; height: 64px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: #fff; object-fit: cover; }
+:root[data-theme="dark"] .charity .soc img { border-color: rgba(255, 255, 255, .7); }
+
+/* 5 Dec: charities as two open columns (photo on top, no card box) */
+.charities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); max-width: 1080px; margin: 0 auto; }
+.charity-col { display: flex; flex-direction: column; gap: 12px; }
+.charity-col .charity-photo { margin: 0 0 10px; }
+.charity-col .charity-photo img { aspect-ratio: 3 / 2; }
+.charity-col .soc { display: flex; align-items: center; gap: 14px; }
+.charity-col .soc img { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: #fff; object-fit: cover; }
+.charity-col .who { font: 600 18px/1.2 var(--hand); color: var(--teal-strong); text-wrap: balance; }
+.charity-col h3 { font-size: clamp(26px, 2.8vw, 34px); line-height: 1.1; margin: 0; }
+.charity-col p:not(.who):not(.price) { font-size: 17px; color: var(--ink-soft); text-wrap: pretty; }
+.charity-col .price { margin-top: auto; padding-top: 10px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.charity-col .price b { font: 800 clamp(40px, 4.6vw, 58px)/1 var(--display); letter-spacing: -0.04em; background: linear-gradient(transparent 58%, var(--sun) 58% 92%, transparent 92%); padding: 0 .06em; }
+.charity-col .price span { font: 600 18px var(--hand); color: var(--ink-soft); }
+:root[data-theme="dark"] .charity-col .who { color: #5cc6d6; }
+:root[data-theme="dark"] .charity-col .soc img { border-color: rgba(255, 255, 255, .7); }
+:root[data-theme="dark"] .charity-col .price b { background: none; color: var(--sun); }
+@media (max-width: 760px) { .charities { grid-template-columns: 1fr; gap: 48px; } }
+
+/* What is EA: ideas / impact / student sections (5 Dec 2026) */
+#ideas .upcoming-head h2, #impact .upcoming-head h2 { margin: 0 0 40px; }
+.ideas-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 1080px; }
+.idea-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; counter-reset: idea; }
+.idea-list li { position: relative; padding-left: 58px; counter-increment: idea; }
+.idea-list li::before { content: counter(idea); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); color: #111; display: grid; place-content: center; font: 800 18px/1 var(--display); }
+.idea-list h3 { font-size: clamp(21px, 2.2vw, 26px); margin: 4px 0 4px; }
+.idea-list p { font-size: 17px; color: var(--ink-soft); text-wrap: pretty; }
+.impact-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); max-width: 1080px; margin: 0 auto; }
+.impact { position: relative; margin: 0; border-radius: 18px; overflow: hidden; border: 2px solid var(--ink); aspect-ratio: 4 / 5; background: #111; }
+.impact img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.impact figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 20px 20px; background: linear-gradient(transparent, rgba(0, 0, 0, .82)); color: #fff; display: grid; gap: 4px; }
+.impact figcaption b { font: 800 clamp(34px, 3.6vw, 48px)/1 var(--display); letter-spacing: -0.03em; color: var(--sun); }
+.impact figcaption span { font-size: 16px; line-height: 1.35; }
+.do-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 32px); max-width: 1080px; margin: 0 auto; }
+.do-card { display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none; box-shadow: 5px 5px 0 var(--ink); transition: transform .2s ease, box-shadow .2s ease; }
+a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.do-card > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 2px solid var(--ink); }
+.do-card .yt { border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; }
+.do-t { display: grid; gap: 6px; padding: 20px 22px 22px; }
+.do-t b { font: 700 clamp(21px, 2.2vw, 25px)/1.15 var(--display); letter-spacing: -0.01em; }
+.do-t > span { font-size: 16.5px; color: var(--ink-soft); }
+.do-t .more { margin-top: 4px; font-weight: 600; color: var(--ink); }
+:root[data-theme="dark"] .do-card { box-shadow: 5px 5px 0 rgba(0, 0, 0, .5); border-color: rgba(255, 255, 255, .7); }
+:root[data-theme="dark"] .idea-list li::before { color: #111; }
+@media (max-width: 860px) { .ideas-grid { grid-template-columns: 1fr; } .impact-tiles { grid-template-columns: 1fr; } .impact { aspect-ratio: 4 / 3; } }
+@media (max-width: 700px) { .do-grid { grid-template-columns: 1fr; } }
+
+/* 5 Dec: P.S. about FredSoc */
+.ps-note { margin: 30px auto 0; font-size: 1.05rem; font-style: italic; }
