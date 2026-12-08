@@ -2559,7 +2559,7 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 @media (max-width: 640px) { .page-hero h1.one-line { font-size: min(8.8vw, 44px); } }
 /* the italic digits lean into the space before them, so open it up */
 .page-hero h1.one-line .em { margin-left: .1em; }
-/* 8 Dec TRIAL (events-trial.html): week strip and boxed cards as before; week names in a left column with plain rules between */
+/* 8 Dec, events page: week strip and boxed cards as before; week names in a left column with plain rules between */
 .timeline.pg-list { padding: 0; margin: 0; }
 .timeline.pg-list::before { display: none; }
 .timeline.pg-list .wk.pg-wk { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; margin: 0; padding: 30px 0; border-top: 2px solid var(--ink); }
@@ -2571,11 +2571,11 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
   .pg-head h2 { display: inline; }
   .pg-head span { display: inline; margin-left: 10px; }
 }
-/* trial: details in each box */
+/* events page: details in each box */
 .ev-date.pg-when { display: block; line-height: 1.6; }
 .timeline.pg-list .wk.pg-wk:not(#ow) { border-top-style: dashed; }
 .ev-date.pg-when { white-space: nowrap; }
-/* trial: each week slides like the home page row (arrows, drag, fading edges), kept inside its column */
+/* events page: each week slides like the home page row (arrows, drag, fading edges), kept inside its column */
 .pg-body .ev-car { width: auto; margin-left: 0; }
 .pg-body .ev-car-track { padding: 8px 0 14px; --l: 80px; --r: 80px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--l), #000 calc(100% - var(--r)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--l), #000 calc(100% - var(--r)), transparent 100%); }
 .pg-body .ev-car:has(.ev-car-btn.prev:disabled) .ev-car-track { --l: 0px; }
@@ -2591,14 +2591,14 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
   .pg-body .ev-car-btn.prev { left: -8px; }
   .pg-body .ev-car-btn.next { right: -8px; }
 }
-/* trial: no empty band under the boxes, each week closes right below them */
+/* events page: no empty band under the boxes, each week closes right below them */
 .timeline.pg-list .wk.pg-wk { padding-block: 18px 0; min-height: 0; }
 .pg-body > :last-child, .pg-body .ev-car { margin-bottom: 0; }
 .pg-body .ev-car-track { padding-bottom: 18px; }
 .timeline.pg-list .wk.pg-wk.wk-rest { padding-bottom: 18px; }
 .timeline.pg-list { gap: 0; }   /* the old timeline left a 40px gap between weeks */
 .pg-body .ev-car-track { padding-bottom: 20px; }
-/* trial: 50% more room above and below each week */
+/* events page: 50% more room above and below each week */
 .timeline.pg-list .wk.pg-wk { padding-top: 30px; }
 .pg-body .ev-car-track { padding-bottom: 30px; }
 .timeline.pg-list .wk.pg-wk.wk-rest { padding-bottom: 30px; }
