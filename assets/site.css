@@ -2398,3 +2398,4 @@ a.lens-ex b { text-align: center; }
 #prioritise .lens-tap { margin-bottom: 22px; }
 #prioritise .lens-say { margin: 20px 0; }
 @media (min-width: 981px) { #prioritise .itn-say { padding-top: 24px; margin-bottom: -5px; } }
+.itn-more b { font-weight: inherit; text-decoration: none; }
