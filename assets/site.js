@@ -172,40 +172,33 @@
         else { p.x = Math.random() * W; p.y = Math.random() * H; p.vx = (Math.random() - 0.5) * 0.4; p.vy = (Math.random() - 0.5) * 0.4; }
         if (calm && !p.free) { p.x = p.tx; p.y = p.ty; }
       });
-      /* background glow in the shape of the lightbulb (heart included): the bulb drawn once, blurred, behind the dots.
+      /* background glow in the shape of the heart (the yellow dots): the heart drawn once, blurred, behind the dots.
          Drawn off to the left with its shadow shifted back into place, so only the soft shadow shows (works in every browser). */
       glow.spr = doc.createElement('canvas'); glow.spr.width = canvas.width; glow.spr.height = canvas.height;
       var gc = glow.spr.getContext('2d'), L = glow.spr.width + 200;
       gc.setTransform(dpr * scale, 0, 0, dpr * scale, ox * dpr - L, oy * dpr);
-      
-      gc.fillStyle = gc.strokeStyle = '#000'; gc.shadowOffsetX = L;
-      [[5.5, 'rgba(255,218,31,.55)'], [2.2, 'rgba(255,218,31,.2)']].forEach(function (pass) {
-        gc.shadowBlur = pass[0] * scale * dpr; gc.shadowColor = pass[1];
-        shapes.forEach(function (sh) { gc.fill(sh); });
+      var heart = new Path2D('M7.6 7.9 C6.4 6.1 3.5 6.5 3.55 9.3 C3.6 11.5 5.4 13.6 6.7 14.9 C8.4 13.8 11.7 11.3 11.75 9.2 C11.8 6.4 8.9 6.1 7.6 7.9 Z');
+      gc.fillStyle = gc.strokeStyle = '#000'; gc.shadowOffsetX = L; gc.lineJoin = 'round';
+      /* a wide soft halo over the whole heart, then light along the heart's own line so it radiates from the dots */
+      gc.shadowBlur = 8 * scale * dpr; gc.shadowColor = 'rgba(255,218,31,.6)'; gc.fill(heart);
+      [[1.7, 4.5, 'rgba(255,218,31,.9)'], [1.3, 1.8, 'rgba(255,218,31,.7)']].forEach(function (pass) {
+        gc.lineWidth = pass[0]; gc.shadowBlur = pass[1] * scale * dpr; gc.shadowColor = pass[2]; gc.stroke(heart);
       });
-      /* fill in the dim gaps inside the glass (round the heart) so they match the glow along the bulb's lines, no brighter.
-         The glass shape sits a little inside the bulb's line, so it adds little where the lines already glow.
-         (No pixel read-back: privacy browsers scramble canvas reads.) */
-      var glass = new Path2D();
-      glass.arc(7.64, 7.63, 5.4, 0, 6.2832);
-      glass.moveTo(3.6, 11.4); glass.lineTo(11.7, 11.4); glass.lineTo(10.6, 14.9); glass.quadraticCurveTo(7.6, 15.9, 4.7, 14.9); glass.closePath();
-      gc.shadowBlur = 2.4 * scale * dpr; gc.shadowColor = 'rgba(255,218,31,.42)';
-      gc.fill(glass);
       if (calm) { glow.a = 1; draw(0); }
     }
 
     function draw(now) {
       ctx.clearRect(0, 0, W, H);
       if (glow.spr && glow.a > 0.01) {
-        /* the bulb-shaped glow fades in as the dots settle into the bulb */
-        ctx.globalAlpha = 0.52 * glow.a;
+        /* the heart-shaped glow fades in as the dots settle into the bulb */
+        ctx.globalAlpha = 0.72 * glow.a;
         ctx.drawImage(glow.spr, 0, 0, W, H);
         ctx.globalAlpha = 1;
       }
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         ctx.globalAlpha = p.free ? p.a : 0.95;
-        ctx.fillStyle = p.free ? '#a9dfe6' : (p.heart ? '#ffda1f' : '#ffffff');
+        ctx.fillStyle = p.free ? '#a9dfe6' : (p.heart ? '#ffda1f' : '#1fa3bd');
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);
         ctx.fill();
