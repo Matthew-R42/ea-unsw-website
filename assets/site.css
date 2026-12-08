@@ -2557,3 +2557,5 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .band:has(.draft-note) { padding-top: 32px; }
 /* 8 Dec: "2027T1" is longer, so the one-line heading is a touch smaller on phones */
 @media (max-width: 640px) { .page-hero h1.one-line { font-size: min(8.8vw, 44px); } }
+/* the italic digits lean into the space before them, so open it up */
+.page-hero h1.one-line .em { margin-left: .1em; }
