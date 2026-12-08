@@ -285,7 +285,7 @@
     var btns = $$('.toggle[data-lens]'), say = $('#lens-say');
     var LINES = {
       '111': 'When all three overlap, you have found the sweet spot: a problem that matters a lot, that few people are on, and that we can fix. That is where an extra hour of your time does the most good.',
-      '110': 'This is a very important issue that not many people have thought about. But unfortunately, there\'s nothing we can really <i>do</i> about it, at least not with our current technology and research.',
+      '110': 'This is a very important issue that not many people have thought about. But unfortunately, there\'s nothing we can really <i>do</i> about it, at least, not with our current technology and research.',
       '101': 'It\'s important, don\'t get us wrong, not to mention we know exactly how to fix it. But so many people are working on it already that your extra pair of hands could add more value somewhere else.',
       '011': 'You know, it\'s nice to fix these small things, and hardly anyone else is going to do it. But there are much more pressing problems in the world that we could be working on with that time instead.',
       '100': 'Look, everyone cares about it, including us. But you\'ve got so many people already working on it, it\'s tangled up in centuries of politics, and, like, what are we really supposed to do?',
