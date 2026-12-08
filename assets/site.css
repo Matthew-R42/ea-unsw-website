@@ -2469,8 +2469,9 @@ a.lens-ex b { text-align: center; }
 .more-btn { flex: none; padding: 12px 22px; border: 2px solid #111; border-radius: 999px; background: var(--sun); color: #111; font-weight: 700; text-decoration: none; }
 .more-btn:hover, .more-btn:focus-visible { color: #111; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) { .more-card { flex-direction: column; text-align: center; padding: 24px 20px; } }
-/* 8 Dec: What is EA, light mode: blue only at the top, yellow only at the bottom; everything between is plain */
-:root:not([data-theme="dark"]) #principles, :root:not([data-theme="dark"]) #prioritise, :root:not([data-theme="dark"]) #causes, :root:not([data-theme="dark"]) #more { background: var(--paper); }
+/* 8 Dec: What is EA, light mode: blue only at the top, yellow only at the bottom; between them, shades of white and graph paper */
+:root:not([data-theme="dark"]) #prioritise, :root:not([data-theme="dark"]) #more { background: var(--paper); }
+:root:not([data-theme="dark"]) #principles, :root:not([data-theme="dark"]) #causes { background-color: #f0efe9; background-image: linear-gradient(rgba(17, 17, 17, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, .055) 1px, transparent 1px); background-size: 40px 40px; }
 /* 8 Dec: banner card with a picture; button on the same line as the title */
 .more-card { display: grid; grid-template-columns: 230px minmax(0, 1fr) auto; grid-template-areas: "img title btn" "img text text"; align-content: center; align-items: center; column-gap: 28px; row-gap: 10px; max-width: 940px; padding: 0 30px 0 0; overflow: hidden; }
 .more-card img { grid-area: img; display: block; width: 100%; height: 100%; min-height: 160px; object-fit: cover; }
