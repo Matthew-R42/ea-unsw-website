@@ -176,7 +176,7 @@
       gc.setTransform(dpr * scale, 0, 0, dpr * scale, ox * dpr - L, oy * dpr);
       gc.lineJoin = gc.lineCap = 'round'; gc.lineWidth = 0.6;
       gc.fillStyle = gc.strokeStyle = '#000'; gc.shadowOffsetX = L;
-      [[3.2, 'rgba(255,218,31,.5)'], [1.2, 'rgba(255,218,31,.22)']].forEach(function (pass) {
+      [[5.5, 'rgba(255,218,31,.55)'], [2.2, 'rgba(255,218,31,.2)']].forEach(function (pass) {
         gc.shadowBlur = pass[0] * scale * dpr; gc.shadowColor = pass[1];
         shapes.forEach(function (sh) { gc.fill(sh); gc.stroke(sh); });
       });
@@ -187,7 +187,7 @@
       ctx.clearRect(0, 0, W, H);
       if (glow.spr && glow.a > 0.01) {
         /* the bulb-shaped glow fades in as the dots settle into the bulb */
-        ctx.globalAlpha = 0.42 * glow.a;
+        ctx.globalAlpha = 0.34 * glow.a;
         ctx.drawImage(glow.spr, 0, 0, W, H);
         ctx.globalAlpha = 1;
       }
