@@ -440,12 +440,12 @@
         h.style.setProperty('--tx', (Math.cos(a) * d * 1.3).toFixed(1) + 'px');
         h.style.setProperty('--ty', (Math.sin(a) * d).toFixed(1) + 'px');
         h.style.setProperty('--r', (Math.random() * 80 - 40).toFixed(0) + 'deg');
-        h.style.animationDelay = (Math.random() * 90).toFixed(0) + 'ms';
+        h.style.animationDelay = (Math.random() * 40).toFixed(0) + 'ms';
         k.appendChild(h); parts.push(h);
       }
       parts.forEach(function (p) {
         var gone = function () { if (p.parentNode) p.remove(); };
-        p.addEventListener('animationend', function (ev) { if (ev.target === p) gone(); }); setTimeout(gone, 1600);
+        p.addEventListener('animationend', function (ev) { if (ev.target === p) gone(); }); setTimeout(gone, 900);
       });
     }
     k.addEventListener('click', spread);
