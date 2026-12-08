@@ -2313,3 +2313,10 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 .ex-band .together.ex-lead { font-style: normal; }
 /* 8 Dec: What is EA: the paragraph under "Which one would you choose?" is ordinary body text, justified, as wide as the two charity columns */
 .choose-text { max-width: 1080px; margin: 0 auto 24px; text-align: justify; text-align-last: center; hyphens: auto; text-wrap: pretty; }
+
+/* 8 Dec: navbar logo laid out like the club logo: bulb on the left, "Effective" over "Altruism" beside it, yellow UNSW pill underneath */
+header.site-head .brand { display: grid; grid-template-columns: auto auto; justify-items: center; align-items: center; column-gap: 7px; row-gap: 3px; }
+header.site-head .brand .bulb { width: 25px; height: 37px; transform: none; }
+header.site-head .brand .brand-text { display: contents; }
+header.site-head .brand .bw { justify-self: start; font: 800 16px/1.04 var(--display); letter-spacing: -0.015em; }
+:root header.site-head.site-head.site-head .brand .brand-text b { grid-column: 1 / -1; display: block; padding: 2px 15px; border-radius: 999px; background: #ffda1f; color: #111111; font: 800 14px/1.15 "Figtree", system-ui, sans-serif; letter-spacing: .07em; }
