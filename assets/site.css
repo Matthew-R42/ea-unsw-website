@@ -2376,5 +2376,5 @@ a.lens-ex b { text-align: center; }
 @media (min-width: 981px) {
   #prioritise .lens { align-items: stretch; }
   #prioritise .lens > div:first-child { display: flex; flex-direction: column; }
-  #prioritise .itn-say { margin-top: auto; padding-top: 20px; margin-bottom: -5px; font-size: 21px; line-height: 1.5; max-width: 430px; }
+  #prioritise .itn-say { margin-top: auto; padding-top: 20px; margin-bottom: -5px; }
 }
