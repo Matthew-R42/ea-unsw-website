@@ -1650,8 +1650,7 @@ html { background: #04343d; }
 }
 /* The hover heartbeat swells quickly, stays big for a while, then settles */
 @keyframes beat-hold { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.14); } 46% { transform: scale(1.13); } 67% { transform: scale(.98); } }
-/* the heart's and brain's black outlines need a light edge on dark cards (8 Dec: brain outline is black now too) */
-:root[data-theme="dark"] .word-art .draw { filter: drop-shadow(1px 0 0 rgba(240, 240, 238, .85)) drop-shadow(-1px 0 0 rgba(240, 240, 238, .85)) drop-shadow(0 1px 0 rgba(240, 240, 238, .85)) drop-shadow(0 -1px 0 rgba(240, 240, 238, .85)); }
+/* 8 Dec: no light edge round the brain or heart in dark mode: they sit on the yellow card in both themes, where it showed as a grey fringe */
 @media (prefers-reduced-motion: reduce) { .word-art .draw, .word-art.beat .draw, .word-art[data-heart]:hover .draw { animation: none; } }
 
 /* "UNSW" under the lightbulb in the spinning badge */
