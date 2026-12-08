@@ -2436,3 +2436,5 @@ a.lens-ex b { text-align: center; }
 .pr-grid { gap: 0; }
 .pr-grid li { padding: 24px 0; border-bottom: 2px dashed var(--line); }
 .pr-grid li:last-child { border-bottom: 0; padding-bottom: 0; }
+/* 8 Dec: principles intro left aligned, same width as the list below it */
+.pr-lead { max-width: 760px; text-align: left; margin-bottom: 12px; }
