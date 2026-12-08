@@ -2416,3 +2416,5 @@ a.lens-ex b { text-align: center; }
 @media (min-width: 981px) { #prioritise a.lens-ex { position: relative; top: -10px; } }
 /* 8 Dec: problem card a little taller */
 @media (min-width: 981px) { #prioritise a.lens-ex { padding-block: 24px; } }
+/* 8 Dec: bigger elephants (scaled, so the card keeps its size) */
+#prioritise a.lens-ex[data-key="110"] img.art { transform: scale(1.33); }
