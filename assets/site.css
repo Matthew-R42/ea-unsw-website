@@ -2380,3 +2380,7 @@ a.lens-ex b { text-align: center; }
 }
 /* 8 Dec: question buttons a little higher */
 @media (min-width: 981px) { #prioritise .toggles { margin-top: -8px; } #prioritise a.lens-ex { margin-top: 10px; } }
+/* 8 Dec: problem icons sit a little in from the card's left edge */
+#prioritise a.lens-ex img.art { margin-left: 12px; }
+#prioritise a.lens-ex { column-gap: 24px; }
+@media (max-width: 760px) { #prioritise a.lens-ex img.art { margin-left: 6px; } #prioritise a.lens-ex { column-gap: 14px; } }
