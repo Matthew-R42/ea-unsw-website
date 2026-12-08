@@ -2368,3 +2368,7 @@ a.lens-ex b { text-align: center; }
 /* 8 Dec: ITN sentence under the problem card (left), read-more box under the circles (right) */
 .itn-say { margin: 20px 0 0; max-width: none; text-align: left; text-wrap: wrap; }
 .itn-more { max-width: 440px; margin: 8px auto 0; }
+/* 8 Dec: more breathing room: problem card a little lower, circles a little smaller */
+#prioritise a.lens-ex { margin-top: 24px; }
+#prioritise .lens-figure svg { display: block; width: 370px; max-width: 100%; margin: 0 auto; }
+.itn-more { margin-top: 24px; }
