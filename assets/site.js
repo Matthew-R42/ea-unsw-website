@@ -284,13 +284,13 @@
     if (!fig) return;
     var btns = $$('.toggle[data-lens]'), say = $('#lens-say');
     var LINES = {
-      '111': 'When all three overlap, that is where an extra hour of your time has the most impact on the world.',
+      '111': 'When all three overlap, you have found the sweet spot: a problem that matters a lot, that few people are on, and that we can fix. That is where an extra hour of your time does the most good.',
       '110': 'This is a very important issue that not many people have thought about. But unfortunately, there\'s nothing we can really <i>do</i> about it, at least with our current technology and research.',
       '101': 'It\'s important, don\'t get us wrong, not to mention we know exactly how to fix it. But so many people are working on it already that your extra pair of hands could add more value somewhere else.',
-      '011': 'You know, it\'s nice to fix these small things. But there are much more pressing problems in the world we could be working on instead.',
-      '100': 'Look, everyone cares about it, including us. But you\'ve got so many people already working on it, and, like, what are we supposed to do?',
-      '010': 'Nobody is working on it.<br>There is probably a reason nobody is working on it.',
-      '001': 'We know how to fix it, and people are already fixing it. If you don\'t help fix it, don\'t worry. There are more important things you could be working on, and someone else will probably take your place.',
+      '011': 'You know, it\'s nice to fix these small things, and hardly anyone else is going to do it. But there are much more pressing problems in the world that we could be working on with that time instead.',
+      '100': 'Look, everyone cares about it, including us. But you\'ve got so many people already working on it, nobody has cracked it in thousands of years, and, like, what are we really supposed to do?',
+      '010': 'Nobody is working on it. There is probably a very good reason that nobody is working on it: it wouldn\'t change much for anyone, and even if you gave it your whole life, you would never finish.',
+      '001': 'We know how to fix it, and people are already fixing it. If you don\'t help, don\'t worry. There are more important things you could be working on, and someone else will probably take your place.',
       '000': 'It\'s fun, I get it. But thousands of people are already doing it, it\'s virtually impossible to get a <i>perfect</i> speedrun, and, let\'s face it, it\'s not that important in the grand scheme of things.'
     };
     function update() {
