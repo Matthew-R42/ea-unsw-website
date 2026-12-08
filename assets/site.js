@@ -201,7 +201,7 @@
       ctx.clearRect(0, 0, W, H);
       if (glow.spr && glow.a > 0.01) {
         /* the heart-shaped glow fades in as the dots settle into the bulb */
-        ctx.globalAlpha = 0.72 * glow.a;
+        ctx.globalAlpha = 0.54 * glow.a;
         ctx.drawImage(glow.spr, 0, 0, W, H);
         ctx.globalAlpha = 1;
       }
