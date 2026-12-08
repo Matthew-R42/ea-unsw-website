@@ -2639,3 +2639,5 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 @keyframes kind-ring { from { opacity: .5; transform: scale(.4); } to { opacity: 0; transform: scale(2.2); } }
 /* 8 Dec: repeated clicks should not select the word */
 .kind { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+/* 8 Dec: head and heart sentence on two lines */
+@media (min-width: 900px) { .together.two-line { max-width: 36em; font-size: min(2.5vw, 30px); text-wrap: balance; } }
