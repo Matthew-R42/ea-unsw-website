@@ -2367,3 +2367,5 @@ a.lens-ex b { text-align: center; }
 .itn-box { display: block; padding: 16px; border: 2px solid var(--ink); border-radius: var(--radius); background: #fff; }
 .itn-foot figcaption { margin-top: 10px; font-size: 16px; color: var(--ink); }
 .itn-foot figcaption a { color: inherit; font-weight: 700; }
+/* 8 Dec: the example card and diagram box stay put on hover */
+#prioritise a.lens-ex:hover, #prioritise a.lens-ex:focus-visible, #prioritise .itn-box:hover, #prioritise .itn-box:focus-visible { transform: none; box-shadow: none; }
