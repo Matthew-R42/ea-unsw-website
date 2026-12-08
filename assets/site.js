@@ -183,11 +183,13 @@
         gc.shadowBlur = pass[0] * scale * dpr; gc.shadowColor = pass[1];
         shapes.forEach(function (sh) { gc.fill(sh); });
       });
-      /* the inside of the glass glows too (round top + neck, just inside the bulb's line), so the area round the heart is lit */
+      /* fill in the dim gaps inside the glass (round the heart) so they match the glow along the bulb's lines, no brighter.
+         The glass shape sits a little inside the bulb's line, so it adds little where the lines already glow.
+         (No pixel read-back: privacy browsers scramble canvas reads.) */
       var glass = new Path2D();
-      glass.arc(7.64, 7.63, 6.3, 0, 6.2832);
-      glass.moveTo(2.6, 11.2); glass.lineTo(12.7, 11.2); glass.lineTo(11.2, 15.6); glass.quadraticCurveTo(7.6, 16.9, 4.1, 15.6); glass.closePath();
-      gc.shadowBlur = 2.6 * scale * dpr; gc.shadowColor = 'rgba(255,218,31,.8)';
+      glass.arc(7.64, 7.63, 5.4, 0, 6.2832);
+      glass.moveTo(3.6, 11.4); glass.lineTo(11.7, 11.4); glass.lineTo(10.6, 14.9); glass.quadraticCurveTo(7.6, 15.9, 4.7, 14.9); glass.closePath();
+      gc.shadowBlur = 2.4 * scale * dpr; gc.shadowColor = 'rgba(255,218,31,.42)';
       gc.fill(glass);
       if (calm) { glow.a = 1; draw(0); }
     }
