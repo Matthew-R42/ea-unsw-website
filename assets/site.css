@@ -2392,7 +2392,9 @@ a.lens-ex b { text-align: center; }
 @media (min-width: 981px) {
   #prioritise .toggles { margin-top: 0; }
   #prioritise a.lens-ex { margin-top: 0; }
-  #prioritise .lens-figure svg { margin-top: 24px; }
-  #prioritise .itn-more { margin-top: 84px; }
   #prioritise .itn-say { padding-top: 44px; }
 }
+/* 8 Dec: left column tightened so the ITN paragraph ends level with the bottom of the formula box */
+#prioritise .lens-tap { margin-bottom: 22px; }
+#prioritise .lens-say { margin: 20px 0; }
+@media (min-width: 981px) { #prioritise .itn-say { padding-top: 24px; margin-bottom: -5px; } }
