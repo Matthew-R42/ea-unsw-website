@@ -289,7 +289,7 @@
       '101': 'It\'s important, don\'t get us wrong, not to mention we know exactly how to fix it. But so many people are working on it already that your extra pair of hands could add more value somewhere else.',
       '011': 'You know, it\'s nice to fix these small things, and hardly anyone else is going to do it. But there are much more pressing problems in the world that we could be working on with that time instead.',
       '100': 'Look, everyone cares about it, including us. But you\'ve got so many people already working on it, it\'s tangled up in centuries of politics, and, like, what are we really supposed to do?',
-      '010': 'Nobody is working on it. There is probably a very good reason that nobody is working on it: it wouldn\'t change much for anyone, and even if you gave it your whole life, you would never finish.',
+      '010': 'Nobody is working on it. There is probably a very good reason that nobody is working on it: it literally just does not matter, and even if you gave it your whole life, you would never finish.',
       '001': 'We know how to fix it, and people are already fixing it. If you don\'t help, don\'t worry. There are more important things you could be working on, and someone else will probably take your place.',
       '000': 'It\'s fun, I get it. But thousands of people are already doing it, it\'s virtually impossible to get a <i>perfect</i> speedrun, and, let\'s face it, it\'s not that important in the grand scheme of things.'
     };
