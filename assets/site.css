@@ -2362,3 +2362,8 @@ a.lens-ex b { text-align: center; }
 @media (max-width: 760px) { .itn-foot { grid-template-columns: 1fr; gap: 20px; } }
 #prioritise .upcoming-head h2 { margin-bottom: 24px; }
 .itn-foot img { max-width: 360px; margin: 0 auto; }
+/* 8 Dec: only the diagram is boxed, with its link underneath */
+.itn-foot figure { margin: 0 auto; width: 100%; max-width: 396px; text-align: center; }
+.itn-box { display: block; padding: 16px; border: 2px solid var(--ink); border-radius: var(--radius); background: #fff; }
+.itn-foot figcaption { margin-top: 10px; font-size: 16px; color: var(--ink); }
+.itn-foot figcaption a { color: inherit; font-weight: 700; }
