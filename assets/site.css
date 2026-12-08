@@ -2576,3 +2576,4 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .pg-body .ev-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; scrollbar-width: thin; }
 .pg-body .ev-row > .ev-box { flex: 0 0 360px; scroll-snap-align: start; }
 @media (max-width: 700px) { .pg-body .ev-row > .ev-box { flex-basis: 74%; } }
+.timeline.pg-list .wk.pg-wk:not(#ow) { border-top-style: dashed; }
