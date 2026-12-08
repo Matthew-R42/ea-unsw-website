@@ -2338,3 +2338,7 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 @media (min-width: 761px) { #causes .upcoming-head h2 { max-width: none; white-space: nowrap; font-size: clamp(32px, 4.2vw, 50px); } }
 /* the italic "are" must flow as ordinary text, not as a separate flex item */
 #causes .upcoming-head h2 { display: block; }
+/* 8 Dec: What is EA: "Three questions" set as a subtitle */
+#prioritise .lens-sub { font: 800 clamp(24px, 2.4vw, 30px)/1.2 var(--display); letter-spacing: -0.015em; color: var(--ink); margin: 0 0 16px; }
+#prioritise .upcoming-head h2 { margin-bottom: 40px; }
+@media (min-width: 761px) { #prioritise .upcoming-head h2 { max-width: none; white-space: nowrap; font-size: min(3.8vw, 50px); } }
