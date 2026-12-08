@@ -2507,3 +2507,17 @@ a.lens-ex b { text-align: center; }
 .more-pic figcaption a { color: inherit; }
 @media (min-width: 701px) { .more-pic { position: absolute; left: 0; top: 0; width: 274px; height: 100%; } .more-card .more-pic img { object-fit: cover; object-position: left center; } }
 @media (max-width: 700px) { .more-card .more-pic img { height: 160px; object-fit: cover; } }
+/* 8 Dec: Code of Conduct page, and the note about it on the events page */
+.coc-note { margin: 0; color: #fff; font-size: 17px; }
+.coc-note a { color: var(--sun); text-underline-offset: 3px; }
+.coc-hero .wrap { grid-template-columns: 1fr; }
+.coc { max-width: 760px; }
+.coc h2 { margin: 48px 0 14px; font-size: clamp(26px, 3vw, 34px); }
+.coc h3 { margin: 26px 0 6px; font-size: 20px; }
+.coc p { margin: 0 0 14px; }
+.coc ul { margin: 0 0 14px; padding-left: 22px; }
+.coc li { margin-bottom: 8px; }
+.coc a { color: inherit; text-underline-offset: 3px; }
+.coc .coc-urgent { padding: 14px 18px; border: 2px solid var(--ink); border-radius: 12px; }
+.band.coc-band { background: var(--paper); }
+.coc-note a { white-space: nowrap; }
