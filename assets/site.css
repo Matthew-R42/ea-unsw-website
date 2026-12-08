@@ -2338,3 +2338,5 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 @media (min-width: 761px) { #causes .upcoming-head h2 { max-width: none; white-space: nowrap; font-size: min(3.5vw, 44px); } }
 /* the italic "are" must flow as ordinary text, not as a separate flex item */
 #causes .upcoming-head h2 { display: block; }
+/* 8 Dec: What is EA: the $50,000 is printed bigger than the $100 */
+.charity-col:first-child .price b { font-size: clamp(52px, 6.2vw, 80px); }
