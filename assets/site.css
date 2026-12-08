@@ -2403,3 +2403,5 @@ a.lens-ex b { text-align: center; }
 /* 8 Dec: question buttons: white when ticked, faded and dashed when not (no yellow) */
 #prioritise .toggle[aria-pressed="true"], #prioritise .toggle[aria-pressed="true"]:hover { background: #fff; color: #111; border: 2px solid #111; }
 #prioritise .toggle[aria-pressed="false"], #prioritise .toggle[aria-pressed="false"]:hover { background: transparent; color: var(--ink-soft); border: 2px dashed var(--ink-soft); }
+/* 8 Dec: ITN paragraph centred against the formula box again */
+@media (min-width: 981px) { #prioritise .itn-say { padding-top: 10px; margin-bottom: 28px; } }
