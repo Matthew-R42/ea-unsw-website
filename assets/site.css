@@ -2497,3 +2497,6 @@ a.lens-ex b { text-align: center; }
 @media (max-width: 700px) { .more-card { grid-template-areas: "img" "title" "text"; } }
 /* 8 Dec: closing sentence always on one line on wide screens (the column was only just wide enough) */
 @media (min-width: 981px) { .more-card { max-width: 960px; } .more-card p { white-space: nowrap; } }
+/* 8 Dec: cause card links stay on one line */
+.area a { white-space: nowrap; font-size: clamp(14px, 1.25vw, 16.5px); }
+@media (max-width: 900px) { .area a { font-size: 16px; } }
