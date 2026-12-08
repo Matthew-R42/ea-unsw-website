@@ -2432,3 +2432,7 @@ a.lens-ex b { text-align: center; }
 .pr-src { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--ink-soft); }
 .pr-src a { color: inherit; }
 @media (max-width: 600px) { .pr-grid { gap: 32px; } .pr-grid li { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: start; } .pr-grid img { width: 48px; height: 48px; } }
+/* 8 Dec: dashed dividers between the principles, as in the About us aims list */
+.pr-grid { gap: 0; }
+.pr-grid li { padding: 24px 0; border-bottom: 2px dashed var(--line); }
+.pr-grid li:last-child { border-bottom: 0; padding-bottom: 0; }
