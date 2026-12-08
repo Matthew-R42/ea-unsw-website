@@ -2361,3 +2361,4 @@ a.lens-ex b { text-align: center; }
 .itn-foot img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; }
 @media (max-width: 760px) { .itn-foot { grid-template-columns: 1fr; gap: 20px; } }
 #prioritise .upcoming-head h2 { margin-bottom: 24px; }
+.itn-foot img { max-width: 360px; margin: 0 auto; }
