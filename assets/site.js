@@ -128,8 +128,8 @@
     function inBulb(x, y) { for (var k = 0; k < shapes.length; k++) { if (probe.isPointInPath(shapes[k], x, y)) return k + 1; } return 0; }
     /* the heart filament: all of shape 3, plus the right half of the heart inside shape 4 */
     function isHeart(k, x, y) { return k === 3 || (k === 4 && x > 6.6 && y > 6.3 && y < 16.8 && x < (y > 12.5 ? 10.45 : 12.1)); }
-    /* 8 Dec: the bulb's lines drawn half as thick: keep only points at least a quarter of the line width (1.68) inside the shape, i.e. the middle half of each line */
-    var CORE = 0.42, RING = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7071, .7071], [-.7071, .7071], [.7071, -.7071], [-.7071, -.7071]];
+    /* 8 Dec: the bulb's lines drawn 80% as thick: keep only points at least a tenth of the line width (1.68) inside the shape, i.e. the middle 80% of each line */
+    var CORE = 0.168, RING = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7071, .7071], [-.7071, .7071], [.7071, -.7071], [-.7071, -.7071]];
     function core(x, y) { for (var i = 0; i < RING.length; i++) { if (!inBulb(x + RING[i][0] * CORE, y + RING[i][1] * CORE)) return false; } return true; }
     var AREA = (function () { var c = 0; for (var y = 0.05; y < 24; y += 0.1) for (var x = 0.05; x < 15.3; x += 0.1) if (inBulb(x, y)) c++; return c * 0.01; })();
     /* dots spread evenly through the filled bulb (jittered grid), n of them */
