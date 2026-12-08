@@ -2438,3 +2438,5 @@ a.lens-ex b { text-align: center; }
 .pr-grid li:last-child { border-bottom: 0; padding-bottom: 0; }
 /* 8 Dec: principles intro left aligned, same width as the list below it */
 .pr-lead { max-width: 760px; text-align: left; margin-bottom: 12px; }
+/* 8 Dec: principles intro larger, so it fills its three lines */
+@media (min-width: 981px) { .pr-lead { font-size: 19.6px; } }
