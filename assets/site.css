@@ -2500,3 +2500,10 @@ a.lens-ex b { text-align: center; }
 /* 8 Dec: cause card links stay on one line */
 .area a { white-space: nowrap; font-size: clamp(14px, 1.25vw, 16.5px); }
 @media (max-width: 900px) { .area a { font-size: 16px; } }
+/* 8 Dec: photo credit printed inside the closing picture */
+.more-pic { grid-area: img; position: relative; margin: 0; width: 100%; }
+.more-card .more-pic img { position: static; width: 100%; height: 100%; }
+.more-pic figcaption { position: absolute; right: 8px; bottom: 6px; padding: 1px 7px; border-radius: 6px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 10.5px; line-height: 1.5; white-space: nowrap; }
+.more-pic figcaption a { color: inherit; }
+@media (min-width: 701px) { .more-pic { position: absolute; left: 0; top: 0; width: 274px; height: 100%; } .more-card .more-pic img { object-fit: cover; object-position: left center; } }
+@media (max-width: 700px) { .more-card .more-pic img { height: 160px; object-fit: cover; } }
