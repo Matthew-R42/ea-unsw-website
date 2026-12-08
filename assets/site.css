@@ -2378,3 +2378,5 @@ a.lens-ex b { text-align: center; }
   #prioritise .lens > div:first-child { display: flex; flex-direction: column; }
   #prioritise .itn-say { margin-top: auto; padding-top: 20px; margin-bottom: -5px; }
 }
+/* 8 Dec: question buttons a little higher */
+@media (min-width: 981px) { #prioritise .toggles { margin-top: -8px; } #prioritise a.lens-ex { margin-top: 30px; } }
