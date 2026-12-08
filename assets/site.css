@@ -2311,3 +2311,5 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 .charity-col .price { justify-content: center; }
 /* 8 Dec: What is EA: the example's intro line is upright, not italic */
 .ex-band .together.ex-lead { font-style: normal; }
+/* 8 Dec: What is EA: the paragraph under "Which one would you choose?" is justified, as wide as the two charity columns */
+.ex-band2[aria-labelledby="buy-h"] .together { max-width: 1080px; text-align: justify; text-align-last: center; hyphens: auto; text-wrap: pretty; }
