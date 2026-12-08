@@ -2457,3 +2457,5 @@ a.lens-ex b { text-align: center; }
 .area a { margin-top: auto; padding-top: 8px; align-self: flex-start; color: #fff; font-weight: 700; text-underline-offset: 4px; }
 .area a:hover, .area a:focus-visible { color: #fff; }
 @media (max-width: 900px) { .area-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+/* 8 Dec: cause areas intro centred, narrowed to two lines */
+#causes .choose-text { max-width: 820px; text-align: center; text-wrap: balance; }
