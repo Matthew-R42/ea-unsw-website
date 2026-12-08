@@ -2527,3 +2527,7 @@ a.lens-ex b { text-align: center; }
 /* 8 Dec: plain text, above the week buttons */
 p.coc-callout.wrap { margin: 24px auto 8px; padding-block: 0; border: 0; border-radius: 0; background: none; color: var(--ink); }
 p.coc-callout.wrap a { color: var(--ink); }
+/* 8 Dec: Code of Conduct line larger, in its own section; the week buttons start a new one below */
+.coc-top { padding: 36px 0 40px; }
+p.coc-callout.wrap { margin-block: 0; font-size: clamp(21px, 2.4vw, 30px); text-wrap: balance; }
+.coc-top + .strip-bar { border-top: 2px solid var(--line); padding-top: 16px; }
