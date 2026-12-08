@@ -2347,7 +2347,7 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 /* 8 Dec: photos in place of the drawn icons beside each example, and a nudge to click */
 .lens-ex img.art { object-fit: cover; border-radius: 12px; border: 2px solid var(--ink); background: #fff; display: block; }
 #prioritise .lens-sub { margin-bottom: 4px; }
-.lens-tap { margin: 0 0 16px; text-align: center; font: 600 18px/1.3 var(--hand); color: var(--ink); transform: rotate(-1.5deg); }
+.lens-tap { margin: 0 0 16px; text-align: center; font: 600 18px/1.3 var(--hand); color: var(--ink); }
 /* 8 Dec: transparent icons, centred problem name, no hover shadow, tighter top, unboxed footnote */
 .lens-ex img.art { object-fit: contain; border: 0; border-radius: 0; background: none; }
 a.lens-ex b { text-align: center; }
