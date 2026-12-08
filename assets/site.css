@@ -2331,3 +2331,6 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 .more-links b { font: 800 19px/1.25 var(--display); }
 .more-links span { font-size: 15.5px; color: var(--ink-soft); }
 @media (max-width: 640px) { .more-links { grid-template-columns: 1fr; } }
+/* 8 Dec: What is EA: link under the cause areas */
+.causes-more { margin: 28px auto 0; font-weight: 700; }
+.causes-more a { color: var(--ink); }
