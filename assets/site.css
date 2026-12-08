@@ -2459,3 +2459,6 @@ a.lens-ex b { text-align: center; }
 @media (max-width: 900px) { .area-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
 /* 8 Dec: cause areas intro centred, narrowed to two lines */
 #causes .choose-text { max-width: 820px; text-align: center; text-wrap: balance; }
+/* 8 Dec: note under the cause area cards */
+.areas-after { max-width: 820px; margin: 32px auto 0; text-align: center; text-wrap: balance; }
+.areas-after a { color: inherit; text-underline-offset: 3px; }
