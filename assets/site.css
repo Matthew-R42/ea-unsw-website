@@ -2410,3 +2410,5 @@ a.lens-ex b { text-align: center; }
 /* 8 Dec: formula box up with the circles; paragraph follows so it stays centred on it */
 @media (min-width: 981px) { #prioritise .itn-more, #prioritise .itn-say { position: relative; top: -24px; } #prioritise .lens-tap { margin-bottom: 14px; } }
 @media (min-width: 981px) { #prioritise .lens { margin-bottom: -24px; } }
+/* 8 Dec: paragraph no longer centred: its last line is level with the bottom of the formula box */
+@media (min-width: 981px) { #prioritise .itn-say { margin-bottom: -5px; } }
