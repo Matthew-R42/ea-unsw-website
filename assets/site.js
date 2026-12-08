@@ -154,7 +154,7 @@
       var bw = ar.width, bh = ar.height, bx = ar.left - hr.left, by = ar.top - hr.top;
       /* 8 Dec: bulb 1.25x bigger (may spill past the art box into the hero, which the canvas covers) */
       var scale = Math.min(bw / 17, bh / 26.5) * 0.9 * (W < 700 ? 1.15 : 1.25);   /* phones: no room for more */
-      var ox = bx + (bw - 15.28 * scale) / 2, oy = by + (bh - 24 * scale) / 2;
+      var ox = bx + (bw - 15.28 * scale) / 2, oy = by + (bh - 24 * scale) / 2 - (W < 700 ? 6 : 26);   /* sits a little high */
       var old = parts;
       parts = [];
       samples(W < 700 ? 500 : 850).forEach(function (pt) {
