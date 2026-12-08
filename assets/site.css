@@ -2571,10 +2571,23 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
   .pg-head h2 { display: inline; }
   .pg-head span { display: inline; margin-left: 10px; }
 }
-/* trial: details in each box, and each week's events scroll sideways */
+/* trial: details in each box */
 .ev-date.pg-when { display: block; line-height: 1.6; }
-.pg-body .ev-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; scrollbar-width: thin; }
-.pg-body .ev-row > .ev-box { flex: 0 0 360px; scroll-snap-align: start; }
-@media (max-width: 700px) { .pg-body .ev-row > .ev-box { flex-basis: 74%; } }
 .timeline.pg-list .wk.pg-wk:not(#ow) { border-top-style: dashed; }
 .ev-date.pg-when { white-space: nowrap; }
+/* trial: each week slides like the home page row (arrows, drag, fading edges), kept inside its column */
+.pg-body .ev-car { width: auto; margin-left: 0; }
+.pg-body .ev-car-track { padding: 8px 0 14px; --l: 80px; --r: 80px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--l), #000 calc(100% - var(--r)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--l), #000 calc(100% - var(--r)), transparent 100%); }
+.pg-body .ev-car:has(.ev-car-btn.prev:disabled) .ev-car-track { --l: 0px; }
+.pg-body .ev-car:has(.ev-car-btn.next:disabled) .ev-car-track { --r: 0px; }
+.pg-body .ev-car .ev-box { flex: 0 0 360px; }
+.pg-body .ev-car-btn { top: 98px; }
+.pg-body .ev-car-btn.prev { left: -24px; }
+.pg-body .ev-car-btn.next { right: -24px; }
+@media (max-width: 640px) {
+  .pg-body .ev-car .ev-box { flex: 0 0 min(64vw, 280px); }
+  .pg-body .ev-car-track { -webkit-mask-image: none; mask-image: none; }
+  .pg-body .ev-car-btn { top: calc(8px + min(64vw, 280px) * .707); }
+  .pg-body .ev-car-btn.prev { left: -8px; }
+  .pg-body .ev-car-btn.next { right: -8px; }
+}
