@@ -2544,3 +2544,7 @@ p.coc-callout.wrap { max-width: var(--wrap); margin-inline: auto; }
 p.coc-callout.wrap { padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); }
 /* back to centred, 2px lower */
 p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
+/* 8 Dec: Code of Conduct uses the same page width as everywhere else, with a plain title */
+.wrap.coc { max-width: var(--wrap); }
+.coc p, .coc ul { max-width: none; }
+.coc h1 { margin: 0 0 28px; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.1; }
