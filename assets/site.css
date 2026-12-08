@@ -2626,3 +2626,9 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 @media (max-width: 520px) { .past-grid { grid-template-columns: minmax(0, 1fr); } }
 .band:has(.timeline.pg-list) { padding-bottom: 0; }   /* so Past events follows Week 10 like another week */
 .past-band .past { border-top-style: dashed; }
+/* 8 Dec: past events centred, heading and the short last row */
+.past summary { justify-content: center; }
+.past-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.past-grid li { flex: 0 0 calc((100% - 48px) / 4); }
+@media (max-width: 960px) { .past-grid li { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 520px) { .past-grid li { flex-basis: 100%; } }
