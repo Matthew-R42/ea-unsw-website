@@ -2305,3 +2305,5 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 /* 8 Dec: the example's intro sits on one line (it wraps on narrower screens, where one line would be unreadably small) */
 .ex-band .together.ex-lead { max-width: none; }
 @media (min-width: 900px) { .ex-band .together.ex-lead { white-space: nowrap; font-size: min(2.25vw, 26px); } }
+/* 8 Dec: on phones the "Bringing Effective Altruism to UNSW" heading is centred */
+@media (max-width: 760px) { .intro-copy h2 { text-align: center; text-wrap: balance; } }
