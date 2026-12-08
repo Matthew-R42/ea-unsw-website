@@ -2487,3 +2487,7 @@ a.lens-ex b { text-align: center; }
 }
 /* 8 Dec: wider picture so the Effective Altruism Global sign is not cropped */
 @media (min-width: 701px) { .more-card { padding-left: 304px; } .more-card img { width: 274px; object-position: left center; } .more-card { max-width: 980px; } }
+/* 8 Dec: closing section without a box */
+.more-card { border: 0; border-radius: 0; background: none; overflow: visible; }
+.more-card img { border-radius: var(--radius); }
+@media (min-width: 701px) { .more-card { padding-right: 0; } }
