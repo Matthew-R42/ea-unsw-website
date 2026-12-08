@@ -2307,3 +2307,5 @@ a.do-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--
 @media (min-width: 900px) { .ex-band .together.ex-lead { white-space: nowrap; font-size: min(2.25vw, 26px); } }
 /* 8 Dec: on phones the "Bringing Effective Altruism to UNSW" heading is centred */
 @media (max-width: 760px) { .intro-copy h2 { text-align: center; text-wrap: balance; } }
+/* 8 Dec: What is EA: the two prices are centred under their charity */
+.charity-col .price { justify-content: center; }
