@@ -2637,3 +2637,5 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 /* 8 Dec: a much fainter, smaller click ring */
 .kind-ring { border-width: 1px; border-color: rgba(255, 218, 31, .45); box-shadow: none; }
 @keyframes kind-ring { from { opacity: .5; transform: scale(.4); } to { opacity: 0; transform: scale(2.2); } }
+/* 8 Dec: repeated clicks should not select the word */
+.kind { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }

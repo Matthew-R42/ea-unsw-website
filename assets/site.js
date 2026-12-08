@@ -456,6 +456,7 @@
         p.addEventListener('animationend', function (ev) { if (ev.target === p) gone(); }); setTimeout(gone, 900);
       });
     }
+    k.addEventListener('mousedown', function (e) { if (e.detail > 1) e.preventDefault(); });   /* no double or triple click selecting the line */
     k.addEventListener('click', spread);
     k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spread(); } });
   });
