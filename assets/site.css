@@ -2369,3 +2369,6 @@ a.lens-ex b { text-align: center; }
 .itn-foot figcaption a { color: inherit; font-weight: 700; }
 /* 8 Dec: the example card and diagram box stay put on hover */
 #prioritise a.lens-ex:hover, #prioritise a.lens-ex:focus-visible, #prioritise .itn-box:hover, #prioritise .itn-box:focus-visible { transform: none; box-shadow: none; }
+/* 8 Dec: close the gap under the problem card: footnote text starts right below it */
+.itn-foot { margin-top: 20px; align-items: start; }
+@media (min-width: 981px) { .itn-foot p { margin-top: -34px; } }
