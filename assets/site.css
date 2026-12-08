@@ -2537,3 +2537,5 @@ p.coc-callout.wrap { margin-block: 0; font-size: clamp(21px, 2.4vw, 30px); text-
 .coc-heart { display: inline-block; width: .9em; height: .9em; vertical-align: -.08em; fill: var(--sun); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
 /* one underline under the words and the heart (text-decoration skips over the svg, so it is drawn as a line) */
 p.coc-callout.wrap a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 94% / 100% 2px no-repeat; }
+/* 8 Dec: text tucked up into the wave so the section is slimmer still */
+.coc-top { position: relative; z-index: 2; margin-top: -18px; padding: 0 0 6px; }
