@@ -128,13 +128,16 @@
     function inBulb(x, y) { for (var k = 0; k < shapes.length; k++) { if (probe.isPointInPath(shapes[k], x, y)) return k + 1; } return 0; }
     /* the heart filament: all of shape 3, plus the right half of the heart inside shape 4 */
     function isHeart(k, x, y) { return k === 3 || (k === 4 && x > 6.6 && y > 6.3 && y < 16.8 && x < (y > 12.5 ? 10.45 : 12.1)); }
+    /* 8 Dec: the bulb's lines drawn half as thick: keep only points at least a quarter of the line width (1.68) inside the shape, i.e. the middle half of each line */
+    var CORE = 0.42, RING = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7071, .7071], [-.7071, .7071], [.7071, -.7071], [-.7071, -.7071]];
+    function core(x, y) { for (var i = 0; i < RING.length; i++) { if (!inBulb(x + RING[i][0] * CORE, y + RING[i][1] * CORE)) return false; } return true; }
     var AREA = (function () { var c = 0; for (var y = 0.05; y < 24; y += 0.1) for (var x = 0.05; x < 15.3; x += 0.1) if (inBulb(x, y)) c++; return c * 0.01; })();
     /* dots spread evenly through the filled bulb (jittered grid), n of them */
     function samples(n) {
       var g = Math.sqrt(AREA / n), out = [];
       for (var y = g / 2; y < 24; y += g) for (var x = g / 2; x < 15.3; x += g) {
         var jx = x + (Math.random() - 0.5) * g * 0.6, jy = y + (Math.random() - 0.5) * g * 0.6, k = inBulb(jx, jy);
-        if (k) out.push({ x: jx, y: jy, heart: isHeart(k, jx, jy) });
+        if (k && core(jx, jy)) out.push({ x: jx, y: jy, heart: isHeart(k, jx, jy) });
       }
       return out;
     }
@@ -174,11 +177,11 @@
       glow.spr = doc.createElement('canvas'); glow.spr.width = canvas.width; glow.spr.height = canvas.height;
       var gc = glow.spr.getContext('2d'), L = glow.spr.width + 200;
       gc.setTransform(dpr * scale, 0, 0, dpr * scale, ox * dpr - L, oy * dpr);
-      gc.lineJoin = gc.lineCap = 'round'; gc.lineWidth = 0.6;
+      
       gc.fillStyle = gc.strokeStyle = '#000'; gc.shadowOffsetX = L;
       [[5.5, 'rgba(255,218,31,.55)'], [2.2, 'rgba(255,218,31,.2)']].forEach(function (pass) {
         gc.shadowBlur = pass[0] * scale * dpr; gc.shadowColor = pass[1];
-        shapes.forEach(function (sh) { gc.fill(sh); gc.stroke(sh); });
+        shapes.forEach(function (sh) { gc.fill(sh); });
       });
       if (calm) { glow.a = 1; draw(0); }
     }
