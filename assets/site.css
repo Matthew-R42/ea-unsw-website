@@ -2407,3 +2407,6 @@ a.lens-ex b { text-align: center; }
 @media (min-width: 981px) { #prioritise .itn-say { padding-top: 10px; margin-bottom: 28px; } }
 /* 8 Dec: circles higher; the formula box below stays where it is */
 @media (min-width: 981px) { #prioritise .lens-figure svg { position: relative; top: -32px; } }
+/* 8 Dec: formula box up with the circles; paragraph follows so it stays centred on it */
+@media (min-width: 981px) { #prioritise .itn-more, #prioritise .itn-say { position: relative; top: -24px; } #prioritise .lens-tap { margin-bottom: 14px; } }
+@media (min-width: 981px) { #prioritise .lens { margin-bottom: -24px; } }
