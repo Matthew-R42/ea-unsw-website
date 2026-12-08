@@ -2533,4 +2533,5 @@ p.coc-callout.wrap { margin-block: 0; font-size: clamp(21px, 2.4vw, 30px); text-
 .coc-top + .strip-bar { border-top: 2px solid var(--line); padding-top: 16px; }
 /* 8 Dec: as large as fits on one line, in a slimmer section (phones keep two lines so it stays readable) */
 .coc-top { padding: 12px 0 14px; }
-@media (min-width: 701px) { p.coc-callout.wrap { white-space: nowrap; font-size: min(35.5px, calc((100vw - 90px) / 31)); } }
+@media (min-width: 701px) { p.coc-callout.wrap { white-space: nowrap; font-size: min(34.5px, calc((100vw - 90px) / 32)); } }
+.coc-heart { display: inline-block; width: .9em; height: .9em; vertical-align: -.08em; fill: var(--sun); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
