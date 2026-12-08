@@ -2577,3 +2577,4 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .pg-body .ev-row > .ev-box { flex: 0 0 360px; scroll-snap-align: start; }
 @media (max-width: 700px) { .pg-body .ev-row > .ev-box { flex-basis: 74%; } }
 .timeline.pg-list .wk.pg-wk:not(#ow) { border-top-style: dashed; }
+.ev-date.pg-when { white-space: nowrap; }
