@@ -2542,3 +2542,5 @@ p.coc-callout.wrap a { text-decoration: none; background: linear-gradient(curren
 p.coc-callout.wrap { text-align: left; }
 p.coc-callout.wrap { max-width: var(--wrap); margin-inline: auto; }
 p.coc-callout.wrap { padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); }
+/* back to centred, 2px lower */
+p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
