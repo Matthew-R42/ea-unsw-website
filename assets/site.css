@@ -2632,3 +2632,4 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .past-grid li { flex: 0 0 calc((100% - 48px) / 4); }
 @media (max-width: 960px) { .past-grid li { flex-basis: calc((100% - 16px) / 2); } }
 @media (max-width: 520px) { .past-grid li { flex-basis: 100%; } }
+.foot-legal a[href="code-of-conduct.html"] { white-space: nowrap; }
