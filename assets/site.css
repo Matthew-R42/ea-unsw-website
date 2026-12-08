@@ -2414,3 +2414,5 @@ a.lens-ex b { text-align: center; }
 @media (min-width: 981px) { #prioritise .itn-say { margin-bottom: -5px; } }
 /* 8 Dec: problem card a touch higher */
 @media (min-width: 981px) { #prioritise a.lens-ex { position: relative; top: -10px; } }
+/* 8 Dec: problem card a little taller */
+@media (min-width: 981px) { #prioritise a.lens-ex { padding-block: 24px; } }
