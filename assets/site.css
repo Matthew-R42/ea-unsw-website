@@ -2598,3 +2598,7 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .timeline.pg-list .wk.pg-wk.wk-rest { padding-bottom: 18px; }
 .timeline.pg-list { gap: 0; }   /* the old timeline left a 40px gap between weeks */
 .pg-body .ev-car-track { padding-bottom: 20px; }
+/* trial: 50% more room above and below each week */
+.timeline.pg-list .wk.pg-wk { padding-top: 30px; }
+.pg-body .ev-car-track { padding-bottom: 30px; }
+.timeline.pg-list .wk.pg-wk.wk-rest { padding-bottom: 30px; }
