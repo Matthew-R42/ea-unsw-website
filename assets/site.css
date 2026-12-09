@@ -2672,3 +2672,6 @@ header.site-head .brand-text > b { width: fit-content; }
 #prioritise .toggle-row .toggles { margin-top: 0; }
 /* 9 Dec 2026: "Three questions" a little higher */
 #prioritise .lens-sub { position: relative; top: -10px; }
+/* 9 Dec 2026: the problem card now comes straight after the buttons, with the "When all three overlap" text under it */
+#prioritise a.lens-ex { margin-top: 22px; }
+#prioritise .lens-say { margin: 20px 0 0; }
