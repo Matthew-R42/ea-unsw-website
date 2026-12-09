@@ -2670,3 +2670,5 @@ header.site-head .brand-text > b { width: fit-content; }
   #prioritise .lens-figure svg { top: -32px; margin-bottom: -32px; }
 }
 #prioritise .toggle-row .toggles { margin-top: 0; }
+/* 9 Dec 2026: "Three questions" a little higher */
+#prioritise .lens-sub { position: relative; top: -10px; }
