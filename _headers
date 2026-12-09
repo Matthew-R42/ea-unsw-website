@@ -1,5 +1,0 @@
-# Cloudflare Pages headers. src/ and tools/ are build sources and test pages, not part of the site.
-/src/*
-  X-Robots-Tag: noindex
-/tools/*
-  X-Robots-Tag: noindex
