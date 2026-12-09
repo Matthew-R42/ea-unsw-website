@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><title>contrast test</title>
+<style>body{font:12px/1.4 monospace;margin:10px;white-space:pre-wrap}iframe{position:absolute;left:-5000px;width:1300px;height:900px}</style>
+<body><div id="o">running...</div><img src="/__wait.gif" alt="" width="1" height="1">
+<script>
+/* For every visible bit of text, compare its colour with the first solid background behind it.
+   Reports text under 3:1 in dark mode that is fine (>= 3:1) in light mode. */
+const PAGES = ['index', 'what-is-ea', 'events', 'fellowship', 'team', 'subcommittee', 'fellowship-signup'];
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+const out = [];
+let done = false, n = 0;
+(function hold() { if (done) return; const h = new Image(); h.src = '/__wait.gif?h' + (n++); document.body.appendChild(h); setTimeout(hold, 2000); })();
+function parse(c) { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
+function lum(c) { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
+function mix(top, bot) { const a = top.a; return { r: top.r * a + bot.r * (1 - a), g: top.g * a + bot.g * (1 - a), b: top.b * a + bot.b * (1 - a), a: 1 }; }
+function bgOf(w, el) {
+  const layers = [];
+  for (let e = el; e; e = e.parentElement) {
+    const cs = w.getComputedStyle(e), c = parse(cs.backgroundColor);
+    if (c && c.a > 0) { layers.push(c); if (c.a >= 0.99) break; }
+  }
+  let base = { r: 255, g: 255, b: 255, a: 1 };
+  for (let i = layers.length - 1; i >= 0; i--) base = mix(layers[i], base);
+  return base;
+}
+function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function scan(w) {
+  const d = w.document, res = new Map();
+  const walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    const txt = t.textContent.trim(); if (!txt) continue;
+    const el = t.parentElement; if (!el || el.closest('script,style,noscript,[hidden],[aria-hidden="true"] svg')) continue;
+    const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    const cs = w.getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+    let op = 1; for (let e = el; e; e = e.parentElement) op *= +w.getComputedStyle(e).opacity; if (op < 0.2) continue;
+    const fg = parse(cs.color); if (!fg || fg.a === 0) continue;   // transparent text (redaction bars)
+    const bg = bgOf(w, el), k = ratio(mix(fg, bg), bg);
+    const path = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : '') + ' < ' + (el.parentElement ? el.parentElement.tagName.toLowerCase() + '.' + String(el.parentElement.className).trim().split(/\s+/).join('.') : '');
+    const key = path + ' |' + txt.slice(0, 30);
+    if (!res.has(key)) res.set(key, k);
+  }
+  return res;
+}
+function load(src) { return new Promise(res => { const f = document.createElement('iframe'); f.src = src; f.onload = () => res(f); document.body.appendChild(f); }); }
+(async () => {
+  try {
+    for (const p of PAGES) {
+      const [fl, fd] = await Promise.all([load('/' + p + '.html?still&theme=light'), load('/' + p + '.html?still&theme=dark')]);
+      await fl.contentWindow.document.fonts.ready; await wait(200);
+      for (const f of [fl, fd]) f.contentWindow.document.querySelectorAll('[data-reveal]').forEach(e => e.classList.add('in', 'shown', 'revealed'));
+      await wait(300);
+      const L = scan(fl.contentWindow), D = scan(fd.contentWindow);
+      const bad = [...D].filter(([k, v]) => v < 3 && (L.get(k) ?? 9) >= 3);
+      out.push((bad.length ? 'FAIL ' : 'PASS ') + p + ': ' + bad.length + ' low-contrast texts in dark (of ' + D.size + ')');
+      bad.slice(0, 25).forEach(([k, v]) => out.push('   ' + v.toFixed(2) + '  ' + k.slice(0, 150)));
+      fl.remove(); fd.remove();
+    }
+  } catch (e) { out.push('ERROR ' + e); }
+  document.getElementById('o').textContent = out.join('\n'); done = true;
+})();
+</script>

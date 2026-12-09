@@ -88,29 +88,6 @@
     });
   }
 
-  /* Countdown to a date, in whole days, Sydney time */
-  $$('[data-countdown]').forEach(function (el) {
-    var target = new Date(el.getAttribute('data-countdown') + 'T00:00:00+11:00').getTime();
-    var days = Math.ceil((target - Date.now()) / 86400000);
-    var out = $('[data-days]', el);
-    if (!out) return;
-    if (days > 1) out.textContent = 'in ' + days + ' days';
-    else if (days === 1) out.textContent = 'tomorrow';
-    else if (days > -5) out.textContent = 'this week';
-    else el.hidden = true;
-  });
-
-  /* Copy buttons */
-  $$('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy'), label = btn.textContent;
-      function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 1600); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Select and copy'); });
-      } else { done('Select and copy'); }
-    });
-  });
-
   /* Hero: dots that gather into the EA lightbulb */
   (function () {
     var canvas = $('#bulb-canvas');
@@ -131,13 +108,31 @@
     /* 8 Dec: the bulb's lines drawn 80% as thick: keep only points at least a tenth of the line width (1.68) inside the shape, i.e. the middle 80% of each line */
     var CORE = 0.168, RING = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7071, .7071], [-.7071, .7071], [.7071, -.7071], [-.7071, -.7071]];
     function core(x, y) { for (var i = 0; i < RING.length; i++) { if (!inBulb(x + RING[i][0] * CORE, y + RING[i][1] * CORE)) return false; } return true; }
+    /* The real logo's shading, from CEA's lightbulb SVG (same 16 x 24 units as BULB): each shaded part runs from
+       #33CCDA at (x0, y0) to a darker stop at (x1, y1), padded past both ends like SVG. The site's dots keep their own
+       colours (teal bulb, yellow heart), so each dot is darkened by the brightness ratio of the logo's colour there:
+       #008FA3 / #33CCDA = 0.748 for the coils, #1B5266 / #33CCDA = 0.468 for the left half of the heart.
+       [shape, x0, y0, x1, y1, darkest]; the bulb outline (shape 4) is flat in the logo. */
+    var SHADE = [[1, 8.76166, 25.0197, 8.76166, 23.4191, 0.252], [2, 8.00189, 21.4117, 8.00189, 18.7037, 0.252], [3, 5.64778, 8.59558, 10.0613, 9.24659, 0.532]];
+    function shadeAt(k, x, y) {
+      for (var i = 0; i < SHADE.length; i++) {
+        var g = SHADE[i]; if (g[0] !== k) continue;
+        var vx = g[3] - g[1], vy = g[4] - g[2];
+        return g[5] * clamp(((x - g[1]) * vx + (y - g[2]) * vy) / (vx * vx + vy * vy), 0, 1);
+      }
+      return 0;
+    }
+    function shadeCol(hex, d) {
+      var n = parseInt(hex.slice(1), 16), f = 1 - d;
+      return 'rgb(' + Math.round((n >> 16) * f) + ',' + Math.round((n >> 8 & 255) * f) + ',' + Math.round((n & 255) * f) + ')';
+    }
     var AREA = (function () { var c = 0; for (var y = 0.05; y < 24; y += 0.1) for (var x = 0.05; x < 15.3; x += 0.1) if (inBulb(x, y)) c++; return c * 0.01; })();
     /* dots spread evenly through the filled bulb (jittered grid), n of them */
     function samples(n) {
       var g = Math.sqrt(AREA / n), out = [];
       for (var y = g / 2; y < 24; y += g) for (var x = g / 2; x < 15.3; x += g) {
         var jx = x + (Math.random() - 0.5) * g * 0.6, jy = y + (Math.random() - 0.5) * g * 0.6, k = inBulb(jx, jy);
-        if (k && core(jx, jy)) out.push({ x: jx, y: jy, heart: isHeart(k, jx, jy) });
+        if (k && core(jx, jy)) out.push({ x: jx, y: jy, heart: isHeart(k, jx, jy), shade: shadeAt(k, jx, jy) });
       }
       return out;
     }
@@ -160,7 +155,7 @@
       samples(W < 700 ? 500 : 850).forEach(function (pt) {
         parts.push({
           tx: ox + pt.x * scale, ty: oy + pt.y * scale,
-          heart: pt.heart, r: (pt.heart ? 1.5 : 1.3) + Math.random() * 1.3,
+          heart: pt.heart, col: shadeCol(pt.heart ? '#ffda1f' : '#1fa3bd', pt.shade), r: (pt.heart ? 1.5 : 1.3) + Math.random() * 1.3,
           seed: Math.random() * 6.28, delay: 250 + Math.random() * 1500 + (pt.y / 24) * 500
         });
       });
@@ -208,7 +203,7 @@
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         ctx.globalAlpha = p.free ? p.a : 0.95;
-        ctx.fillStyle = p.free ? '#a9dfe6' : (p.heart ? '#ffda1f' : '#1fa3bd');
+        ctx.fillStyle = p.free ? '#a9dfe6' : p.col;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);
         ctx.fill();
@@ -285,17 +280,7 @@
   (function () {
     var fig = $('#lens-figure');
     if (!fig) return;
-    var btns = $$('.toggle[data-lens]'), say = $('#lens-say');
-    var LINES = {
-      '111': 'When all three overlap, you\'ve found the sweet spot: a problem that matters a lot, that few people are working on, and that we can fix. That is where an extra hour of your time can do the most good.',
-      '110': 'This is a very important issue that not many people have thought about. But unfortunately, there\'s nothing we can really <i>do</i> about it, at least, not with our current technology and research.',
-      '101': 'It\'s important, don\'t get us wrong, not to mention we know exactly how to fix it. But so many people are working on it already that your extra pair of hands could add more value somewhere else.',
-      '011': 'You know, it\'s nice to fix these small things, and hardly anyone else is going to do it. But there are much more pressing problems in the world that we could be working on with that time instead.',
-      '100': 'Look, everyone cares about it, including us. But you\'ve got so many people already working on it, it\'s tangled up in centuries of politics, and, like, what are we really supposed to do?',
-      '010': 'Nobody is working on it. There is probably a very good reason that nobody is working on it: it literally just does not matter, and even if you gave it your whole life, you would never finish.',
-      '001': 'We know how to fix it, and people are already fixing it. If you don\'t help, don\'t worry. There are more important things you could be working on, and someone else will probably take your place.',
-      '000': 'It\'s fun, I get it. But thousands of people are already doing it, it\'s virtually impossible to get a <i>perfect</i> speedrun, and, let\'s face it, it\'s not that important in the grand scheme of things.'
-    };
+    var btns = $$('.toggle[data-lens]');
     function update() {
       var key = btns.map(function (b) { return b.getAttribute('aria-pressed') === 'true' ? '1' : '0'; }).join('');
       btns.forEach(function (b) {
@@ -304,19 +289,18 @@
         /* the yellow centre is drawn from copies of the circles; move them too so the yellow follows the circle as it slides */
         $$('.m-' + id.slice(5), fig).forEach(function (m) { m.classList.toggle('off', off); });
       });
+      /* shade exactly the part of the diagram that matches the buttons: inside every ticked circle and outside every unticked one */
+      var h = '';
+      if (key !== '000') {
+        h = '<rect class="lens-core" x="-100" y="-100" width="600" height="600"/>';
+        ['a', 'b', 'c'].forEach(function (x, i) { if (key[i] === '0') h = '<g mask="url(#not-' + x + ')">' + h + '</g>'; });
+        ['a', 'b', 'c'].forEach(function (x, i) { if (key[i] === '1') h = '<g clip-path="url(#clip-' + x + ')">' + h + '</g>'; });
+      }
+      $('#lens-region', fig).innerHTML = h;
       fig.classList.toggle('all', key === '111');
       fig.setAttribute('data-n', key.split('1').length - 1);   /* how many are ticked */
-      say.innerHTML = LINES[key];   /* fixed text above, with a few words in italics */
       $$('.lens-ex').forEach(function (ex) { ex.hidden = ex.getAttribute('data-key') !== key; });
     }
-    function fitSay() {
-      var keep = say.innerHTML, tallest = 0;
-      say.style.minHeight = '0px';
-      Object.keys(LINES).forEach(function (k) { say.innerHTML = LINES[k]; tallest = Math.max(tallest, say.offsetHeight); });
-      say.innerHTML = keep; say.style.minHeight = tallest + 'px';
-    }
-    window.addEventListener('resize', fitSay);
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitSay);
     btns.forEach(function (b) {
       b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); update(); });
     });
@@ -461,135 +445,6 @@
     k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spread(); } });
   });
 
-  /* Where a student income sits in the world. World Bank income distribution, 2024,
-     in 2021 international dollars per day: [dollars per day, share of the world living on less].
-     Source: pip.worldbank.org */
-  var PIP = [[1, .0116], [2, .048], [3, .1012], [4.2, .1821], [6, .3249], [8.3, .4616], [10, .5287], [15, .6516], [20, .7239], [25, .7722], [30, .8067], [40, .855], [50, .8889], [60, .9142], [75, .9409], [100, .9668], [125, .9803], [150, .9876], [200, .9943], [250, .9969], [300, .9982], [400, .9992], [500, .9996]];
-  /* AUD today -> 2021 AUD (CPI 124.27 / 148.46) -> 2021 international dollars (PPP 1.5099) -> per day */
-  var K = (124.27 / 148.46) / 1.5099 / 365;
-  function share(aud) {
-    var d = aud * K;
-    if (d <= PIP[0][0]) return PIP[0][1] * d / PIP[0][0];
-    for (var i = 1; i < PIP.length; i++) if (d <= PIP[i][0]) {
-      var a = PIP[i - 1], b = PIP[i], t = (Math.log(d) - Math.log(a[0])) / (Math.log(b[0]) - Math.log(a[0]));
-      return a[1] + (b[1] - a[1]) * t;
-    }
-    return 0.9996;
-  }
-  (function () {
-    var box = $('#rich');
-    if (!box) return;
-    var NS = 'http://www.w3.org/2000/svg', svg = $('#dist'), input = $('#rich-income'), range = $('#rich-range');
-    var W = 560, H = 250, PADB = 26, PADT = 34, BINS = 44, X0 = Math.log(300), X1 = Math.log(400000), bars = [], heights = [], maxh = 0;
-    function el(name, attrs) { var e = doc.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
-    function xOf(aud) { return clamp((Math.log(Math.max(aud, 300)) - X0) / (X1 - X0), 0, 1) * W; }
-    for (var i = 0; i < BINS; i++) {
-      var lo = Math.exp(X0 + (X1 - X0) * i / BINS), hi = Math.exp(X0 + (X1 - X0) * (i + 1) / BINS), h = share(hi) - share(lo);
-      heights.push(h); maxh = Math.max(maxh, h);
-    }
-    var bw = W / BINS;
-    heights.forEach(function (h, i) {
-      var bh = Math.max(2, h / maxh * (H - PADB - PADT));
-      bars.push(el('rect', { x: i * bw + 1, y: H - PADB - bh, width: bw - 2, height: bh, rx: 3 }));
-    });
-    el('line', { x1: 0, y1: H - PADB, x2: W, y2: H - PADB, stroke: '#111111', 'stroke-width': 2 });
-    [[1000, '$1k'], [10000, '$10k'], [100000, '$100k a year']].forEach(function (t) {
-      var x = xOf(t[0]);
-      el('line', { x1: x, y1: H - PADB, x2: x, y2: H - PADB + 5, stroke: '#111111', 'stroke-width': 2 });
-      el('text', { x: x, y: H - 6, 'text-anchor': t[0] === 100000 ? 'end' : 'middle' }).textContent = t[1];
-    });
-    var you = el('g', { 'class': 'you-line' });
-    function add(name, attrs, txt) { var e = doc.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; you.appendChild(e); return e; }
-    add('line', { x1: 0, y1: PADT - 6, x2: 0, y2: H - PADB, stroke: '#111111', 'stroke-width': 2.5, 'stroke-dasharray': '5 5' });
-    add('circle', { cx: 0, cy: PADT - 8, r: 7, fill: '#ffda1f', stroke: '#111111', 'stroke-width': 2.5 });
-    var youT = add('text', { x: 13, y: PADT - 2, 'class': 'you-t' }, 'you');
-    var LO = Math.log(1000), HI = Math.log(250000), mineNow = -1;
-    function render(aud) {
-      aud = clamp(aud || 0, 0, 5000000);
-      var pc = share(aud) * 100, x = xOf(aud), mine = Math.min(BINS - 1, Math.floor(x / bw)); mineNow = mine;
-      $('#rich-pct').textContent = pc >= 99.95 ? '99.9%' : (pc >= 99 ? pc.toFixed(1) + '%' : Math.round(pc) + '%');
-      bars.forEach(function (b, i) { b.setAttribute('fill', i < mine ? '#555555' : (i === mine ? '#ffda1f' : '#d9d9d6')); b.setAttribute('stroke', i === mine ? '#111111' : 'none'); b.setAttribute('stroke-width', 2); });
-      you.setAttribute('transform', 'translate(' + x + ' 0)');
-      toneTip();
-      var flip = x > W * 0.7;
-      youT.setAttribute('x', flip ? -12 : 12); youT.setAttribute('text-anchor', flip ? 'end' : 'start');
-    }
-    function setAll(aud, from) {
-      if (from !== 'input') input.value = Math.round(aud);
-      if (from !== 'range') range.value = Math.round(clamp((Math.log(Math.max(aud, 1000)) - LO) / (HI - LO), 0, 1) * 1000);
-      render(aud);
-    }
-    input.addEventListener('input', function () { setAll(parseFloat(input.value.replace(/[^0-9.]/g, '')) || 0, 'input'); });
-    range.addEventListener('input', function () { var v = Math.exp(LO + (HI - LO) * range.value / 1000); setAll(v >= 10000 ? Math.round(v / 1000) * 1000 : Math.round(v / 100) * 100, 'range'); });
-    $$('[data-income]', box).forEach(function (b) { b.addEventListener('click', function () { setAll(parseFloat(b.getAttribute('data-income'))); }); });
-    var dragging = false;
-    function fromPointer(e) { var r = svg.getBoundingClientRect(), v = Math.exp(X0 + (X1 - X0) * clamp((e.clientX - r.left) / r.width, 0, 1)); setAll(v >= 10000 ? Math.round(v / 1000) * 1000 : Math.round(v / 100) * 100); }
-    svg.addEventListener('pointerdown', function (e) { dragging = true; if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId); fromPointer(e); });
-    svg.addEventListener('pointermove', function (e) { if (dragging) fromPointer(e); });
-    ['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { dragging = false; }); });
-    /* Keep "Richer than 99.9% of the world" on one line: size the heading so its widest
-       version fits the box, so the font doesn't jump as the number changes. */
-    var head = $('.rich-head', box), pct = $('#rich-pct');
-    function fitHead() {
-      if (!head) return;
-      var keep = pct.textContent;
-      head.style.fontSize = ''; pct.textContent = '99.9%';
-      var room = head.clientWidth, need = head.scrollWidth;
-      if (room && need > room) head.style.fontSize = (parseFloat(getComputedStyle(head).fontSize) * room / need * 0.98) + 'px';
-      pct.textContent = keep;
-    }
-    var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitHead, 100); });
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitHead);
-
-    /* Hover a bar: highlight it and say who lives there */
-    var holder = svg.parentNode, hov = -1, tipEl = doc.createElement('div');
-    tipEl.className = 'dist-tip'; tipEl.setAttribute('aria-hidden', 'true'); holder.appendChild(tipEl);
-    function money(v) { return v < 1000 ? '$' + Math.round(v / 10) * 10 : (v < 10000 ? '$' + (v / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : '$' + Math.round(v / 1000) + 'k'); }
-    function people(f) { var m = f * 8100; return m >= 1000 ? 'About ' + (m / 1000).toFixed(1).replace(/\.0$/, '') + ' billion people' : (m >= 1 ? 'About ' + Math.round(m) + ' million people' : 'Under a million people'); }
-    /* The label takes the colour of the bar it describes: teal below you, yellow for you, grey above */
-    function toneTip() {
-      if (hov < 0) return;
-      tipEl.classList.toggle('tone-teal', hov < mineNow);
-      tipEl.classList.toggle('tone-grey', hov > mineNow);
-    }
-    function showBar(i) {
-      if (i === hov) return;
-      if (hov >= 0) bars[hov].classList.remove('hov');
-      hov = i;
-      if (i < 0) { svg.classList.remove('hovering'); tipEl.classList.remove('show'); return; }
-      bars[i].classList.add('hov'); svg.classList.add('hovering');
-      var lo = Math.exp(X0 + (X1 - X0) * i / BINS), hi = Math.exp(X0 + (X1 - X0) * (i + 1) / BINS);
-      tipEl.innerHTML = '';
-      var b = doc.createElement('b'); b.textContent = (i === 0 ? 'Under ' + money(hi) : money(lo) + ' to ' + money(hi)) + ' a year'; tipEl.appendChild(b);
-      toneTip();
-      tipEl.appendChild(doc.createTextNode(people(heights[i]) + ' (' + (heights[i] * 100 < 0.1 ? 'under 0.1' : (heights[i] * 100).toFixed(1)) + '%)'));
-      var sr = svg.getBoundingClientRect(), hr = holder.getBoundingClientRect(), br = bars[i].getBoundingClientRect();
-      tipEl.classList.add('show');
-      var tw = tipEl.offsetWidth, cx = br.left + br.width / 2 - hr.left;
-      tipEl.style.left = clamp(cx - tw / 2, 0, hr.width - tw) + 'px';
-      tipEl.style.top = (Math.min(br.top, sr.top + sr.height * 0.55) - hr.top - tipEl.offsetHeight - 10) + 'px';
-    }
-    svg.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var r = svg.getBoundingClientRect(); showBar(clamp(Math.floor((e.clientX - r.left) / r.width * BINS), 0, BINS - 1));
-    });
-    svg.addEventListener('pointerleave', function () { showBar(-1); });
-
-    setAll(parseFloat(input.value) || 6000);
-    fitHead();
-  })();
-
-  /* Causes: pick one to open its video and links */
-  (function () {
-    var tabs = $$('button.cause[data-panel]');
-    if (!tabs.length) return;
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        tabs.forEach(function (o) { var on = o === t; o.setAttribute('aria-selected', on ? 'true' : 'false'); $('#' + o.getAttribute('data-panel')).hidden = !on; });
-      });
-    });
-  })();
-
   /* YouTube: nothing loads from YouTube until someone presses play */
   $$('.yt[data-yt]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -601,119 +456,6 @@
       var wrap = doc.createElement('div'); wrap.className = 'yt'; wrap.appendChild(f);
       b.replaceWith(wrap);
     });
-  });
-
-  /* What a donation does: sight-restoring operations at a deliberately cautious $50 each,
-     against the $50,000 it costs to train one guide dog */
-  (function () {
-    var box = $('#impact');
-    if (!box || !$('#give-dots')) return;
-    var OP = 50, DOG = 50000, input = $('#give'), range = $('#give-range'), c = $('#give-dots'), ctx = c.getContext('2d');
-    var LO = Math.log(50), HI = Math.log(50000), COLS = 50, S = 14;
-    var win = $('.icard.win'), card = $('#dog-card'), moment = $('#dog-moment'), wasFull = false, wave = 0, lastOps = 0;
-    /* dots take the card's text colour, so they suit light and dark mode */
-    function ink() { return getComputedStyle(c).color || '#111111'; }
-    var MAX = 999999999, lastDots = 0;
-    window.addEventListener('themechange', function () { if (!wave) draw(lastDots); });
-    function draw(n) {
-      var rows = Math.max(1, Math.ceil(n / COLS));
-      c.width = COLS * S; c.height = rows * S;
-      for (var i = 0; i < n; i++) {
-        ctx.fillStyle = ink();
-        ctx.beginPath(); ctx.arc((i % COLS) * S + S / 2, Math.floor(i / COLS) * S + S / 2, S * 0.36, 0, 6.2832); ctx.fill();
-      }
-    }
-    function render(v) {
-      v = clamp(v || 0, 0, MAX);
-      var ops = Math.floor(v / OP), dog = v / DOG * 100, dogs = v / DOG;
-      lastOps = ops;
-      /* Past 1,000 people each dot stands for 10, 100, ... people, so the grid never grows past 20 rows. */
-      var per = 1;
-      while (ops / per > 1000) per *= 10;
-      var dots = Math.ceil(ops / per), key = $('#give-key');
-      lastDots = dots;
-      key.hidden = per === 1;
-      key.textContent = 'Each dot is ' + per.toLocaleString('en-AU') + ' people';
-      var people = ops.toLocaleString('en-AU') + (ops === 1 ? ' person' : ' people');
-      var shown = dogs >= 10 ? Math.floor(dogs) : Math.floor(dogs * 10) / 10, dogWord = shown === 1 ? 'guide dog' : 'guide dogs';
-      $('#give-ops').textContent = ops.toLocaleString('en-AU');
-      $('#give-ops-what').textContent = ops === 1 ? 'person could see again' : 'people could see again';
-      $('#give-dog').textContent = dog >= 100 ? shown.toLocaleString('en-AU') : (dog >= 10 ? Math.round(dog) + '%' : (Math.round(dog * 10) / 10) + '%');
-      $('#give-dog-what').textContent = dog >= 100 ? dogWord : 'of a guide dog';
-      $('#give-fill').style.width = clamp(dog, 0, 100) + '%';
-      $('#dm-amt').textContent = Math.round(v).toLocaleString('en-AU');
-      $('#dm-dogs').textContent = shown.toLocaleString('en-AU') + ' ' + dogWord;
-      $('#dm-ppl').textContent = people;
-      var full = dog >= 100;
-      card.classList.toggle('full', full); moment.classList.toggle('show', full); box.classList.toggle('is-full', full);
-      if (full && !wasFull) cheer(dots);
-      else if (!full) { card.classList.remove('cheer'); win.classList.remove('cheer'); cancelAnimationFrame(wave); wave = 0; draw(dots); }
-      else if (!wave) draw(dots);
-      wasFull = full;
-    }
-    /* Reaching one whole guide dog: the dog hops, paw prints run along the bar, a "Fully trained" stamp lands,
-       and the people grid fills in as a wave, so the 1 dog and the 1,000 people arrive together. */
-    function cheer(n) {
-      [card, win].forEach(function (el) { el.classList.remove('cheer'); void el.offsetWidth; el.classList.add('cheer'); });
-      if (calm) { draw(n); return; }
-      var track = $('.track', card);
-      $$('.paw', track).forEach(function (pw) { pw.remove(); });
-      for (var i = 0; i < 7; i++) {
-        var pw = doc.createElement('span'); pw.className = 'paw ' + (i % 2 ? 'lo' : 'hi');
-        pw.style.left = (4 + i * 13.5) + '%'; pw.style.animationDelay = (i * 110) + 'ms';
-        track.appendChild(pw); (function (pw) { setTimeout(function () { pw.remove(); }, 2400); })(pw);
-      }
-      wavein(n);
-    }
-    function wavein(n) {
-      cancelAnimationFrame(wave);
-      var rows = Math.max(1, Math.ceil(n / COLS)), span = COLS + rows, t0 = 0;
-      c.width = COLS * S; c.height = rows * S;
-      function back(p) { p -= 1; return 1 + 2.7 * p * p * p + 1.7 * p * p; }
-      function step(now) {
-        if (!t0) t0 = now;
-        var t = now - t0, more = false;
-        ctx.clearRect(0, 0, c.width, c.height);
-        for (var i = 0; i < n; i++) {
-          var col = i % COLS, row = Math.floor(i / COLS), k = clamp((t - (col + row) / span * 750) / 280, 0, 1);
-          if (k < 1) more = true;
-          if (k <= 0) continue;
-          ctx.fillStyle = k < 1 ? '#555555' : ink();
-          ctx.beginPath(); ctx.arc(col * S + S / 2, row * S + S / 2, S * 0.36 * Math.max(0, back(k)), 0, 6.2832); ctx.fill();
-        }
-        wave = more ? requestAnimationFrame(step) : 0;
-        if (!more && n !== lastDots) draw(lastDots);
-      }
-      wave = requestAnimationFrame(step);
-    }
-    function setAll(v, from) {
-      if (from !== 'input') input.value = Math.round(v);
-      if (from !== 'range') range.value = Math.round(clamp((Math.log(Math.max(v, 50)) - LO) / (HI - LO), 0, 1) * 1000);
-      render(v);
-    }
-    /* Digits only: letters and symbols are refused as you type, and stripped from anything pasted. */
-    input.addEventListener('beforeinput', function (e) {
-      if (e.inputType === 'insertText' && e.data && /\D/.test(e.data)) e.preventDefault();
-    });
-    input.addEventListener('input', function () {
-      var raw = input.value, clean = raw.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 9);
-      if (clean !== raw) {
-        var pos = Math.max(0, (input.selectionStart || clean.length) - (raw.length - clean.length));
-        input.value = clean;
-        try { input.setSelectionRange(pos, pos); } catch (e) {}
-      }
-      setAll(parseInt(clean, 10) || 0, 'input');
-    });
-    range.addEventListener('input', function () { var v = Math.exp(LO + (HI - LO) * range.value / 1000); setAll(v >= 1000 ? Math.round(v / 100) * 100 : Math.round(v / 10) * 10, 'range'); });
-    $$('[data-give]', box).forEach(function (b) { b.addEventListener('click', function () { setAll(parseFloat(b.getAttribute('data-give'))); }); });
-    setAll(parseFloat(input.value) || 2500);
-  })();
-
-  /* Money bars fill when they scroll into view */
-  $$('.mbar').forEach(function (m) {
-    if (calm || !('IntersectionObserver' in window)) { m.classList.add('go'); return; }
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { m.classList.add('go'); io.disconnect(); } }, { threshold: 0.5 });
-    io.observe(m);
   });
 
   /* Dropdowns open and close smoothly */
@@ -817,8 +559,6 @@
 
   /* ---------- v4: more to play with ---------- */
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || '[]'); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return []; } }
-  function toggleIn(list, v) { var i = list.indexOf(v); if (i < 0) list.push(v); else list.splice(i, 1); return i < 0; }
 
   /* Inner-page heroes: drifting dots that link up with the cursor */
   $$('.page-hero canvas.dots').forEach(function (c) {
@@ -957,287 +697,6 @@
     if (m) decodeURIComponent(m[1]).split('|').forEach(function (a) { var b = box(a); if (b) { b.checked = true; b.dispatchEvent(new Event('change')); } });
   })();
 
-  /* Fellowship: tick off readings. Stays in this browser. */
-  (function () {
-    var KEY = 'eaunsw-read', read = store(KEY);
-    function paintPath() {
-      $$('.path a').forEach(function (a) {
-        var m = /#s(\d)$/.exec(a.getAttribute('href') || '');
-        if (m && +m[1] <= 6) a.classList.toggle('done', read.indexOf('s' + m[1] + '-0') >= 0 && read.indexOf('s' + m[1] + '-1') >= 0);
-      });
-    }
-    $$('details.sess').forEach(function (d) {
-      var links = $$('a.read', d), label = $('summary .label', d);
-      if (!links.length) return;
-      var prog = doc.createElement('span'); prog.className = 'prog'; prog.setAttribute('aria-hidden', 'true');
-      links.forEach(function () { prog.appendChild(doc.createElement('i')); });
-      if (label) label.appendChild(prog);
-      links.forEach(function (a, i) {
-        var key = d.id + '-' + i, wrap = doc.createElement('div'), b = doc.createElement('button'), title = ($('b', a) || a).textContent;
-        wrap.className = 'read-wrap'; a.parentNode.insertBefore(wrap, a); wrap.appendChild(a);
-        b.type = 'button'; b.className = 'tick'; b.id = 'tick-' + key;
-        function set() { var on = read.indexOf(key) >= 0; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', (on ? 'Mark as not read: ' : 'Mark as read: ') + title); wrap.classList.toggle('done', on); prog.children[i].classList.toggle('on', on); }
-        b.addEventListener('click', function () { toggleIn(read, key); store(KEY, read); set(); paintPath(); });
-        set(); wrap.appendChild(b);
-      });
-    });
-    paintPath();
-  })();
-
-  /* ---------- Fellowship: something to try in every session ----------
-     Each block below belongs to one <section class="try"> in fellowship.html.
-     Every number has its source in the small print under its block on the page. */
-  function num(n) { return Math.round(n).toLocaleString('en-AU'); }
-  function sig(n, d) { if (!n) return 0; var p = Math.pow(10, Math.floor(Math.log(Math.abs(n)) / Math.LN10 + 1e-9) - (d - 1)); return Math.round(n / p) * p; }
-  /* 26000000000 -> "26 billion", 12187 -> "12,200" */
-  function big(n) {
-    var U = [[1e18, 'quintillion'], [1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']];
-    if (n < 1000) return num(n);
-    for (var i = 0; i < U.length; i++) if (n >= U[i][0] * 0.9995) { var v = n / U[i][0]; return (v < 10 ? String(Math.round(v * 10) / 10) : num(sig(v, 3))) + ' ' + U[i][1]; }
-    return num(sig(n, 3));
-  }
-  function times(r) { return r >= 10 ? num(sig(r, 2)) : String(Math.round(r * 10) / 10); }
-  function make(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-
-  /* The blocks sit inside closed dropdowns, so anything that measures itself is told to measure again when its session opens. */
-  $$('details.sess').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) window.dispatchEvent(new Event('resize')); }); });
-
-  /* Session 1: the bird question (scope insensitivity). Each visitor is asked about one flock, as in the study. */
-  (function () {
-    var box = $('#try-birds');
-    if (!box) return;
-    var ARMS = [2000, 20000, 200000], STUDY = [80, 78, 88], arm = 1;
-    var range = $('#bird-range'), val = $('#bird-val'), out = $('#bird-out'), art = $('#bird-art'), bars = $('#bird-bars'), say = $('#bird-say'), go = $('#bird-go');
-    function deal(not) {
-      do { arm = Math.floor(Math.random() * 3); } while (arm === not);
-      $('#bird-n').textContent = num(ARMS[arm]) + ' birds';
-      out.hidden = true; art.hidden = false; go.disabled = false; range.disabled = false;
-    }
-    range.addEventListener('input', function () { val.textContent = range.value + (+range.value === 300 ? '+' : ''); });
-    go.addEventListener('click', function () {
-      var v = +range.value, n = ARMS[arm], per = v / n;
-      bars.textContent = '';
-      ARMS.forEach(function (a, k) {
-        var col = make('div', 'bird-bar' + (k === arm ? ' mine' : '')), bar = make('i');
-        bar.style.height = STUDY[k] + 'px';
-        col.appendChild(make('b', '', '$' + STUDY[k])); col.appendChild(bar); col.appendChild(make('span', '', num(a) + ' birds'));
-        bars.appendChild(col);
-      });
-      var text = 'You were asked about ' + num(n) + ' birds and said $' + v + '. ';
-      if (v === 0) text += 'Zero is at least consistent: a hundred times zero is still zero.';
-      else if (arm < 2) text += 'At your price per bird, 200,000 birds would cost you $' + num(per * 200000) + '. Would you pay that?';
-      else text += 'At your price per bird, 2,000 birds would be worth ' + (per * 2000 < 1 ? Math.round(per * 200000) + ' cents' : '$' + num(per * 2000)) + ' to you. Would you really have offered that little?';
-      say.textContent = text;
-      art.hidden = true; out.hidden = false; go.disabled = true; range.disabled = true;
-    });
-    $('#bird-again').addEventListener('click', function () { deal(arm); });
-    deal(-1);
-  })();
-
-  /* Session 2: twenty programs, worst to best. The spread copies the real one (see the note on the page). */
-  (function () {
-    var chart = $('#tail-chart');
-    if (!chart) return;
-    var V = [0.02, 0.1, 0.3, 0.6, 1, 1.5, 2, 3, 4, 5, 5, 7, 9, 12, 16, 25, 40, 70, 150, 300], range = $('#tail-range'), bars = [];
-    V.forEach(function (v, k) {
-      var b = make('button'); b.type = 'button'; b.style.height = Math.max(2, v / 300 * 100) + '%';
-      b.setAttribute('aria-label', 'Program ' + (k + 1) + ': ' + v + ' healthy years');
-      b.addEventListener('click', function () { range.value = k + 1; show(); });
-      chart.appendChild(b); bars.push(b);
-    });
-    function show() {
-      var k = +range.value - 1, v = V[k];
-      bars.forEach(function (b, j) { b.classList.toggle('on', j === k); });
-      $('#tail-n').textContent = v;
-      $('#tail-say').textContent = k === 19 ? 'The best of the twenty. It does 60 times more than the one in the middle, and 15,000 times more than the worst.'
-        : k === 0 ? 'The worst of the twenty. The best one does 15,000 times more with the same $1,000.'
-        : 'The best program does ' + times(300 / v) + ' times more with the same $1,000.';
-    }
-    range.addEventListener('input', show);
-    show();
-  })();
-
-  /* Session 3: the moral circle */
-  (function () {
-    var fig = $('#ring-fig');
-    if (!fig) return;
-    var RINGS = [
-      ['You', 'Just you', 'Everyone starts here.'],
-      ['Family and friends', 'About 150 people', 'Roughly how many relationships one person can keep up.'],
-      ['Your country', 'About 28 million people', 'Everyone in Australia. For most of history the circle stopped well before here.'],
-      ['Everyone alive', 'About 8.2 billion people', 'The Universal Declaration of Human Rights drew this line in 1948.'],
-      ['People not born yet', '8.2 billion, plus everyone still to come', 'About 130 million babies arrive each year. Nobody knows how many generations are ahead.'],
-      ['Farmed animals', 'Add tens of billions of animals', 'Jeremy Bentham, 1789: "The question is not, Can they reason? nor, Can they talk? but, Can they suffer?"'],
-      ['Wild animals', 'Add trillions more', 'Fish, birds, frogs, everything out there. Almost nobody works on this.'],
-      ['Insects and other tiny things', 'About 10,000,000,000,000,000,000', 'Nobody is sure insects feel anything. Some researchers think it is worth finding out.']
-    ];
-    var NS = 'http://www.w3.org/2000/svg', svg = doc.createElementNS(NS, 'svg'), circles = [], items = [], list = $('#ring-list');
-    svg.setAttribute('viewBox', '0 0 480 480'); svg.setAttribute('class', 'ring-fig'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Circles inside circles. Each one takes in more beings.');
-    for (var k = RINGS.length - 1; k >= 0; k--) (function (k) {
-      var c = doc.createElementNS(NS, 'circle');
-      c.setAttribute('cx', 240); c.setAttribute('cy', 240); c.setAttribute('r', 30 + k * 29); c.setAttribute('class', 'ring');
-      c.addEventListener('click', function () { set(k); });
-      svg.appendChild(c); circles[k] = c;
-    })(k);
-    var heart = doc.createElementNS(NS, 'path');
-    heart.setAttribute('d', 'M240 254 C222 242 216 231 221 223 C226 215 237 216 240 225 C243 216 254 215 259 223 C264 231 258 242 240 254 Z'); heart.setAttribute('class', 'ring-heart');
-    svg.appendChild(heart); fig.appendChild(svg);
-    RINGS.forEach(function (r, k) {
-      var li = make('li'), b = make('button', '', r[0]); b.type = 'button';
-      b.addEventListener('click', function () { set(k); });
-      li.appendChild(b); list.appendChild(li); items.push(b);
-    });
-    function set(k) {
-      circles.forEach(function (c, j) { c.classList.toggle('in', j <= k); c.classList.toggle('edge', j === k); });
-      items.forEach(function (b, j) { b.classList.toggle('in', j <= k); b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
-      $('#ring-count').textContent = RINGS[k][1]; $('#ring-note').textContent = RINGS[k][2];
-    }
-    set(1);
-  })();
-
-  /* Session 4: how many people are still to come. Each dot is ten billion people, until there are too many dots. */
-  (function () {
-    var canvas = $('#lv-canvas');
-    if (!canvas || !canvas.getContext) return;
-    var PAST = 117e9, NOW = 8.2e9, BIRTHS = 132e6, ctx = canvas.getContext('2d'), range = $('#lv-range'), marks = $('#lv-marks');
-    var MARKS = [[1000, '1,000 years'], [10000, '10,000: as long as we have farmed'], [300000, '300,000: as long as our species has existed'], [1e6, '1 million: a typical mammal species'], [5e8, '500 million: while Earth stays liveable']];
-    function draw() {
-      var y = sig(Math.pow(10, range.value / 100), 2), future = y * BIRTHS, total = PAST + NOW + future, per = 1e10;
-      while (total / per > 900) per *= 10;
-      var dPast = Math.round(PAST / per), dNow = NOW / per >= .5 ? Math.max(1, Math.round(NOW / per)) : 0, dFut = Math.ceil(future / per), N = dPast + dNow + dFut;
-      var cssW = canvas.clientWidth;
-      $('#lv-years').textContent = num(y);
-      var say = $('#lv-say'); say.textContent = '';
-      say.appendChild(make('b', '', big(future) + ' people')); say.appendChild(doc.createTextNode(' still to come. That is ' + times(future / PAST) + ' times everyone who has ever lived.'));
-      $('#lv-key').textContent = 'Each dot is ' + big(per) + ' people. Teal: everyone who has ever lived' + (dPast ? '' : ' (now less than one dot)') + '. Yellow: everyone alive today' + (dNow ? '' : ' (less than one dot)') + '. The rest: not born yet.';
-      if (!cssW) return;   /* hidden inside a closed session: drawn when it opens */
-      var S = 10, cols = Math.max(10, Math.floor(cssW / S)), rows = Math.max(1, Math.ceil(N / cols)), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = cols * S * dpr; canvas.height = rows * S * dpr; canvas.style.height = rows * S + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var ink = getComputedStyle(canvas).color;
-      for (var i = 0; i < N; i++) {
-        ctx.fillStyle = i < dPast ? '#555555' : i < dPast + dNow ? '#ffda1f' : ink;
-        ctx.globalAlpha = i < dPast + dNow ? 1 : .5;
-        ctx.beginPath(); ctx.arc((i % cols) * S + S / 2, Math.floor(i / cols) * S + S / 2, S * .36, 0, 6.2832); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-    MARKS.forEach(function (m) {
-      var b = make('button', 'chipbtn', m[1]); b.type = 'button';
-      b.addEventListener('click', function () { range.value = Math.round(Math.log(m[0]) / Math.LN10 * 100); draw(); });
-      marks.appendChild(b);
-    });
-    range.addEventListener('input', draw);
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
-    window.addEventListener('themechange', draw);
-    draw();
-  })();
-
-  /* Session 4: risk per century, and the odds of lasting */
-  (function () {
-    var rows = $('#risk-rows');
-    if (!rows) return;
-    var range = $('#risk-range'), SPANS = [[10, '1,000 years'], [100, '10,000 years'], [1000, '100,000 years']], fills = [], outs = [];
-    var TOP = Math.log(.5) / Math.LN10 + 3;   /* the slider runs from 1 in 1,000 up to 1 in 2, on a log scale */
-    SPANS.forEach(function (s) {
-      var row = make('div', 'row'), track = make('span', 'track'), fill = make('i'), out = make('b');
-      track.appendChild(fill); row.appendChild(make('span', '', s[1])); row.appendChild(track); row.appendChild(out);
-      rows.appendChild(row); fills.push(fill); outs.push(out);
-    });
-    function pc(p) { p *= 100; return p >= 99.5 ? 'over 99%' : p >= 10 ? Math.round(p) + '%' : p >= 1 ? p.toFixed(1) + '%' : p >= .01 ? p.toFixed(2) + '%' : 'almost 0%'; }
-    function show() {
-      var r = Math.pow(10, -3 + range.value / 100 * TOP), n = 1 / r;
-      n = n < 10 ? Math.round(n) : sig(n, 2); r = 1 / n;
-      $('#risk-n').textContent = '1 in ' + num(n);
-      SPANS.forEach(function (s, k) { var p = Math.pow(1 - r, s[0]); fills[k].style.width = (p * 100).toFixed(2) + '%'; outs[k].textContent = pc(p); });
-      $('#risk-say').textContent = 'On average, that gives us about another ' + num(sig(100 * n, 2)) + ' years. Halve the risk and you double it.';
-    }
-    function setN(n) { range.value = Math.round((Math.log(1 / n) / Math.LN10 + 3) / TOP * 100); show(); }
-    range.addEventListener('input', show);
-    $$('[data-risk]').forEach(function (b) { b.addEventListener('click', function () { setN(+b.getAttribute('data-risk')); }); });
-    setN(6);
-  })();
-
-  /* Session 5: all-in on one view, or split by how sure you are */
-  (function () {
-    var box = $('#views');
-    if (!box) return;
-    var ins = $$('input', box), NAMES = ['people alive today', 'animals', 'future generations'], CLS = ['sw-a', 'sw-b', 'sw-c'];
-    function bar(el, shares) {
-      el.textContent = '';
-      shares.forEach(function (s, k) {
-        if (s <= 0) return;
-        var seg = make('i', CLS[k], s >= .12 ? Math.round(s * 100) + '%' : ''); seg.style.width = (s * 100) + '%';
-        el.appendChild(seg);
-      });
-    }
-    function show() {
-      var w = ins.map(function (i) { return +i.value; }), sum = w[0] + w[1] + w[2];
-      if (!sum) { w = [1, 1, 1]; sum = 3; }
-      var s = w.map(function (x) { return x / sum; }), top = 0;
-      s.forEach(function (x, k) { if (x > s[top]) top = k; });
-      var sorted = s.slice().sort(function (a, b) { return b - a; });
-      bar($('#vbar-all'), s.map(function (x, k) { return k === top ? 1 : 0; }));
-      bar($('#vbar-split'), s);
-      $('#views-say').textContent = sorted[0] - sorted[1] < .04
-        ? 'Your top two are almost level. Nudge a slider and the top bar flips completely. The bottom one barely moves.'
-        : 'Going all-in on ' + NAMES[top] + ' ignores the ' + Math.round((1 - s[top]) * 100) + '% chance you gave to being wrong about that.';
-    }
-    ins.forEach(function (i) { i.addEventListener('input', show); });
-    show();
-  })();
-
-  /* Session 6: 80 dots, each 1,000 hours of a career */
-  (function () {
-    var grid = $('#hours');
-    if (!grid) return;
-    var dots = [], range = $('#hours-range');
-    for (var i = 0; i < 80; i++) { var d = doc.createElement('i'); grid.appendChild(d); dots.push(d); }
-    function show() {
-      var pc = +range.value, n = Math.round(pc / 100 * 80), yrs = n / 2;
-      dots.forEach(function (d, k) { d.classList.toggle('mine', k < n); d.classList.toggle('on', k >= n); });
-      $('#hours-n').textContent = num(n * 1000);
-      $('#hours-say').textContent = n === 0 ? 'None of it. Most people never ask the question at all.'
-        : n === 80 ? 'All of it: forty years of full-time work. That is where 80,000 Hours gets its name.'
-        : pc + '% of a career. That is ' + (yrs === 1 ? 'a year' : (yrs % 1 ? yrs.toFixed(1) : yrs) + ' years') + ' of full-time work.';
-    }
-    range.addEventListener('input', show);
-    show();
-  })();
-
-  /* Session 6: what 10% of your pay could do */
-  (function () {
-    var range = $('#pledge-range');
-    if (!range) return;
-    var USD = 0.65, NET = 5, LIFE = 5500, YEARS = 40;
-    function show() {
-      var pay = +range.value * 1000, gift = pay * .1, total = gift * YEARS * USD, pc = share(pay * .9) * 100;
-      $('#pledge-val').textContent = num(pay);
-      $('#pledge-year').textContent = '$' + num(gift);
-      $('#pledge-nets').textContent = num(sig(total / NET, 2));
-      $('#pledge-lives').textContent = num(total / LIFE);
-      $('#pledge-pct').textContent = pc >= 99.95 ? '99.9%' : pc >= 99 ? pc.toFixed(1) + '%' : Math.round(pc) + '%';
-    }
-    range.addEventListener('input', show);
-    show();
-  })();
-
-  /* Session 6: stamp five of the six sessions and the certificate appears */
-  (function () {
-    var box = $('#stamps');
-    if (!box) return;
-    var btns = $$('.stamp-b', box), cert = $('#cert'), say = $('#cert-say'), name = $('#cert-name'), input = $('#cert-input'), had = false;
-    function show() {
-      var n = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length, got = n >= 5;
-      say.textContent = n === 0 ? 'Five stamps gets you the certificate and the book.' : got ? (n === 6 ? 'All six. Certificate, book, and our respect.' : 'Five of six. That is the certificate and the book.') : (5 - n) + ' more to go.';
-      cert.hidden = !got;
-      if (got && !had) confetti(cert);
-      had = got;
-    }
-    btns.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); show(); }); });
-    input.addEventListener('input', function () { name.textContent = input.value.trim() || 'Your name here'; });
-    show();
-  })();
   /* Event carousel on the home page: arrows scroll by about one screenful of cards, and fade at either end (19 Nov) */
   $$('.ev-car').forEach(function (car) {
     var track = $('.ev-car-track', car), prev = $('.ev-car-btn.prev', car), next = $('.ev-car-btn.next', car);

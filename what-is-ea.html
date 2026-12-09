@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,400..900;1,18..144,400..900&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261213t">
+<link rel="stylesheet" href="assets/site.css?v=20261214b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="EA UNSW home">
       <svg class="bulb" aria-hidden="true"><use href="#bulb"/></svg>
-      <span class="brand-text"><span>Effective Altruism</span><b>UNSW</b></span>
+      <span class="brand-text">Effective Altruism<b>UNSW</b></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav aria-label="Main">
@@ -97,7 +97,7 @@
 
 <section class="band band-soft grid-paper" id="principles" aria-labelledby="pr-h">
   <div class="wrap upcoming-head" data-reveal>
-    <h2 id="pr-h">Some guiding principles</h2>
+    <h2 id="pr-h">Okay, sure, but what <i>is</i> effective altruism?</h2>
   </div>
   <div class="wrap" data-reveal>
     <p class="pr-lead">Effective altruism isn&rsquo;t defined by any one cause, and people within effective altruism focus on a wide variety of different cause areas. What defines effective altruism is a set of principles we apply to search for the best ways to help others, including:</p>
@@ -138,7 +138,7 @@
 
 <section class="band ea-band" id="prioritise" aria-labelledby="pri-h">
   <div class="wrap upcoming-head" data-reveal>
-    <h2 id="pri-h">But how do we know what problems to work on?</h2>
+    <h2 id="pri-h">How do we know what problems to work on?</h2>
   </div>
   <div class="wrap" data-reveal>
     <div class="lens">
@@ -152,19 +152,27 @@
         </div>
         <p class="lens-tap"><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><path d="M56 36 C46 12 26 6 8 18"/><path d="M21 21 L8 18 L13 6"/></svg><span>Click on the buttons!</span></p>
       </div>
-      <a class="lens-ex" data-key="111" href="https://leadelimination.org/"><img class="art" src="assets/wie/ex-111.webp" width="240" height="240" alt="Lead Exposure Elimination Project logo" decoding="async"><b>Lead poisoning</b><span class="arrow" aria-hidden="true">&rarr;</span></a><a class="lens-ex" data-key="110" hidden href="https://wildanimalsuffering.org/"><img class="art" src="assets/wie/ex-110.webp" width="240" height="240" alt="A mother elephant and her young" decoding="async"><b>Wild animal suffering</b><span class="arrow" aria-hidden="true">&rarr;</span></a><a class="lens-ex" data-key="101" hidden href="https://www.who.int/health-topics/cardiovascular-diseases"><img class="art" src="assets/wie/ex-101.svg?v=3" width="240" height="240" alt="A heart" decoding="async"><b>Heart disease</b><span class="arrow" aria-hidden="true">&rarr;</span></a><a class="lens-ex" data-key="011" hidden href="https://en.wikipedia.org/wiki/Wikipedia:Typo_Team"><img class="art" src="assets/wie/ex-011.webp" width="240" height="240" alt="Wikipedia logo" decoding="async"><b>Wikipedia typos</b><span class="arrow" aria-hidden="true">&rarr;</span></a><a class="lens-ex" data-key="100" hidden href="https://www.un.org/en/global-issues/peace-and-security"><img class="art" src="assets/wie/ex-100.webp" width="240" height="240" alt="A peace dove" decoding="async"><b>World peace</b><span class="arrow" aria-hidden="true">&rarr;</span></a><a class="lens-ex" data-key="010" hidden href="https://en.wikipedia.org/wiki/The_Sand_Reckoner"><img class="art" src="assets/wie/ex-010.svg" width="240" height="240" alt="An hourglass" decoding="async"><b>Counting all the sand</b><span class="arrow" aria-hidden="true">&rarr;</span></a><a class="lens-ex" data-key="001" hidden href="https://en.wikipedia.org/wiki/Harvard_Management_Company"><img class="art" src="assets/wie/ex-001.webp" width="240" height="240" alt="Harvard shield" decoding="async"><b>Donating to Harvard</b><span class="arrow" aria-hidden="true">&rarr;</span></a><a class="lens-ex" data-key="000" hidden href="https://www.speedrun.com/sm64"><img class="art" src="assets/wie/ex-000.webp?v=2" width="240" height="240" alt="Mario flying with the Wing Cap" decoding="async"><b>Mario 64 speedruns</b><span class="arrow" aria-hidden="true">&rarr;</span></a>
-      <p class="lens-say" id="lens-say" aria-live="polite">When all three overlap, you&rsquo;ve found the sweet spot: a problem that matters a lot, that few people are working on, and that we can fix. That is where an extra hour of your time can do the most good.</p>
+      <div class="lens-cards" aria-live="polite">
+        <a class="lens-ex" data-key="111" href="https://leadelimination.org/"><span class="lens-art"><img class="lens-art-img" src="assets/wie/ex-111.webp" width="240" height="240" alt="Lead Exposure Elimination Project logo" decoding="async"></span><span class="lens-body"><b>Lead poisoning</b><span class="lens-text">When all three overlap, you&rsquo;ve found the sweet spot: a problem that matters a lot, that few people work on, and that we can fix. That&rsquo;s where your time does the most good.</span></span></a>
+        <a class="lens-ex" data-key="110" hidden href="https://wildanimalsuffering.org/"><span class="lens-art"><img class="lens-art-img" src="assets/wie/ex-110.webp" width="240" height="240" alt="A mother elephant and her young" decoding="async"></span><span class="lens-body"><b>Wild animal suffering</b><span class="lens-text">This is a very important issue that not many people have thought about. But unfortunately, there&rsquo;s nothing we can really <i>do</i> about it, at least not with today&rsquo;s technology and research.</span></span></a>
+        <a class="lens-ex" data-key="101" hidden href="https://www.who.int/health-topics/cardiovascular-diseases"><span class="lens-art"><img class="lens-art-img" src="assets/wie/ex-101.svg?v=3" width="240" height="240" alt="A heart" decoding="async"></span><span class="lens-body"><b>Heart disease</b><span class="lens-text">It&rsquo;s important, don&rsquo;t get us wrong, and we know exactly how to fix it. But so many people are already working on it that your extra pair of hands could add more value elsewhere.</span></span></a>
+        <a class="lens-ex" data-key="011" hidden href="https://en.wikipedia.org/wiki/Wikipedia:Typo_Team"><span class="lens-art"><img class="lens-art-img" src="assets/wie/ex-011.webp" width="240" height="240" alt="Wikipedia logo" decoding="async"></span><span class="lens-body"><b>Wikipedia typos</b><span class="lens-text">You know, it&rsquo;s nice to fix these small things, and hardly anyone else will do it. But there are much more pressing problems we could be working on with that time instead.</span></span></a>
+        <a class="lens-ex" data-key="100" hidden href="https://www.un.org/en/global-issues/peace-and-security"><span class="lens-art"><img class="lens-art-img" src="assets/wie/ex-100.webp" width="240" height="240" alt="A peace dove" decoding="async"></span><span class="lens-body"><b>World peace</b><span class="lens-text">Look, everyone cares about it, including us. But you&rsquo;ve got so many people already working on it, it&rsquo;s tangled up in centuries of politics, and, like, what are we really supposed to do?</span></span></a>
+        <a class="lens-ex" data-key="010" hidden href="https://en.wikipedia.org/wiki/The_Sand_Reckoner"><span class="lens-art"><img class="lens-art-img" src="assets/wie/ex-010.svg" width="240" height="240" alt="An hourglass" decoding="async"></span><span class="lens-body"><b>Counting all the sand</b><span class="lens-text">Nobody is working on it. There is probably a very good reason that nobody is working on it: it literally just does not matter, and even if you gave it your whole life, you would never finish.</span></span></a>
+        <a class="lens-ex" data-key="001" hidden href="https://en.wikipedia.org/wiki/Harvard_Management_Company"><span class="lens-art"><img class="lens-art-img" src="assets/wie/ex-001.webp" width="240" height="240" alt="Harvard shield" decoding="async"></span><span class="lens-body"><b>Donating to Harvard</b><span class="lens-text">We know how to fix it, and people are already fixing it. If you don&rsquo;t help, don&rsquo;t worry: you could work on more important things, and someone else will probably take your place.</span></span></a>
+        <a class="lens-ex" data-key="000" hidden href="https://www.speedrun.com/sm64"><span class="lens-art"><img class="lens-art-img" src="assets/wie/ex-000.webp?v=2" width="240" height="240" alt="Mario flying with the Wing Cap" decoding="async"></span><span class="lens-body"><b>Mario 64 speedruns</b><span class="lens-text">It&rsquo;s fun, I get it. But thousands of people are already doing it, it&rsquo;s virtually impossible to get a <i>perfect</i> speedrun, and, let&rsquo;s face it, it&rsquo;s not that important in the grand scheme of things.</span></span></a>
+      </div>
       <p class="itn-say">This is often called the ITN framework, and it&rsquo;s just one of the many heuristics we use to figure out what problems to work on to do the most good. The most pressing world problems score well across all three dimensions (or excel dramatically on one).</p>
     </div>
     <div class="lens-right">
     <div class="lens-figure all" id="lens-figure">
-      <svg viewBox="0 0 400 380" role="img" aria-label="Three overlapping circles labelled big, overlooked and solvable. The centre lights up when all three are on.">
-        <defs><clipPath id="clip-a"><circle class="m-a" cx="150" cy="150" r="110"/></clipPath><clipPath id="clip-b"><circle class="m-b" cx="250" cy="150" r="110"/></clipPath></defs>
+      <svg viewBox="0 0 400 380" role="img" aria-label="Three overlapping circles labelled big, overlooked and solvable. The area matching the ticked questions is shaded, and the centre lights up when all three are on.">
+        <defs><clipPath id="clip-a"><circle class="m-a" cx="150" cy="150" r="110"/></clipPath><clipPath id="clip-b"><circle class="m-b" cx="250" cy="150" r="110"/></clipPath><clipPath id="clip-c"><circle class="m-c" cx="200" cy="236" r="110"/></clipPath><mask id="not-a" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="600"><rect x="-100" y="-100" width="600" height="600" fill="#fff"/><circle class="m-a" cx="150" cy="150" r="110" fill="#000"/></mask><mask id="not-b" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="600"><rect x="-100" y="-100" width="600" height="600" fill="#fff"/><circle class="m-b" cx="250" cy="150" r="110" fill="#000"/></mask><mask id="not-c" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="600"><rect x="-100" y="-100" width="600" height="600" fill="#fff"/><circle class="m-c" cx="200" cy="236" r="110" fill="#000"/></mask></defs>
         
         <circle class="lens-c" id="lens-a" cx="150" cy="150" r="110"/>
         <circle class="lens-c" id="lens-b" cx="250" cy="150" r="110"/>
         <circle class="lens-c" id="lens-c" cx="200" cy="236" r="110"/>
-        <g clip-path="url(#clip-a)"><g clip-path="url(#clip-b)"><circle class="lens-core m-c" cx="200" cy="236" r="110"/></g></g>
+        <g id="lens-region"></g>
         <text class="lens-t t-a" x="95" y="126">Big</text><text class="lens-t t-b" x="305" y="126">Overlooked</text><text class="lens-t t-c" x="200" y="320">Solvable</text>
       </svg>
     </div>
@@ -225,7 +233,7 @@
         <figcaption><a href="https://commons.wikimedia.org/wiki/File:Workplace_Groups_panel_at_Effective_Altruism_Global_2021.jpg">Photo: EAGAccount</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
       </figure>
       <h2>Does this interest you?</h2>
-      <p>Read the full introduction to Effective Altruism over at <a href="https://www.effectivealtruism.org/articles/introduction-to-effective-altruism">effectivealtruism.org</a>.</p>
+      <p>Read the full introduction to Effective Altruism over at <a href="https://www.effectivealtruism.org/articles/introduction-to-effective-altruism">effectivealtruism.org</a>.<br>Or work through it with other UNSW students in our <a href="fellowship.html">Intro Fellowship</a>&nbsp;:)</p>
     </div>
   </div>
 </section>
@@ -246,12 +254,12 @@
   <div class="wrap foot-row">
     <a class="brand" href="index.html" aria-label="EA UNSW home">
       <svg class="bulb" aria-hidden="true"><use href="#bulb"/></svg>
-      <span class="brand-text"><span>Effective Altruism</span><b>UNSW</b></span>
+      <span class="brand-text">Effective Altruism<b>UNSW</b></span>
     </a>
     <div class="foot-legal"><p>&copy; 2026 Effective Altruism UNSW. All rights reserved. See our <a href="code-of-conduct.html">Code of Conduct</a>.</p><p>Proudly part of the global <a href="https://www.effectivealtruism.org/">Effective Altruism</a> movement.</p></div>
     <a class="arc-link" href="https://www.arc.unsw.edu.au/" title="Arc, UNSW's student organisation"><img class="arc-logo" src="assets/arc-clubs-black.png" width="200" height="248" alt="Arc Clubs: supported by Arc, independently run. Go to the Arc website."></a>
   </div>
 </footer>
-<script src="assets/site.js?v=20261212f" defer></script>
+<script src="assets/site.js?v=20261213d" defer></script>
 </body>
 </html>

@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><title>function test</title>
+<style>body{font:15px/1.5 monospace;margin:20px;white-space:pre-wrap}</style>
+<body>running...<img src="/__wait.gif" alt="" width="1" height="1"></body>
+<script type="module">
+const out = [];
+const log = (ok, name, extra) => out.push((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  ' + extra : ''));
+try {
+  const signup = await import('/functions/api/signup.js');
+  const cancel = await import('/functions/api/cancel.js');
+  const RELAY = 'https://script.google.com/macros/s/TEST/exec';
+  const realFetch = globalThis.fetch;
+  let mails = [], failNext = false;
+  globalThis.fetch = async (u, opt) => {
+    if (String(u) === RELAY) {
+      mails.push(JSON.parse(opt.body));
+      // When the Apps Script itself fails, Google answers 200 with an HTML error page.
+      if (failNext) { failNext = false; return new Response('<html>Script error</html>', { status: 200 }); }
+      return new Response('{"ok":true}', { status: 200 });
+    }
+    return realFetch(u, opt);
+  };
+  const env = { MAIL_RELAY_URL: RELAY, MAIL_RELAY_KEY: 'secret-one' };
+  const post = (body, headers) => { const h = { 'content-type': 'application/json', origin: 'https://eaunsw.com', ...(headers || {}) }; return { url: 'https://eaunsw.com/api/signup', headers: { get: (n) => h[n.toLowerCase()] || null }, json: async () => body }; };
+  const good = { form: 'fellowship', name: 'Test Person', email: 'test@example.com', answers: 'Your name:\nTest Person\n' };
+
+  let r = await signup.onRequestPost({ request: post(good), env: {} });
+  log(r.status === 503, 'no keys -> 503 so the page falls back', 'status ' + r.status);
+
+  r = await signup.onRequestPost({ request: post(good, { origin: 'https://evil.example' }), env });
+  log(r.status === 403, 'other site origin refused', 'status ' + r.status);
+
+  r = await signup.onRequestPost({ request: post({ ...good, email: 'nope' }), env });
+  log(r.status === 400, 'bad email refused', 'status ' + r.status);
+
+  mails = [];
+  r = await signup.onRequestPost({ request: post({ ...good, website: 'spam' }), env });
+  log(r.status === 200 && mails.length === 0, 'honeypot: looks fine to the bot, sends nothing', 'mails ' + mails.length);
+
+  mails = [];
+  r = await signup.onRequestPost({ request: post({ ...good, name: 'Evil\r\nBcc: x@y.z <b>' }), env });
+  log(mails.length === 2 && !/[\r\n<>]/.test(mails[0].subject), 'line breaks and markup stripped from the name', JSON.stringify(mails[0] && mails[0].subject));
+
+  mails = [];
+  r = await signup.onRequestPost({ request: post(good), env });
+  const j = await r.json();
+  log(r.status === 200 && j.ok && j.confirm === true, 'good sign-up accepted', JSON.stringify(j));
+  log(mails.length === 2, 'two emails sent', String(mails.length));
+  log(mails[0].to === 'info@eaunsw.com' && mails[0].replyTo === 'test@example.com', 'first goes to the club, reply-to the person');
+  log(mails[1].to === 'test@example.com' && mails[1].replyTo === 'info@eaunsw.com', 'second goes to the person, reply-to the club');
+  log(mails[0].key === 'secret-one' && mails[1].key === 'secret-one', 'relay key sent with each email');
+  log(!mails[1].text.includes('Your name:'), 'confirmation does not echo the answers');
+  const link = (mails[1].text.match(/https:\/\/eaunsw\.com\/api\/cancel\?t=\S+/) || [])[0];
+  log(!!link, 'confirmation has a cancel link', link ? link.slice(0, 60) + '...' : '');
+
+  mails = [];
+  r = await cancel.onRequestGet({ request: new Request(link), env });
+  let html = await r.text();
+  log(r.status === 200 && html.includes('Yes, cancel it') && html.includes('test@example.com') && mails.length === 0, 'opening the link only shows a confirm page, sends nothing');
+
+  r = await cancel.onRequestPost({ request: new Request(link, { method: 'POST' }), env });
+  html = await r.text();
+  log(r.status === 200 && html.includes('It is cancelled') && mails.length === 2, 'pressing the button cancels and sends two emails', 'mails ' + mails.length);
+  log(mails[0].subject.startsWith('CANCELLED:') && mails[1].to === 'test@example.com', 'club is told, person gets a note');
+
+  r = await cancel.onRequestGet({ request: new Request(link.slice(0, -3) + 'abc'), env });
+  log(r.status === 400, 'tampered link refused', 'status ' + r.status);
+  r = await cancel.onRequestGet({ request: new Request(link), env: { ...env, SIGNING_SECRET: 'other' } });
+  log(r.status === 400, 'link signed with another secret refused', 'status ' + r.status);
+  r = await cancel.onRequestGet({ request: new Request('https://eaunsw.com/api/cancel'), env });
+  log(r.status === 400, 'missing token refused', 'status ' + r.status);
+
+  r = await signup.onRequestPost({ request: post(good), env: { MAIL_RELAY_KEY: 'secret-one' } });
+  log(r.status === 503, 'key but no relay address -> 503', 'status ' + r.status);
+
+  mails = []; failNext = true;
+  r = await signup.onRequestPost({ request: post(good), env });
+  log(r.status === 502 && mails.length === 1, 'if the club email fails, report failure and stop', 'status ' + r.status);
+
+  r = await signup.onRequestPost({ request: post({ ...good, form: 'subcom' }), env });
+  log((await r.json()).ok, 'subcommittee form accepted');
+} catch (e) {
+  out.push('ERROR ' + (e && e.stack || e));
+}
+document.body.firstChild.textContent = out.join('\n');
+</script>
