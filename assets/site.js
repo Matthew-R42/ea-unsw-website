@@ -131,13 +131,29 @@
     /* 8 Dec: the bulb's lines drawn 80% as thick: keep only points at least a tenth of the line width (1.68) inside the shape, i.e. the middle 80% of each line */
     var CORE = 0.168, RING = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7071, .7071], [-.7071, .7071], [.7071, -.7071], [-.7071, -.7071]];
     function core(x, y) { for (var i = 0; i < RING.length; i++) { if (!inBulb(x + RING[i][0] * CORE, y + RING[i][1] * CORE)) return false; } return true; }
+    /* 9 Dec: the real logo's shading. Its three overlays (black, 0 to 38% opacity, logo.svg #eab-f, #eab-i, #eab-l) converted into these
+       16 x 24 units: [shape, x0, y0 (clear end), x1, y1 (darkest end)]. The bottom and middle coils darken towards their tops,
+       the left half of the heart towards the upper right, where each one tucks under the next. */
+    var SHADE = [[1, 0, 23.87, 0, 20.88], [2, 0, 22.2, 0, 18.19], [3, 2.9, 13.12, 8.51, 7.33]];
+    function shadeAt(k, x, y) {
+      for (var i = 0; i < SHADE.length; i++) {
+        var g = SHADE[i]; if (g[0] !== k) continue;
+        var vx = g[3] - g[1], vy = g[4] - g[2];
+        return 0.38 * clamp(((x - g[1]) * vx + (y - g[2]) * vy) / (vx * vx + vy * vy), 0, 1);
+      }
+      return 0;
+    }
+    function shadeCol(hex, d) {
+      var n = parseInt(hex.slice(1), 16), f = 1 - d;
+      return 'rgb(' + Math.round((n >> 16) * f) + ',' + Math.round((n >> 8 & 255) * f) + ',' + Math.round((n & 255) * f) + ')';
+    }
     var AREA = (function () { var c = 0; for (var y = 0.05; y < 24; y += 0.1) for (var x = 0.05; x < 15.3; x += 0.1) if (inBulb(x, y)) c++; return c * 0.01; })();
     /* dots spread evenly through the filled bulb (jittered grid), n of them */
     function samples(n) {
       var g = Math.sqrt(AREA / n), out = [];
       for (var y = g / 2; y < 24; y += g) for (var x = g / 2; x < 15.3; x += g) {
         var jx = x + (Math.random() - 0.5) * g * 0.6, jy = y + (Math.random() - 0.5) * g * 0.6, k = inBulb(jx, jy);
-        if (k && core(jx, jy)) out.push({ x: jx, y: jy, heart: isHeart(k, jx, jy) });
+        if (k && core(jx, jy)) out.push({ x: jx, y: jy, heart: isHeart(k, jx, jy), shade: shadeAt(k, jx, jy) });
       }
       return out;
     }
@@ -160,7 +176,7 @@
       samples(W < 700 ? 500 : 850).forEach(function (pt) {
         parts.push({
           tx: ox + pt.x * scale, ty: oy + pt.y * scale,
-          heart: pt.heart, r: (pt.heart ? 1.5 : 1.3) + Math.random() * 1.3,
+          heart: pt.heart, col: shadeCol(pt.heart ? '#ffda1f' : '#1fa3bd', pt.shade), r: (pt.heart ? 1.5 : 1.3) + Math.random() * 1.3,
           seed: Math.random() * 6.28, delay: 250 + Math.random() * 1500 + (pt.y / 24) * 500
         });
       });
@@ -208,7 +224,7 @@
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         ctx.globalAlpha = p.free ? p.a : 0.95;
-        ctx.fillStyle = p.free ? '#a9dfe6' : (p.heart ? '#ffda1f' : '#1fa3bd');
+        ctx.fillStyle = p.free ? '#a9dfe6' : p.col;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);
         ctx.fill();
