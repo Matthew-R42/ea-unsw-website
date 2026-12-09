@@ -108,15 +108,17 @@
     /* 8 Dec: the bulb's lines drawn 80% as thick: keep only points at least a tenth of the line width (1.68) inside the shape, i.e. the middle 80% of each line */
     var CORE = 0.168, RING = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7071, .7071], [-.7071, .7071], [.7071, -.7071], [-.7071, -.7071]];
     function core(x, y) { for (var i = 0; i < RING.length; i++) { if (!inBulb(x + RING[i][0] * CORE, y + RING[i][1] * CORE)) return false; } return true; }
-    /* 9 Dec: the real logo's shading. Its three overlays (black, 0 to 38% opacity, logo.svg #eab-f, #eab-i, #eab-l) converted into these
-       16 x 24 units: [shape, x0, y0 (clear end), x1, y1 (darkest end)]. The bottom and middle coils darken towards their tops,
-       the left half of the heart towards the upper right, where each one tucks under the next. */
-    var SHADE = [[1, 0, 23.87, 0, 20.88], [2, 0, 22.2, 0, 18.19], [3, 2.9, 13.12, 8.51, 7.33]];
+    /* The real logo's shading, from CEA's lightbulb SVG (same 16 x 24 units as BULB): each shaded part runs from
+       #33CCDA at (x0, y0) to a darker stop at (x1, y1), padded past both ends like SVG. The site's dots keep their own
+       colours (teal bulb, yellow heart), so each dot is darkened by the brightness ratio of the logo's colour there:
+       #008FA3 / #33CCDA = 0.748 for the coils, #1B5266 / #33CCDA = 0.468 for the left half of the heart.
+       [shape, x0, y0, x1, y1, darkest]; the bulb outline (shape 4) is flat in the logo. */
+    var SHADE = [[1, 8.76166, 25.0197, 8.76166, 23.4191, 0.252], [2, 8.00189, 21.4117, 8.00189, 18.7037, 0.252], [3, 5.64778, 8.59558, 10.0613, 9.24659, 0.532]];
     function shadeAt(k, x, y) {
       for (var i = 0; i < SHADE.length; i++) {
         var g = SHADE[i]; if (g[0] !== k) continue;
         var vx = g[3] - g[1], vy = g[4] - g[2];
-        return 0.38 * clamp(((x - g[1]) * vx + (y - g[2]) * vy) / (vx * vx + vy * vy), 0, 1);
+        return g[5] * clamp(((x - g[1]) * vx + (y - g[2]) * vy) / (vx * vx + vy * vy), 0, 1);
       }
       return 0;
     }
