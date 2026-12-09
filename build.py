@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Build every HTML page of eaunsw.com. The *.html files in the repo root are OUTPUT: never edit them by hand.
+
+  python3 build.py           write all pages
+  python3 build.py --check   exit 1 (and list files) if any page is out of date with src/
+
+Sources (see CLAUDE.md):
+  src/layout.html, src/join.html   head + navbar + footer, and the shared "Come say hi" band
+  src/page.py                      render(meta, body): wraps a page body in the layout
+  src/pages/*.html                 hand-written pages: metadata comment + <main> content
+  src/events.py                    term events table -> events timeline, home carousel, event-*.html
+  src/fellowship.py + syllabus.py  fellowship.html and fellowship-session-N.html
+  REDIRECTS below                  old URLs that forward to a renamed page
+"""
+import glob, os, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, 'src'))
+import page, events, fellowship  # noqa: E402
+
+# old page -> (new page, its title)
+REDIRECTS = {
+    'event-creative-writing-contest.html': ('event-creative-writing-session.html', 'Creative Writing Session'),
+}
+
+
+def redirect(to, title):
+    return f'''<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<title>{title} | EA UNSW</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eaunsw.com/{to[:-5]}">
+<meta http-equiv="refresh" content="0; url={to}">
+</head><body><p>This page has moved to <a href="{to}">{title}</a>.</p></body></html>
+'''
+
+
+def build():
+    out = {}
+    srcs = {os.path.basename(p): page.read_page(p) for p in sorted(glob.glob(os.path.join(ROOT, 'src/pages/*.html')))}
+    (em, eb), (im, ib) = srcs['events.html'], srcs['index.html']
+    eb, ib = events.fill(eb, ib)
+    srcs['events.html'], srcs['index.html'] = (em, eb), (im, ib)
+    for name, (meta, body) in srcs.items():
+        out[name] = page.render(meta, body)
+    for name, (meta, body) in {**events.event_pages(), **fellowship.pages()}.items():
+        assert name not in out, name
+        out[name] = page.render(meta, body)
+    for name, (to, title) in REDIRECTS.items():
+        out[name] = redirect(to, title)
+    return out
+
+
+def main():
+    check = '--check' in sys.argv
+    out = build()
+    stale = []
+    for name, html in sorted(out.items()):
+        path = os.path.join(ROOT, name)
+        old = open(path, encoding='utf-8').read() if os.path.exists(path) else None
+        if old != html:
+            stale.append(name)
+            if not check:
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(html)
+    extra = sorted(set(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, '*.html'))) - set(out))
+    if extra:
+        print('HTML files in the root that no source builds (delete them or add a source):', ' '.join(extra))
+    if check:
+        print('out of date:', ' '.join(stale) if stale else 'nothing')
+        sys.exit(1 if stale or extra else 0)
+    print(f'built {len(out)} pages, {len(stale)} changed' + (': ' + ' '.join(stale) if stale else ''))
+
+
+if __name__ == '__main__':
+    main()
