@@ -289,6 +289,14 @@
         /* the yellow centre is drawn from copies of the circles; move them too so the yellow follows the circle as it slides */
         $$('.m-' + id.slice(5), fig).forEach(function (m) { m.classList.toggle('off', off); });
       });
+      /* shade exactly the part of the diagram that matches the buttons: inside every ticked circle and outside every unticked one */
+      var h = '';
+      if (key !== '000') {
+        h = '<rect class="lens-core" x="-100" y="-100" width="600" height="600"/>';
+        ['a', 'b', 'c'].forEach(function (x, i) { if (key[i] === '0') h = '<g mask="url(#not-' + x + ')">' + h + '</g>'; });
+        ['a', 'b', 'c'].forEach(function (x, i) { if (key[i] === '1') h = '<g clip-path="url(#clip-' + x + ')">' + h + '</g>'; });
+      }
+      $('#lens-region', fig).innerHTML = h;
       fig.classList.toggle('all', key === '111');
       fig.setAttribute('data-n', key.split('1').length - 1);   /* how many are ticked */
       $$('.lens-ex').forEach(function (ex) { ex.hidden = ex.getAttribute('data-key') !== key; });

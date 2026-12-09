@@ -1767,8 +1767,8 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 /* 8 Dec: paragraph no longer centred: its last line is level with the bottom of the formula box */
 @media (min-width: 981px) { #prioritise .itn-say { margin-bottom: -5px; } }
 /* 8 Dec: the yellow overlap follows the circles; faint with one ticked, stronger with two, full with three */
-#prioritise .lens-figure[data-n="1"] .lens-core { opacity: .28; }
-#prioritise .lens-figure[data-n="2"] .lens-core { opacity: .6; }
+#prioritise .lens-figure[data-n="1"] .lens-core { opacity: .38; }
+#prioritise .lens-figure[data-n="2"] .lens-core { opacity: .38; }   /* dim until all three are ticked (user, 9 Dec) */
 /* 8 Dec: What is EA: "Some guiding principles" */
 #principles .upcoming-head h2 { margin-bottom: 20px; }
 .pr-lead { max-width: 46em; margin: 0 auto 32px; text-align: center; }
@@ -2218,3 +2218,7 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
   a.lens-ex { grid-template-columns: 64px minmax(0, 1fr); padding: 16px 18px; }
   .lens-art { width: 64px; height: 64px; padding: 6px; }
 }
+
+/* 9 Dec 2026: the shaded region is rebuilt on every click, so it fades in */
+#lens-region .lens-core { animation: lensfade .35s ease both; }
+@keyframes lensfade { from { fill-opacity: 0; } }
