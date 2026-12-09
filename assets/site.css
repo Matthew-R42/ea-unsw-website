@@ -2229,3 +2229,11 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
   .fellow-copy h2 { margin-left: 0; text-wrap: wrap; }
   .fellow-copy .actions { justify-content: flex-start; }
 }
+/* 9 Dec 2026: "Intro to EA Fellowship" in the EA lightbulb's teal gradient (dark mode runs teal into yellow) */
+.fellow-grad { background: linear-gradient(100deg, #33ccda 0%, #008fa3 45%, #1b5266 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.15em; line-height: 1.02; }
+[data-theme="dark"] .fellow-grad { background-image: linear-gradient(100deg, #6fe3ee, #33ccda 50%, #ffd400); }
+/* the poster and the text sit together in the middle of the band, rather than the text hugging the left of a wide column */
+@media (min-width: 761px) {
+  .fellow-cta { grid-template-columns: 340px auto; justify-content: center; gap: 72px; }
+  .fellow-cta .fellow-poster { left: 0; }
+}
