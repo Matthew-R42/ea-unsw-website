@@ -2647,3 +2647,26 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 header.site-head .brand { pointer-events: none; }
 header.site-head .brand .bulb, header.site-head .brand-text > span, header.site-head .brand-text > b { pointer-events: auto; }
 header.site-head .brand-text > b { width: fit-content; }
+
+/* 9 Dec 2026: "Click on the buttons!" sits to the right of the question buttons with a hand-drawn arrow pointing at them
+   (like "Come check them out!" on the home page). On narrower screens it sits above the buttons, without the arrow. */
+#prioritise .toggle-row { display: flex; flex-direction: column-reverse; align-items: center; }
+#prioritise .toggle-row .lens-tap { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font: 600 19px/1.2 var(--hand); color: var(--ink); text-align: left; }
+#prioritise .lens-tap svg { display: none; flex: none; width: 46px; height: 34px; overflow: visible; }
+#prioritise .lens-tap svg path { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1180px) {
+  #prioritise .toggle-row { flex-direction: row; align-items: center; gap: 10px; }
+  #prioritise .toggle-row .toggles { flex: none; }
+  #prioritise .toggle-row .lens-tap { flex: none; width: 188px; margin: 0 -208px 0 0; }
+  #prioritise .lens-tap svg { display: block; }
+}
+/* Everything below moves up into the space, and the ITN paragraph sits centred between the bottom of the
+   problem card and the bottom of the "Read more about the ITN framework" box. */
+@media (min-width: 981px) {
+  #prioritise .lens { margin-bottom: 0; }
+  #prioritise .itn-more { position: static; top: auto; }
+  #prioritise a.lens-ex { position: static; top: auto; margin-top: 0; }
+  #prioritise .itn-say { position: static; top: auto; padding: 16px 0; margin: auto 0; }
+  #prioritise .lens-figure svg { top: -32px; margin-bottom: -32px; }
+}
+#prioritise .toggle-row .toggles { margin-top: 0; }
