@@ -2641,3 +2641,9 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .kind { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 /* 8 Dec: head and heart sentence on two lines */
 @media (min-width: 900px) { .together.two-line { max-width: 36em; font-size: min(2.5vw, 30px); text-wrap: balance; } }
+
+/* 9 Dec 2026: the navbar bulb only lights up when the pointer is on the logo itself (the bulb, "Effective Altruism" or "UNSW"),
+   not anywhere in the rectangle around them. The link box ignores the pointer; only those three parts take it. */
+header.site-head .brand { pointer-events: none; }
+header.site-head .brand .bulb, header.site-head .brand-text > span, header.site-head .brand-text > b { pointer-events: auto; }
+header.site-head .brand-text > b { width: fit-content; }
