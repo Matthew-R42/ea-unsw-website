@@ -2642,36 +2642,143 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 /* 8 Dec: head and heart sentence on two lines */
 @media (min-width: 900px) { .together.two-line { max-width: 36em; font-size: min(2.5vw, 30px); text-wrap: balance; } }
 
-/* 9 Dec 2026: the navbar bulb only lights up when the pointer is on the logo itself (the bulb, "Effective Altruism" or "UNSW"),
-   not anywhere in the rectangle around them. The link box ignores the pointer; only those three parts take it. */
-header.site-head .brand { pointer-events: none; }
-header.site-head .brand .bulb, header.site-head .brand-text > span, header.site-head .brand-text > b { pointer-events: auto; }
-header.site-head .brand-text > b { width: fit-content; }
+/* ===== 9 Dec 2026: Intro Fellowship pages (fellowship.html + fellowship-session-N.html), made by build_fellowship.py.
+   Flat like the rest of the site: 2px ink outlines, no soft shadows on cards. ===== */
+.fs-hero h1 .em { color: var(--sun); }
+.fs-hero .lede { color: #dcefee; margin-bottom: 22px; }
+.fs-kicker { margin: 0; font: 600 18px/1.3 var(--hand); color: var(--sun); }
+.fs-hero h1 { margin-top: 8px; }
+.fs-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; }
+.fs-facts li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .35); color: #fff; font: 600 15px/1.2 var(--body); }
+.fs-hero .actions { margin-top: 4px; }
+.fs-hero .page-hero-art.hero-poster { width: min(100%, 290px); }
+.fs-hand { margin: 0 0 10px; font: 600 17px/1.3 var(--hand); color: var(--teal-strong); }
+.fs-sub { margin: 10px auto 0; max-width: 36em; text-align: center; color: var(--ink-soft); font-size: 18px; }
+.fs-head { margin-bottom: 40px; }
+.fs-head h2, .fs-syl .upcoming-head h2 { margin-bottom: 0; }
 
-/* 9 Dec 2026: "Click on the buttons!" sits to the right of the question buttons with a hand-drawn arrow pointing at them
-   (like "Come check them out!" on the home page). On narrower screens it sits above the buttons, without the arrow. */
-#prioritise .toggle-row { display: flex; flex-direction: column-reverse; align-items: center; }
-#prioritise .toggle-row .lens-tap { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font: 600 19px/1.2 var(--hand); color: var(--ink); text-align: left; }
-#prioritise .lens-tap svg { display: none; flex: none; width: 46px; height: 34px; overflow: visible; }
-#prioritise .lens-tap svg path { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-@media (min-width: 1180px) {
-  #prioritise .toggle-row { flex-direction: row; align-items: center; gap: 10px; }
-  #prioritise .toggle-row .toggles { flex: none; }
-  #prioritise .toggle-row .lens-tap { flex: none; width: 188px; margin: 0 -208px 0 0; }
-  #prioritise .lens-tap svg { display: block; }
+/* this week: quote + idea */
+.fs-idea-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.fs-quote { margin: 0; padding: 30px 32px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); position: relative; }
+.fs-quote::before { content: "\201C"; position: absolute; top: -30px; left: 22px; font: 800 96px/1 var(--display); color: var(--sun); -webkit-text-stroke: 2px var(--ink); }
+.fs-quote blockquote { margin: 0; }
+.fs-quote p { margin: 0; font: italic 500 clamp(19px, 1.9vw, 23px)/1.45 var(--serif); color: var(--ink); text-wrap: pretty; }
+.fs-quote figcaption { margin-top: 14px; font: 600 15px/1.3 var(--body); color: var(--ink-soft); }
+.fs-quote figcaption::before { content: "\2014\00a0"; }
+.fs-idea h2 { font-size: clamp(30px, 3.4vw, 42px); margin: 0 0 12px; }
+.fs-idea-text { font-size: 18.5px; margin: 0 0 26px; text-wrap: pretty; }
+.fs-hint { font-size: 14px; color: var(--ink-soft); }
+.fs-words { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fs-word { font: 600 15.5px/1 var(--body); padding: 10px 15px; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: help; transition: background-color .15s ease, transform .15s ease; }
+.fs-word:hover, .fs-word:focus-visible { background: var(--sun); color: #111111; transform: translateY(-2px); }
+
+/* reading / video cards */
+.fs-must { background: var(--paper); }
+.fs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+.fs-card { display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+.fs-media { position: relative; }
+.fs-media .yt { border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; }
+.fs-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 2px solid var(--ink); background: var(--wash); }
+.fs-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.fs-card:hover .fs-img img { transform: scale(1.04); }
+.fs-num { position: absolute; top: 14px; left: 14px; display: grid; place-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--sun); border: 2px solid #111111; color: #111111; font: 800 19px/1 var(--display); pointer-events: none; }
+.fs-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 24px; flex: 1; }
+.fs-tag { align-self: flex-start; margin: 0 0 4px; padding: 5px 11px; border-radius: 999px; background: var(--wash); color: var(--ink); font: 600 13.5px/1.2 var(--body); }
+.fs-card h3 { margin: 0; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.22; text-wrap: balance; }
+.fs-card h3 a { color: var(--ink); text-decoration: none; background-image: linear-gradient(var(--sun), var(--sun)); background-size: 0% 40%; background-position: 0 88%; background-repeat: no-repeat; transition: background-size .25s ease; }
+.fs-card h3 a:hover { background-size: 100% 40%; }
+:root[data-theme="dark"] .fs-card h3 a:hover { color: #111111; background-size: 100% 100%; }
+.fs-by { margin: 0; font: 600 15px/1.35 var(--body); color: var(--ink-soft); }
+.fs-note { margin: 4px 0 0; font-size: 16px; color: var(--ink-soft); text-wrap: pretty; }
+.fs-extra, .fs-cw { margin: 8px 0 0; padding: 10px 13px; border-radius: 10px; font-size: 14.5px; line-height: 1.45; }
+.fs-extra { background: var(--soft); border: 1.5px solid var(--sun-deep); }
+.fs-cw { background: var(--wash); border: 1.5px dashed var(--line); color: var(--ink-soft); }
+
+/* exercise */
+.fs-try { margin: 40px auto 0; max-width: 820px; padding: 26px 30px; border: 2px solid #111111; border-radius: var(--radius); background: var(--sun); color: #111111; rotate: -.6deg; }
+.fs-try .fs-hand { color: #111111; margin-bottom: 4px; }
+.fs-try h3 { margin: 0 0 8px; font-size: clamp(22px, 2.2vw, 28px); color: #111111; }
+.fs-try p:last-child { margin: 0; font-size: 17px; }
+
+/* optional extras: smaller cards */
+.fs-grid-small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.fs-small .fs-body { padding: 14px 16px 18px; gap: 4px; }
+.fs-small h3 { font-size: 17.5px; }
+.fs-small .fs-by { font-size: 14px; }
+.fs-small .fs-note { font-size: 14.5px; }
+.fs-small .fs-tag { font-size: 12.5px; padding: 4px 9px; }
+.fs-small .yt .play { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+.fs-small .yt .play::after { border-left-width: 16px; border-top-width: 10px; border-bottom-width: 10px; margin-left: 4px; }
+
+/* previous / next */
+.fs-pager { padding-block: 44px; background: var(--paper); border-top: 2px solid var(--ink); }
+.fs-pn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.fs-pn { display: flex; flex-direction: column; gap: 4px; padding: 18px 22px; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); color: var(--ink); text-decoration: none; transition: background-color .15s ease, transform .15s ease; }
+.fs-pn.next { text-align: right; }
+.fs-pn:hover { background: var(--sun); color: #111111; transform: translateY(-2px); }
+.fs-pn b { font: 800 21px/1.25 var(--display); }
+.fs-pn-label { font: 600 14.5px/1.2 var(--body); color: inherit; opacity: .75; }
+.fs-pn-week { font: 600 15px/1.2 var(--hand); opacity: .8; }
+.fs-pn-empty { visibility: hidden; }
+
+/* fellowship.html */
+.fs-about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.fs-about-text p { font-size: 18.5px; margin: 0 0 18px; text-wrap: pretty; }
+.fs-about-text p:first-child { font-size: 21px; }
+.fs-how { padding: 26px 28px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); }
+.fs-how ul { margin: 0; padding: 0; list-style: none; }
+.fs-how li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 2px dashed var(--line); }
+.fs-how li:last-child { border-bottom: 0; padding-bottom: 0; }
+.fs-how img { width: 44px; height: 44px; }
+.fs-how h3 { margin: 0 0 2px; font-size: 19px; }
+.fs-how p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+.fs-syl { background: var(--paper); }
+.fs-sess-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.fs-sess { display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; overflow: hidden; transition: transform .18s ease; }
+.fs-sess:hover { transform: translateY(-4px) rotate(-.4deg); }
+.fs-sess-img { display: block; aspect-ratio: 2 / 1; overflow: hidden; border-bottom: 2px solid var(--ink); }
+.fs-sess-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fs-sess-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px 22px; flex: 1; }
+.fs-sess-body .fs-hand { margin: 0; }
+.fs-sess-title { font: 800 24px/1.18 var(--display); }
+.fs-sess-q { color: var(--ink-soft); font-size: 16.5px; text-wrap: pretty; }
+.fs-sess-meta { margin-top: auto; padding-top: 10px; font: 600 14px/1.3 var(--body); color: var(--ink); }
+.fs-sess:hover .fs-sess-title { background: linear-gradient(transparent 60%, var(--sun) 60% 92%, transparent 92%); }
+:root[data-theme="dark"] .fs-sess:hover .fs-sess-title { background: none; color: var(--sun); }
+.fs-break { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 22px; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--ink-soft); grid-column: 1 / -1; text-align: center; }
+.fs-break b { font: 800 22px/1.2 var(--display); color: var(--ink); }
+.fs-break .fs-hand { margin: 0; }
+
+.fs-faq-wrap { max-width: 820px; }
+.fs-faq { border: 2px solid var(--ink); border-radius: 14px; background: var(--card); margin-bottom: 14px; }
+.fs-faq summary { cursor: pointer; padding: 18px 22px; font: 800 19px/1.3 var(--display); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.fs-faq summary::-webkit-details-marker { display: none; }
+.fs-faq summary::after { content: "+"; font: 700 24px/1 var(--body); transition: transform .2s ease; }
+.fs-faq[open] summary::after { transform: rotate(45deg); }
+.fs-faq p { margin: 0; padding: 0 22px 20px; color: var(--ink-soft); }
+.fs-faq-actions { justify-content: center; margin-top: 30px; }
+.fs-credit { text-align: center; margin: 34px auto 0; max-width: 46em; }
+
+@media (max-width: 1000px) {
+  .fs-grid-small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fs-sess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fs-idea-grid, .fs-about-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
-/* Everything below moves up into the space, and the ITN paragraph sits centred between the bottom of the
-   problem card and the bottom of the "Read more about the ITN framework" box. */
-@media (min-width: 981px) {
-  #prioritise .lens { margin-bottom: 0; }
-  #prioritise .itn-more { position: static; top: auto; }
-  #prioritise a.lens-ex { position: static; top: auto; margin-top: 0; }
-  #prioritise .itn-say { position: static; top: auto; padding: 16px 0; margin: auto 0; }
-  #prioritise .lens-figure svg { top: -32px; margin-bottom: -32px; }
+@media (max-width: 760px) {
+  .page-hero.fs-hero .page-hero-art.hero-poster { display: none; }
+  .fs-grid, .fs-sess-grid { grid-template-columns: minmax(0, 1fr); }
+  .fs-grid-small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .fs-small .fs-note { display: none; }
+  .fs-pn-row { grid-template-columns: minmax(0, 1fr); }
+  .fs-pn.next { text-align: left; }
+  .fs-pn-empty { display: none; }
+  .fs-quote { padding: 26px 22px; }
+  .fs-try { padding: 22px; rotate: 0deg; }
+  .fs-how { padding: 20px; }
 }
-#prioritise .toggle-row .toggles { margin-top: 0; }
-/* 9 Dec 2026: "Three questions" a little higher */
-#prioritise .lens-sub { position: relative; top: -10px; }
-/* 9 Dec 2026: the problem card now comes straight after the buttons, with the "When all three overlap" text under it */
-#prioritise a.lens-ex { margin-top: 22px; }
-#prioritise .lens-say { margin: 20px 0 0; }
+@media (max-width: 460px) { .fs-grid-small { grid-template-columns: minmax(0, 1fr); } .fs-small .fs-note { display: block; } }
+.fs-about .upcoming-head, .fs-syl .upcoming-head, .fs-approach .upcoming-head { margin-bottom: 40px; }
+.fs-grid-small { grid-template-columns: repeat(auto-fit, minmax(200px, 250px)); justify-content: center; }
+@media (max-width: 760px) { .fs-grid-small { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .fs-grid-small { grid-template-columns: minmax(0, 1fr); } }
