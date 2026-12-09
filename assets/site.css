@@ -2201,28 +2201,20 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 #prioritise .lens-sub { position: relative; top: -10px; }
 
 
-/* 9 Dec 2026: the example and its explanation share one magazine-style card. Icon panel on the left (on top on phones),
-   ticks for the three questions, the name, the explanation, then the link. All eight cards sit in the same grid cell,
-   so the box is always as tall as the longest one and the page never jumps when you click. */
+/* 9 Dec 2026: each problem is a newspaper clipping (user picked it from six trials): headline over a rule,
+   a small framed picture beside serif text. All eight sit in the same grid cell, so the box is as tall as
+   the longest one and the page never jumps when you click. */
 .lens-cards { display: grid; margin-top: 22px; }
-a.lens-ex { grid-area: 1 / 1; display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-content: stretch; text-align: left; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; gap: 0; padding: 0; align-items: stretch; overflow: hidden; border: 2px solid var(--ink); border-radius: 16px; background: var(--card); color: var(--ink); margin: 0; }
+a.lens-ex { grid-area: 1 / 1; display: grid; grid-template-columns: 92px minmax(0, 1fr); grid-template-areas: "name name" "art text"; gap: 4px 16px; align-content: start; padding: 18px 24px 22px; background: #f6f0e1; color: #151515; border: 0; border-radius: 2px; text-align: left; text-decoration: none; box-shadow: 0 1px 0 #0002, 0 14px 26px -14px #0009; transition: transform .18s ease, box-shadow .18s ease; }
 a.lens-ex[hidden] { display: grid; visibility: hidden; animation: none; }
-a.lens-ex:hover, a.lens-ex:focus-visible { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
-.lens-art { display: grid; place-items: center; background: var(--sun); border-right: 2px solid var(--ink); padding: 18px; }
-.lens-art-img { width: 100%; max-width: 104px; height: auto; aspect-ratio: 1; object-fit: contain; }
-.lens-body { display: flex; flex-direction: column; padding: 16px 20px 16px; min-width: 0; }
-a.lens-ex .lens-body b { font: 800 clamp(22px, 2.3vw, 28px)/1.15 var(--display); letter-spacing: -0.02em; white-space: normal; color: var(--ink); margin: 4px 0 8px; }
-.lens-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 600 14px/1.3 'Shantell Sans', var(--hand, cursive); color: var(--ink-soft); }
-.lens-tags .y::before { content: "\2713\00a0"; color: var(--teal-strong); font-weight: 800; }
-.lens-tags .n { text-decoration: line-through; text-decoration-thickness: 1.5px; opacity: .55; }
-a.lens-ex .lens-text { display: block; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
-.lens-more { margin-top: auto; padding-top: 12px; font-weight: 700; font-size: 15px; color: var(--ink); }
-.lens-more span { display: inline-block; transition: transform .18s ease; }
-a.lens-ex:hover .lens-more span { transform: translateX(4px); }
+a.lens-ex:hover, a.lens-ex:focus-visible { transform: translateY(-3px); box-shadow: 0 1px 0 #0002, 0 18px 30px -14px #000a; }
+.lens-body { display: contents; }
+a.lens-ex .lens-body b { grid-area: name; display: block; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #222; font: 800 clamp(24px, 2.6vw, 32px)/1.15 var(--display); letter-spacing: -0.02em; color: #151515; }
+.lens-art { grid-area: art; align-self: start; display: grid; place-items: center; width: 92px; height: 92px; padding: 10px; background: #fff; border: 1px solid #222; }
+.lens-art-img { width: 100%; height: 100%; object-fit: contain; }
 a.lens-ex[data-key="110"] .lens-art-img { transform: scale(1.33); }   /* the elephants are drawn small */
+a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--serif); color: #2a2a2a; }
 @media (max-width: 760px) {
-  a.lens-ex { grid-template-columns: minmax(0, 1fr); }
-  .lens-art { border-right: 0; border-bottom: 2px solid var(--ink); padding: 14px; }
-  .lens-art-img { max-width: 72px; }
-  .lens-body { padding: 14px 16px; }
+  a.lens-ex { grid-template-columns: 64px minmax(0, 1fr); padding: 16px 18px; }
+  .lens-art { width: 64px; height: 64px; padding: 6px; }
 }
