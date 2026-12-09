@@ -2222,3 +2222,10 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
 /* 9 Dec 2026: the shaded region is rebuilt on every click, so it fades in */
 #lens-region .lens-core { animation: lensfade .35s ease both; }
 @keyframes lensfade { from { fill-opacity: 0; } }
+
+/* 9 Dec 2026: fellowship heading on four set lines, left-aligned beside the poster (phones keep it centred under the poster) */
+@media (min-width: 761px) {
+  .fellow-copy { text-align: left; }
+  .fellow-copy h2 { margin-left: 0; text-wrap: wrap; }
+  .fellow-copy .actions { justify-content: flex-start; }
+}
