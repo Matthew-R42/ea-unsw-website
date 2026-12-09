@@ -2216,11 +2216,6 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
   .fs-part-w { margin-left: 0; width: 100%; }
 }
 
-/* 9 Dec 2026: the navbar bulb only lights up when the pointer is on the logo itself (the bulb, "Effective Altruism" or "UNSW"),
-   not anywhere in the rectangle around them. The link box ignores the pointer; only those three parts take it. */
-header.site-head .brand { pointer-events: none; }
-header.site-head .brand .bulb, header.site-head .brand-text > span, header.site-head .brand-text > b { pointer-events: auto; }
-header.site-head .brand-text > b { width: fit-content; }
 
 /* 9 Dec 2026: "Click on the buttons!" sits to the right of the question buttons with a hand-drawn arrow pointing at them
    (like "Come check them out!" on the home page). On narrower screens it sits above the buttons, without the arrow. */
