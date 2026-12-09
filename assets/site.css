@@ -190,7 +190,6 @@ a:hover { color: var(--deep); }
 .toggle::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; display: grid; place-content: center; font: 800 12px/1 var(--body); }
 .toggle[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: var(--ink); }
 .toggle[aria-pressed="true"]::before { content: "\2713"; background: var(--ink); border-color: var(--ink); color: var(--sun); }
-.lens-say { min-height: 3.2em; font-size: 17px; color: #cfcfcb; }
 
 /* 80,000 hours dots */
 
@@ -353,11 +352,6 @@ input[type="range"] { width: 100%; max-width: 420px; accent-color: var(--teal); 
 .small a { color: inherit; }
 
 /* Lens example */
-.lens-ex { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--deep); border: 2px solid var(--night-shadow); margin-top: 6px; animation: pop .4s cubic-bezier(.3, 1.5, .5, 1) both; }
-.lens-ex .art { width: 84px; height: 84px; }
-.lens-ex b { display: block; font: 700 21px/1.2 var(--display); color: #fff; letter-spacing: -0.01em; }
-.lens-ex span { color: #cfcfcb; font-size: 15.5px; }
-.lens-ex .label { color: var(--sun); display: block; margin-bottom: 2px; }
 
 /* Cause tabs + video */
 
@@ -620,10 +614,6 @@ p, li, dd { text-wrap: pretty; }
 .lens-t { fill: var(--ink); pointer-events: none; }
 .toggle { border-color: var(--ink); color: var(--ink); background: var(--card); }
 .toggle[aria-pressed="true"] { border-color: var(--ink); }
-.lens-say { color: var(--ink-soft); }
-.lens-ex { background: var(--card); border-color: var(--ink); }
-.lens-ex b { color: var(--ink); }
-.lens-ex span { color: var(--ink-soft); }
 .path::before { border-top-color: var(--ink-soft); }
 .path a { border-color: var(--ink); }
 
@@ -681,7 +671,7 @@ p, li, dd { text-wrap: pretty; }
 /* Small things that answer back */
 .art.boing svg { animation: boing .6s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes boing { 0% { transform: scale(1) rotate(0); } 35% { transform: scale(1.25) rotate(-10deg); } 70% { transform: scale(.95) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
-.tile .art, .rolecard .art, .wk-card .art, .cmp .art, .icard .art, .reward .art, .lens-ex .art { cursor: pointer; }
+.tile .art, .rolecard .art, .wk-card .art, .cmp .art, .icard .art, .reward .art { cursor: pointer; }
 
 .tcard, .cause, .tile, .link-tile, .icard, .reward, .wk-card, .rolecard, .read { will-change: transform; }
 
@@ -796,11 +786,6 @@ b.sunny { text-shadow: 0 0 6px rgba(255, 218, 31, .5), 0 0 16px rgba(255, 218, 3
 #lens-c.off ~ .t-c { transform: translate(0, 24px); opacity: .45; }
 
 /* Three questions: each example is a link to that problem */
-a.lens-ex { grid-template-columns: 84px minmax(0, 1fr) auto; text-decoration: none; color: var(--ink); transition: transform .18s ease, box-shadow .18s ease; }
-a.lens-ex:hover, a.lens-ex:focus-visible { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); color: var(--ink); }
-a.lens-ex .arrow { font-size: 22px; transition: transform .18s ease; }
-a.lens-ex:hover .arrow { transform: translateX(4px); }
-a.lens-ex[hidden] { display: none; }
 
 /* The yellow centre follows the circles as they slide in and out */
 .m-a, .m-b, .m-c { transition: transform .5s cubic-bezier(.3, 1.3, .5, 1), opacity .35s ease; }
@@ -815,13 +800,6 @@ a.lens-ex[hidden] { display: none; }
 /* Fellowship: plain-words format section */
 
 /* Three questions: example names on one line, bigger */
-a.lens-ex b { font-size: clamp(22px, 2.3vw, 29px); white-space: nowrap; min-width: 0; letter-spacing: -0.02em; }
-@media (max-width: 760px) {
-  a.lens-ex { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; }
-  a.lens-ex .art { width: 52px; height: 52px; }
-  a.lens-ex b { font-size: min(24px, 5.2vw); }
-}
-@media (max-width: 380px) { a.lens-ex b { font-size: 4.85vw; } }
 
 /* Cause panels: four links with a drawing each, filling the column beside the video */
 
@@ -996,7 +974,7 @@ a.lens-ex b { font-size: clamp(22px, 2.3vw, 29px); white-space: nowrap; min-widt
 /* moved blocks keep their own layouts; these fit them into a session */
 .try .impact, .try .lens, .try .rich { gap: 20px 44px; }
 
-.try .icard, .try .rich-out, .try a.lens-ex { box-shadow: none; }
+.try .icard, .try .rich-out { box-shadow: none; }
 
 /* Session 1: birds */
 
@@ -1735,19 +1713,13 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 /* 8 Dec: "Three questions" centred over the left column */
 #prioritise .lens-sub { text-align: center; margin: 0 0 18px; }
 /* 8 Dec: photos in place of the drawn icons beside each example, and a nudge to click */
-.lens-ex img.art { object-fit: cover; border-radius: 12px; border: 2px solid var(--ink); background: #fff; display: block; }
 #prioritise .lens-sub { margin-bottom: 4px; }
 .lens-tap { margin: 0 0 16px; text-align: center; font: 600 18px/1.3 var(--hand); color: var(--ink); }
 /* 8 Dec: transparent icons, centred problem name, no hover shadow, tighter top, unboxed footnote */
-.lens-ex img.art { object-fit: contain; border: 0; border-radius: 0; background: none; }
-a.lens-ex b { text-align: center; }
-#prioritise a.lens-ex:hover, #prioritise a.lens-ex:focus-visible { box-shadow: none; }
 #prioritise .upcoming-head { margin-bottom: 0; }
 #prioritise .upcoming-head h2 { margin-bottom: 12px; }
 #prioritise .lens { align-items: start; }
 #prioritise .upcoming-head h2 { margin-bottom: 24px; }
-/* 8 Dec: the example card and diagram box stay put on hover */
-#prioritise a.lens-ex:hover, #prioritise a.lens-ex:focus-visible { transform: none; box-shadow: none; }
 /* 8 Dec: graphic "read more" box under the problem card; the ITN sentence sits under the circles */
 .itn-more { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 16px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; color: #111; text-decoration: none; }
 .itn-more img { display: block; width: 100%; height: auto; }
@@ -1759,7 +1731,6 @@ a.lens-ex b { text-align: center; }
 .itn-say { margin: 20px 0 0; max-width: none; text-align: left; text-wrap: wrap; }
 .itn-more { max-width: 440px; margin: 8px auto 0; }
 /* 8 Dec: more breathing room: problem card a little lower, circles a little smaller */
-#prioritise a.lens-ex { margin-top: 24px; }
 #prioritise .lens-figure svg { display: block; width: 370px; max-width: 100%; margin: 0 auto; }
 .itn-more { margin-top: 24px; }
 /* 8 Dec: ITN sentence is four lines, its last line level with the bottom of the read-more box */
@@ -1769,27 +1740,20 @@ a.lens-ex b { text-align: center; }
   #prioritise .itn-say { margin-top: auto; padding-top: 20px; margin-bottom: 28px; }
 }
 /* 8 Dec: question buttons a little higher */
-@media (min-width: 981px) { #prioritise .toggles { margin-top: -8px; } #prioritise a.lens-ex { margin-top: 10px; } }
-/* 8 Dec: problem icons sit a little in from the card's left edge */
-#prioritise a.lens-ex img.art { margin-left: 12px; }
-#prioritise a.lens-ex { column-gap: 24px; }
-@media (max-width: 760px) { #prioritise a.lens-ex img.art { margin-left: 6px; } #prioritise a.lens-ex { column-gap: 14px; } }
+@media (min-width: 981px) { #prioritise .toggles { margin-top: -8px; } }
 /* 8 Dec: more whitespace in the prioritising section */
 #prioritise .upcoming-head h2 { margin-bottom: 48px; }
 #prioritise .lens-sub { margin-bottom: 10px; }
 #prioritise .lens-tap { margin-bottom: 28px; }
-#prioritise .lens-say { margin: 28px 0; line-height: 1.7; }
 @media (min-width: 981px) {
   #prioritise .toggles { margin-top: 0; }
-  #prioritise a.lens-ex { margin-top: 0; }
   #prioritise .itn-say { padding-top: 44px; }
 }
 /* 8 Dec: left column tightened so the ITN paragraph ends level with the bottom of the formula box */
 #prioritise .lens-tap { margin-bottom: 22px; }
-#prioritise .lens-say { margin: 20px 0; }
 @media (min-width: 981px) { #prioritise .itn-say { padding-top: 24px; margin-bottom: -5px; } }
 .itn-more b { font-weight: inherit; text-decoration: none; }
-#prioritise .toggles { margin-bottom: 0; } #prioritise .lens-say { margin-top: 12px; }
+#prioritise .toggles { margin-bottom: 0; }
 /* 8 Dec: question buttons: white when ticked, faded and dashed when not (no yellow) */
 #prioritise .toggle[aria-pressed="true"], #prioritise .toggle[aria-pressed="true"]:hover { background: #fff; color: #111; border: 2px solid #111; }
 #prioritise .toggle[aria-pressed="false"], #prioritise .toggle[aria-pressed="false"]:hover { background: transparent; color: var(--ink-soft); border: 2px dashed var(--ink-soft); }
@@ -1802,12 +1766,6 @@ a.lens-ex b { text-align: center; }
 @media (min-width: 981px) { #prioritise .lens { margin-bottom: -24px; } }
 /* 8 Dec: paragraph no longer centred: its last line is level with the bottom of the formula box */
 @media (min-width: 981px) { #prioritise .itn-say { margin-bottom: -5px; } }
-/* 8 Dec: problem card a touch higher */
-@media (min-width: 981px) { #prioritise a.lens-ex { position: relative; top: -10px; } }
-/* 8 Dec: problem card a little taller */
-@media (min-width: 981px) { #prioritise a.lens-ex { padding-block: 24px; } }
-/* 8 Dec: bigger elephants (scaled, so the card keeps its size) */
-#prioritise a.lens-ex[data-key="110"] img.art { transform: scale(1.33); }
 /* 8 Dec: the yellow overlap follows the circles; faint with one ticked, stronger with two, full with three */
 #prioritise .lens-figure[data-n="1"] .lens-core { opacity: .28; }
 #prioritise .lens-figure[data-n="2"] .lens-core { opacity: .6; }
@@ -2234,7 +2192,6 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 @media (min-width: 981px) {
   #prioritise .lens { margin-bottom: 0; }
   #prioritise .itn-more { position: static; top: auto; }
-  #prioritise a.lens-ex { position: static; top: auto; margin-top: 0; }
   #prioritise .itn-say { position: static; top: auto; padding: 16px 0; margin: auto 0; }
   #prioritise .lens-figure svg { top: -32px; margin-bottom: -32px; }
 }
@@ -2243,6 +2200,29 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 /* 9 Dec 2026: "Three questions" a little higher */
 #prioritise .lens-sub { position: relative; top: -10px; }
 
-/* 9 Dec 2026: the problem card now comes straight after the buttons, with the "When all three overlap" text under it */
-#prioritise a.lens-ex { margin-top: 22px; }
-#prioritise .lens-say { margin: 20px 0 0; }
+
+/* 9 Dec 2026: the example and its explanation share one magazine-style card. Icon panel on the left (on top on phones),
+   ticks for the three questions, the name, the explanation, then the link. All eight cards sit in the same grid cell,
+   so the box is always as tall as the longest one and the page never jumps when you click. */
+.lens-cards { display: grid; margin-top: 22px; }
+a.lens-ex { grid-area: 1 / 1; display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-content: stretch; text-align: left; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; gap: 0; padding: 0; align-items: stretch; overflow: hidden; border: 2px solid var(--ink); border-radius: 16px; background: var(--card); color: var(--ink); margin: 0; }
+a.lens-ex[hidden] { display: grid; visibility: hidden; animation: none; }
+a.lens-ex:hover, a.lens-ex:focus-visible { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+.lens-art { display: grid; place-items: center; background: var(--sun); border-right: 2px solid var(--ink); padding: 18px; }
+.lens-art-img { width: 100%; max-width: 104px; height: auto; aspect-ratio: 1; object-fit: contain; }
+.lens-body { display: flex; flex-direction: column; padding: 16px 20px 16px; min-width: 0; }
+a.lens-ex .lens-body b { font: 800 clamp(22px, 2.3vw, 28px)/1.15 var(--display); letter-spacing: -0.02em; white-space: normal; color: var(--ink); margin: 4px 0 8px; }
+.lens-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 600 14px/1.3 'Shantell Sans', var(--hand, cursive); color: var(--ink-soft); }
+.lens-tags .y::before { content: "\2713\00a0"; color: var(--teal-strong); font-weight: 800; }
+.lens-tags .n { text-decoration: line-through; text-decoration-thickness: 1.5px; opacity: .55; }
+a.lens-ex .lens-text { display: block; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
+.lens-more { margin-top: auto; padding-top: 12px; font-weight: 700; font-size: 15px; color: var(--ink); }
+.lens-more span { display: inline-block; transition: transform .18s ease; }
+a.lens-ex:hover .lens-more span { transform: translateX(4px); }
+a.lens-ex[data-key="110"] .lens-art-img { transform: scale(1.33); }   /* the elephants are drawn small */
+@media (max-width: 760px) {
+  a.lens-ex { grid-template-columns: minmax(0, 1fr); }
+  .lens-art { border-right: 0; border-bottom: 2px solid var(--ink); padding: 14px; }
+  .lens-art-img { max-width: 72px; }
+  .lens-body { padding: 14px 16px; }
+}
