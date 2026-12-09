@@ -11,6 +11,7 @@ Sources (see CLAUDE.md):
   src/events.py                    term events table -> events timeline, home carousel, event-*.html
   src/fellowship.py + syllabus.py  fellowship.html and fellowship-session-N.html
   REDIRECTS below                  old URLs that forward to a renamed page
+  HOLD below                       pages kept exactly as committed (not rebuilt) until they are released
 """
 import glob, os, sys
 
@@ -22,6 +23,11 @@ import page, events, fellowship  # noqa: E402
 REDIRECTS = {
     'event-creative-writing-contest.html': ('event-creative-writing-session.html', 'Creative Writing Session'),
 }
+
+# Built pages that are NOT rebuilt: the committed file stays as it is (the live version), so the new one can
+# go live later. 9 Dec 2026: the user pushed everything except the new fellowship overview page; to release
+# it, empty this set and run build.py.
+HOLD = {'fellowship.html'}
 
 
 def redirect(to, title):
@@ -56,6 +62,8 @@ def main():
     out = build()
     stale = []
     for name, html in sorted(out.items()):
+        if name in HOLD:
+            continue
         path = os.path.join(ROOT, name)
         old = open(path, encoding='utf-8').read() if os.path.exists(path) else None
         if old != html:
@@ -67,6 +75,8 @@ def main():
     if extra:
         print('HTML files in the root that no source builds (delete them or add a source):', ' '.join(extra))
     if check:
+        if HOLD:
+            print('held at the committed version:', ' '.join(sorted(HOLD)))
         print('out of date:', ' '.join(stale) if stale else 'nothing')
         sys.exit(1 if stale or extra else 0)
     print(f'built {len(out)} pages, {len(stale)} changed' + (': ' + ' '.join(stale) if stale else ''))
