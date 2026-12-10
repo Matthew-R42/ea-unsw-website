@@ -48,7 +48,7 @@ user asks; otherwise work on a branch and show them first.
 
 - Australian English. Friendly, plain, short. No em-dash-heavy marketing voice.
 - The site presents a **general** EA club: AI safety is one cause among several, never the club's identity. Don't name specific AI-safety programs (BlueDot, Kairos, Pathfinder) in how the club describes itself.
-- The fellowship is "Intro Fellowship", Tuesdays 6–7:30pm, 7 sessions in two parts (Weeks 1–5, then 7–8).
+- The fellowship is "Intro Fellowship", Tuesdays 5–6:30pm, 7 sessions in two parts (Weeks 1–5, then 7–8).
 - "Creative Writing Session", never "contest".
 - Logo/lightbulb: always CEA's standard EA lightbulb (the `#bulb` symbol in `src/layout.html`); never a redrawn one.
 - No member personal data, credentials or API keys in this repo (it is public).

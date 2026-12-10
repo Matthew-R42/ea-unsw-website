@@ -1344,7 +1344,7 @@ header.site-head .brand-text b, header.site-head.light .brand-text b, :root[data
 
 /* 18 Nov: the events hero shows a real EA event photo instead of the calendar drawing */
 .page-hero-art.hero-photo { width: min(100%, 460px); margin: 0; rotate: 1deg; }
-.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; border-radius: 18px; border: 3px solid #ffffff; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; border-radius: 18px; border: 2px solid #ffffff; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
 .hero-photo figcaption { margin-top: 12px; font-size: 11.5px; line-height: 1.4; color: rgba(255, 255, 255, .72); text-align: right; }
 .hero-photo figcaption a { color: inherit; }
 
@@ -1985,6 +1985,7 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .kind { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 /* 8 Dec: head and heart sentence on two lines */
 @media (min-width: 900px) { .together.two-line { max-width: 36em; font-size: min(2.5vw, 30px); text-wrap: balance; } }
+.together.two-line { font-style: normal; }
 
 /* ===== 9 Dec 2026: Intro Fellowship pages (fellowship.html + fellowship-session-N.html), made by build_fellowship.py.
    Flat like the rest of the site: 2px ink outlines, no soft shadows on cards. ===== */
@@ -2237,3 +2238,75 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
   .fellow-cta { grid-template-columns: 340px auto; justify-content: center; gap: 72px; }
   .fellow-cta .fellow-poster { left: 0; }
 }
+
+/* 10 Dec 2026: fellowship block = title across the top, the book/poster image on the left, text on the right (phones stack them) */
+.fellow-cta { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); grid-template-areas: "title title" "poster copy"; column-gap: 56px; row-gap: 34px; align-items: center; justify-content: center; }
+.fellow-title { grid-area: title; text-align: center; margin: 0; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.15; text-wrap: balance; }
+.fellow-title .fellow-grad { font-size: 1em; line-height: inherit; }
+.fellow-cta .fellow-poster { grid-area: poster; left: 0; }
+.fellow-cta .fellow-copy { grid-area: copy; text-align: left; }
+.fellow-lead { margin: 0; font-size: clamp(20px, 2vw, 25px); line-height: 1.45; max-width: 24em; }
+.fellow-cta .fellow-copy .actions { justify-content: flex-start; margin-top: 26px; }
+@media (min-width: 761px) { .fellow-cta { grid-template-columns: 340px minmax(0, 28em); } }
+@media (max-width: 760px) {
+  .fellow-cta { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "poster" "copy"; }
+  .fellow-cta .fellow-copy { text-align: center; }
+  .fellow-lead { margin-inline: auto; }
+  .fellow-cta .fellow-copy .actions { justify-content: center; }
+}
+/* 10 Dec 2026: fellowship title on one line (phones wrap) */
+@media (min-width: 761px) { .fellow-title { white-space: nowrap; font-size: min(3vw, 40px); } }
+/* 10 Dec 2026: fellowship text fills the height of the poster, with the sign-up buttons at the bottom */
+.fellow-cta .fellow-copy { display: flex; flex-direction: column; align-self: stretch; }
+.fellow-facts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; font-size: 18px; line-height: 1.4; max-width: 28em; }
+.fellow-facts li { padding-left: 22px; position: relative; }
+.fellow-facts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
+.fellow-cta .fellow-copy .actions { margin-top: auto; padding-top: 26px; }
+@media (max-width: 760px) { .fellow-cta .fellow-copy { align-self: auto; } .fellow-facts { text-align: left; margin-inline: auto; } .fellow-cta .fellow-copy .actions { margin-top: 26px; } }
+.fellow-who { margin: 18px 0 0; font-size: 19px; line-height: 1.4; max-width: 28em; }
+/* 10 Dec 2026: fellowship poster sits straight (no tilt) */
+.fellow-cta .fellow-poster, .fellow-cta .fellow-poster:hover, .fellow-cta .fellow-poster:focus-visible { rotate: 0deg; }
+/* 10 Dec 2026: the one-line title is wider than the poster + text group, so centre it on the group instead of letting it run off to the right */
+.fellow-title { justify-self: center; }
+/* 10 Dec 2026: the "What is EA?" photo has the 2px white border */
+.ea-photo { border: 2px solid #ffffff; }
+/* 10 Dec 2026: About us, "What EA UNSW is for" heading centred */
+.role-intro h2 { text-align: center; }
+/* 10 Dec 2026: About us "Want to join?" block (same layout as before) moved to the middle of the page */
+.subcomm-inner { margin-inline: auto; }
+/* 10 Dec 2026: What is EA title: more line spacing so the f's of "Effective" don't hit the line below */
+.page-hero h1.whatis-h { line-height: 1.14; }
+/* 10 Dec 2026: the smiley after "Upcoming events" keeps the title's size, but its bracket is smaller so it isn't huge */
+.page-hero h1 .smile { margin-left: .12em; }
+.page-hero h1 .smile .br { font-size: .8em; vertical-align: .05em; margin-left: .02em; }
+
+/* 10 Dec 2026: "Intro to EA Fellowship" = plain yellow in dark mode, yellow highlighter in light mode (no gradient) */
+.fellow-grad, [data-theme="dark"] .fellow-grad { background: linear-gradient(transparent 56%, var(--sun) 56% 92%, transparent 92%); -webkit-background-clip: border-box; background-clip: border-box; color: inherit; padding: 0 .08em; }
+[data-theme="dark"] .fellow-grad { background: none; color: var(--sun); }
+
+/* 10 Dec 2026: the fellowship description fills three even lines (no short last line) */
+.fellow-lead { max-width: 24em; text-wrap: wrap; }
+/* 10 Dec 2026: "You should sign up if:" runs on as the last line of the description */
+.fellow-if { display: inline; }
+
+/* 11 Dec 2026: on wide screens the book is sized to the text beside it (its bottom lines up with the Sign up buttons), and the bullets get a wider column so each fits on one or two lines */
+@media (min-width: 761px) {
+  .fellow-cta { grid-template-columns: 340px minmax(0, 32em); }
+  .fellow-facts { max-width: 32em; }
+  .fellow-cta .fellow-poster { position: relative; align-self: stretch; box-shadow: none; border-radius: 0; overflow: visible; }
+  .fellow-cta .fellow-poster img { position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%; aspect-ratio: 840 / 1188; border-radius: 10px; box-shadow: 0 14px 34px rgba(0, 0, 0, .18); }
+  .fellow-cta .fellow-poster:hover, .fellow-cta .fellow-poster:focus-visible { box-shadow: none; }
+}
+
+/* 11 Dec 2026: the example icons under "How do we know what problems to work on?" sit on a softer tile, pure white was too bright */
+.lens-art { background: #e8dcb0; }
+/* 11 Dec 2026: dark mode, the example card uses the same dark olive-yellow as the "Does this interest you?" band below it */
+:root[data-theme="dark"] a.lens-ex { background: #272615; color: #efeadb; }
+:root[data-theme="dark"] a.lens-ex .lens-body b { color: #f6f2e2; border-bottom-color: rgba(246, 242, 226, .35); }
+:root[data-theme="dark"] a.lens-ex .lens-text { color: #cfcab4; }
+:root[data-theme="dark"] .lens-art { background: #3a3920; border-color: rgba(246, 242, 226, .3); }
+/* 11 Dec 2026: dark mode for the "Read more about the ITN framework" box: dark card, and the white formula diagram is inverted (hue kept) to match */
+:root[data-theme="dark"] .itn-more { background: #272615; color: #efeadb; border-color: rgba(246, 242, 226, .45); }
+:root[data-theme="dark"] .itn-more img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }
+/* 11 Dec 2026: the "adapted from" credit now sits with the intro text at the top of the fellowship page */
+.fs-about-text .fs-credit { text-align: left; margin: 18px 0 0; max-width: none; }

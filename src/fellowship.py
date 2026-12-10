@@ -89,7 +89,7 @@ def counts(s):
     if v: parts.append(f'{v} video' + ('s' if v > 1 else ''))
     return ' and '.join(parts)
 
-# Tuesdays 6 to 7:30pm, chosen 9 Dec 2026. T1 2027 Week 1 starts Mon 15 Feb (UNSW/AGSM key dates).
+# Tuesdays 5 to 6:30pm (was 6 to 7:30pm until 10 Dec 2026). T1 2027 Week 1 starts Mon 15 Feb (UNSW/AGSM key dates).
 N = len(SESSIONS)
 NWORD = {6: 'six', 7: 'seven', 8: 'eight'}[N]
 PARTS = {1: ('Part 1', 'The core ideas', 'Weeks 1 to 5'), 2: ('Part 2', 'Your own view', 'Weeks 7 and 8')}
@@ -210,7 +210,7 @@ HOW = [
     ('1f465', 'Small groups', 'You’ll meet the same small group each week, with a student facilitator.'),
     ('1f4d6', 'Under an hour of prep', 'Each week has up to four readings and videos (an hour at most), plus one short activity to bring. Extras are optional.'),
     ('1f4ac', 'One discussion a week', 'It’s a conversation, not a lecture. Nobody expects you to know the answers.'),
-    ('1f4c5', 'Tuesdays, 6 to 7:30pm', 'Part 1 runs in Weeks 1 to 5 of Term 1. After the Week 6 break, Part 2 is Weeks 7 and 8.'),
+    ('1f4c5', 'Tuesdays, 5 to 6:30pm', 'Part 1 runs in Weeks 1 to 5 of Term 1. After the Week 6 break, Part 2 is Weeks 7 and 8.'),
     ('1f381', 'A certificate and a free book', 'Come to 6 of the 7 sessions and they’re yours.'),
 ]
 APPROACH = [
@@ -240,7 +240,7 @@ def fellowship_page():
       <h1 class="rise">The Intro <span class="em">Fellowship</span>.</h1>
       <p class="lede rise" style="--i:1">Seven sessions in two parts. Big questions about how to do the most good. A free book at the end.</p>
       <ul class="fs-facts rise" style="--i:2">
-        <li><span aria-hidden="true">&#128197;</span> Tuesdays, 6 to 7:30pm</li>
+        <li><span aria-hidden="true">&#128197;</span> Tuesdays, 5 to 6:30pm</li>
         <li><span aria-hidden="true">&#128467;&#65039;</span> Term 1 2027, {WEEKS}</li>
         <li><span aria-hidden="true">&#128101;</span> Small groups</li>
         <li><span aria-hidden="true">&#127881;</span> Free</li>
@@ -265,6 +265,7 @@ def fellowship_page():
       <p><b>Effective altruism</b> is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it.</p>
       <p>In Part 1 we&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future. In Part 2, after a week off, we&rsquo;ll push back on all of it and work out what it means for your own life.</p>
       <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
+      <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
     </div>
     <div class="fs-how" data-reveal style="--i:1">
       <p class="fs-hand">How it works</p>
@@ -320,7 +321,6 @@ def fellowship_page():
 {chr(10).join(parts)}
   </div>
 </section>''')
-    faq = '\n'.join(f'      <details class="fs-faq" data-reveal><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
     # keep going: EA Australia's full public reading list (link verified public 9 Dec 2026)
     spines = ''.join(f'<span style="--c:{c};--h:{h}px"><i></i><i></i></span>' for c, h in
                      [('#0f4c56', 160), ('#c8683f', 160), ('#4f9a8a', 160), ('#2c3e57', 160), ('#8a5a8c', 160), ('#b8902c', 160), ('#0f4c56', 160)])
@@ -337,19 +337,6 @@ def fellowship_page():
     </div>
   </div>
 </section>""")
-    out.append(f'''<section class="band band-soft grid-paper" id="faq" aria-labelledby="faq-h">
-  <div class="wrap upcoming-head" data-reveal>
-    <h2 id="faq-h">Quick answers</h2>
-  </div>
-  <div class="wrap fs-faq-wrap">
-{faq}
-    <div class="actions fs-faq-actions" data-reveal>
-      <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up for the fellowship</button>
-      <a class="btn btn-line" href="events.html">See the rest of Term 1 <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    </div>
-    <p class="small fs-credit" data-reveal>Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
-  </div>
-</section>''')
     return meta, '\n'.join(out) + '\n'
 
 

@@ -10,6 +10,14 @@
   function $(s, el) { return (el || doc).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  /* Canvas sharpness. devicePixelRatio is not trusted on its own: some privacy browsers (LibreWolf's fingerprint protection) report a fixed value
+     whatever the zoom, which left the dots blocky when zoomed in. Browser zoom shrinks the window in CSS pixels, so on a mouse/trackpad device a narrow
+     window means a high zoom: assume a roughly 1920px-wide screen and use at least that ratio. Phones (coarse pointer) keep the reported ratio.
+     The whole canvas is also kept under about 4 million pixels (every frame redraws all of it). */
+  function sharpness(w, h) {
+    var est = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ? 1 : 1920 / Math.max(window.innerWidth, 320);
+    return Math.max(1, Math.min(Math.max(window.devicePixelRatio || 1, est), 6, Math.sqrt(4e6 / Math.max(w * h, 1))));
+  }
 
   /* Mobile menu and header border */
   var toggle = $('.menu-toggle'), links = $('#nav-links'), head = $('.site-head');
@@ -102,7 +110,8 @@
     ];
     var shapes = BULB.map(function (d) { return new Path2D(d); });
     var probe = doc.createElement('canvas').getContext('2d');
-    function inBulb(x, y) { for (var k = 0; k < shapes.length; k++) { if (probe.isPointInPath(shapes[k], x, y)) return k + 1; } return 0; }
+    /* the logo paints the outline (shape 4) last, on top of the coils, so look from the top shape down */
+    function inBulb(x, y) { for (var k = shapes.length - 1; k >= 0; k--) { if (probe.isPointInPath(shapes[k], x, y)) return k + 1; } return 0; }
     /* the heart filament: all of shape 3, plus the right half of the heart inside shape 4 */
     function isHeart(k, x, y) { return k === 3 || (k === 4 && x > 6.3 && y > 6.3 && y < 16.8 && x < (y > 11 ? 12.05 - (y - 11) * 0.55 : 12.1)); }
     /* 8 Dec: the bulb's lines drawn 80% as thick: keep only points at least a tenth of the line width (1.68) inside the shape, i.e. the middle 80% of each line */
@@ -139,55 +148,82 @@
 
     var W = 0, H = 0, dpr = 1, parts = [], glow = { x: 0, y: 0, r: 0, a: 0 };
     var mouse = { x: -9999, y: -9999 }, running = false, visible = true, t0 = 0, raf = 0;
+    /* 10 Dec: the dots are made ONCE (in logo units, with their own random sizes and timings). A resize or zoom only
+       re-places them: before, every resize re-rolled all ~900 dots and left the old canvas stretched, so the bulb glitched. */
+    var made = null, geo = null;
+    function make() {
+      made = samples(W < 700 ? 500 : 850).map(function (pt) {
+        return { pt: pt, r: (pt.heart ? 1.5 : 1.3) + Math.random() * 1.3, seed: Math.random() * 6.28, delay: 250 + Math.random() * 1500 + (pt.y / 24) * 500 };
+      });
+      var n = W < 700 ? 26 : 80, free = [];
+      for (var j = 0; j < n; j++) free.push({ fx: Math.random(), fy: Math.random(), r: 0.8 + Math.random() * 1.6, a: 0.18 + Math.random() * 0.4, seed: Math.random() * 6.28 });
+      made.free = free;
+      made.phone = W < 700;
+    }
 
     function build() {
       var hr = hero.getBoundingClientRect(), ar = art.getBoundingClientRect();
+      var oldW = W, oldH = H, oldGeo = geo;
       W = hr.width; H = hr.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      if (!W || !H) return;
+      /* 10 Dec: was capped at 2 (and trusted devicePixelRatio), so zooming in made the dots blocky; see sharpness() */
+      dpr = sharpness(W, H);
+      var cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var bw = ar.width, bh = ar.height, bx = ar.left - hr.left, by = ar.top - hr.top;
       /* 8 Dec: bulb 1.25x bigger (may spill past the art box into the hero, which the canvas covers) */
-      var scale = Math.min(bw / 17, bh / 26.5) * 0.9 * (W < 700 ? 1.15 : 1.25);   /* phones: no room for more */
-      var ox = bx + (bw - 15.28 * scale) / 2, oy = by + (bh - 24 * scale) / 2 - (W < 700 ? 6 : 26);   /* sits a little high */
+      var scale = Math.min(bw / 17, bh / 26.5) * 0.9 * (W < 700 ? 1.15 : 1.32);   /* phones: no room for more */
+      var ox = bx + (bw - 15.28 * scale) / 2, oy = by + (bh - 24 * scale) / 2 - (W < 700 ? 6 : 13);   /* 10 Dec: halfway between the old 26px-high spot and dead centre */
+      geo = { ox: ox, oy: oy, scale: scale };
+      /* phone <-> desktop changes the number of dots, so only then are they made again */
+      if (!made || made.phone !== (W < 700)) { made = null; make(); parts = []; oldGeo = null; }
       var old = parts;
       parts = [];
-      samples(W < 700 ? 500 : 850).forEach(function (pt) {
+      made.forEach(function (m) {
         parts.push({
-          tx: ox + pt.x * scale, ty: oy + pt.y * scale,
-          heart: pt.heart, col: shadeCol(pt.heart ? '#ffda1f' : '#1fa3bd', pt.shade), r: (pt.heart ? 1.5 : 1.3) + Math.random() * 1.3,
-          seed: Math.random() * 6.28, delay: 250 + Math.random() * 1500 + (pt.y / 24) * 500
+          tx: ox + m.pt.x * scale, ty: oy + m.pt.y * scale,
+          heart: m.pt.heart, col: shadeCol(m.pt.heart ? '#ffda1f' : '#1fa3bd', m.pt.shade), r: m.r, seed: m.seed, delay: m.delay
         });
       });
-      var ambient = W < 700 ? 26 : 80;
-      for (var j = 0; j < ambient; j++) parts.push({ free: true, r: 0.8 + Math.random() * 1.6, a: 0.18 + Math.random() * 0.4, seed: Math.random() * 6.28 });
+      made.free.forEach(function (f) { parts.push({ free: true, fx: f.fx, fy: f.fy, r: f.r, a: f.a, seed: f.seed }); });
       parts.forEach(function (p, i) {
         var o = old[i];
-        if (o && !still) { p.x = o.x; p.y = o.y; p.vx = o.vx; p.vy = o.vy; }
+        if (o && !still) {
+          /* keep every dot where it is relative to the bulb (or to the hero, for the loose ones), so the picture just rescales */
+          if (p.free) { p.x = o.x * W / oldW; p.y = o.y * H / oldH; }
+          else if (oldGeo) { p.x = ox + (o.x - oldGeo.ox) / oldGeo.scale * scale; p.y = oy + (o.y - oldGeo.oy) / oldGeo.scale * scale; }
+          else { p.x = o.x; p.y = o.y; }
+          p.vx = o.vx * W / oldW; p.vy = o.vy * H / oldH;
+          if (o.scat) p.scat = o.scat;
+        }
+        else if (p.free) { p.x = p.fx * W; p.y = p.fy * H; p.vx = (Math.random() - 0.5) * 0.4; p.vy = (Math.random() - 0.5) * 0.4; }
         else { p.x = Math.random() * W; p.y = Math.random() * H; p.vx = (Math.random() - 0.5) * 0.4; p.vy = (Math.random() - 0.5) * 0.4; }
         if (calm && !p.free) { p.x = p.tx; p.y = p.ty; }
       });
       /* background glow in the shape of the heart (the yellow dots): the heart drawn once, blurred, behind the dots.
          Drawn off to the left with its shadow shifted back into place, so only the soft shadow shows (works in every browser). */
-      glow.spr = doc.createElement('canvas'); glow.spr.width = canvas.width; glow.spr.height = canvas.height;
+      /* the glow is soft, so it is drawn at no more than 1x (it is stretched up when drawn): at high zoom a full-size glow image made every frame very slow */
+      var gd = Math.min(dpr, 1);
+      glow.spr = doc.createElement('canvas'); glow.spr.width = Math.round(W * gd); glow.spr.height = Math.round(H * gd);
       var gc = glow.spr.getContext('2d'), L = glow.spr.width + 200;
-      gc.setTransform(dpr * scale, 0, 0, dpr * scale, ox * dpr - L, oy * dpr);
+      gc.setTransform(gd * scale, 0, 0, gd * scale, ox * gd - L, oy * gd);
       var heart = new Path2D('M7.6 7.9 C6.4 6.1 3.5 6.5 3.55 9.3 C3.6 11.5 5.4 13.6 6.7 14.9 C8.4 13.8 11.7 11.3 11.75 9.2 C11.8 6.4 8.9 6.1 7.6 7.9 Z');
       gc.fillStyle = gc.strokeStyle = '#000'; gc.shadowOffsetX = L; gc.lineJoin = 'round';
       /* a wide soft halo over the whole heart, then light along the heart's own line so it radiates from the dots */
       /* canvas shadows only reach so far, so the far spill is a big soft radial light centred on the heart */
       var spill = glow.spr.getContext('2d');
       spill.save();
-      spill.setTransform(dpr * scale, 0, 0, dpr * scale, ox * dpr, oy * dpr);
+      spill.setTransform(gd * scale, 0, 0, gd * scale, ox * gd, oy * gd);
       spill.shadowColor = 'transparent';
       var far = spill.createRadialGradient(7.65, 10.2, 0, 7.65, 10.2, 22);
       far.addColorStop(0, 'rgba(255,218,31,.75)'); far.addColorStop(.25, 'rgba(255,218,31,.46)');
       far.addColorStop(.55, 'rgba(255,218,31,.17)'); far.addColorStop(.8, 'rgba(255,218,31,.05)'); far.addColorStop(1, 'rgba(255,218,31,0)');
       spill.fillStyle = far; spill.fillRect(-15, -13, 46, 47);
       spill.restore();
-      gc.shadowBlur = 8 * scale * dpr; gc.shadowColor = 'rgba(255,218,31,.5)'; gc.fill(heart);
+      gc.shadowBlur = 8 * scale * gd; gc.shadowColor = 'rgba(255,218,31,.5)'; gc.fill(heart);
       [[1.7, 4.5, 'rgba(255,218,31,.9)'], [1.3, 1.8, 'rgba(255,218,31,.7)']].forEach(function (pass) {
-        gc.lineWidth = pass[0]; gc.shadowBlur = pass[1] * scale * dpr; gc.shadowColor = pass[2]; gc.stroke(heart);
+        gc.lineWidth = pass[0]; gc.shadowBlur = pass[1] * scale * gd; gc.shadowColor = pass[2]; gc.stroke(heart);
       });
       if (calm) { glow.a = 1; draw(0); }
     }
@@ -252,8 +288,11 @@
 
     build();
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(build);
-    var rt;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+    /* rebuild once per frame while resizing or zooming (not 150 ms later), and redraw straight away so the canvas is never shown stretched */
+    var rq = false;
+    function resized() { if (rq) return; rq = true; requestAnimationFrame(function () { rq = false; build(); if (!running) draw(0); }); }
+    window.addEventListener('resize', resized);
+    if (window.ResizeObserver) new ResizeObserver(resized).observe(hero);
     hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
     hero.addEventListener('click', function (e) {
@@ -565,7 +604,7 @@
     if (!c.getContext) return;
     var hero = c.parentNode, ctx = c.getContext('2d'), W = 0, H = 0, pts = [], m = { x: -999, y: -999 }, raf = 0, on = false;
     function size() {
-      var r = hero.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = hero.getBoundingClientRect(), dpr = sharpness(r.width, r.height);
       W = r.width; H = r.height; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var n = clamp(Math.round(W * H / 13000), 22, 90); pts = [];
       for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: .9 + Math.random() * 1.9, a: .25 + Math.random() * .45, sun: Math.random() < .22 });

@@ -11,7 +11,7 @@
 
 # Session dates (Tuesdays, see the vault note on event times) and time; used by fellowship.py and events.py
 DATES = {1: 'Tue 16 Feb', 2: 'Tue 23 Feb', 3: 'Tue 2 Mar', 4: 'Tue 9 Mar', 5: 'Tue 16 Mar', 6: 'Tue 30 Mar', 7: 'Tue 6 Apr'}
-TIME = '6 to 7:30pm'
+TIME = '5 to 6:30pm'
 
 FORUM = 'https://forum.effectivealtruism.org/posts/'
 
