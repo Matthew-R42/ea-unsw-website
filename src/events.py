@@ -23,6 +23,11 @@ def tb(img, name, alt, card=None, when='Details TBD'):
     return dict(k='tb', img=img, name=name, alt=alt, card=card, when=when)
 
 
+def on(img, name, alt, card=None, when='Details TBD'):
+    """Online challenge (no venue), e.g. Inkweek."""
+    return dict(k='on', img=img, name=name, alt=alt, card=card, when=when)
+
+
 # Poster alt text for each fellowship session's landscape poster (assets/events/fN-*.webp)
 FELLOW_ALT = {
     1: "Poster: The Intro Fellowship, part 1, book 1 of 7: The effectiveness mindset. Why does how you help matter so much? Week 1, Term 1 2027. Free book if you finish.",
@@ -52,7 +57,9 @@ WEEKS = [
     ('w5', 'Week 5', '15 to 21 Mar', [
         ev('e4-mid-term-night-out', 'Mid-term night out', 'Poster: Mid-term Night Out, Week 5. Midterms are rough, come outside. Non-drinkers very welcome.'),
         tb('t2-charity-and-chill', 'Charity and Chill', 'Poster: Charity and Chill. Free snacks, good chat, no pressure. Hang out and talk about charities that actually work.')]),
-    ('w6', 'Week 6', '22 to 28 Mar', None),
+    ('w6', 'Week 6', '22 to 28 Mar', [
+        on('i1-inkweek', 'Inkweek', 'Poster: Inkweek. Blog every day for a week. Seven days, seven posts, any topic, no AI. Finish all 7 and win a prize. Your blog gets featured on eaunsw.com. Week 6, flex week.',
+           when='Mon 22 to Sun 28 Mar, online')]),
     ('w7', 'Week 7', '29 Mar to 4 Apr', [
         ev('e5-guest-speaker-night', 'Guest speaker night', 'Poster: Guest speaker night, Week 7. Speaker to be announced. Bring awkward questions.'),
         tb('t8-change-my-mind', 'Change My Mind: AI Will Kill Us All', 'Poster: Change my mind: AI will kill us all. Pull up a chair and argue with us. Snacks either way.', card='Change My Mind: AI Doom')]),
@@ -127,6 +134,20 @@ COPY = {
    good=["Everyone welcome, even if this is your first event.",
          "Food provided.",
          "Then go and smash your exams."]),
+ 'i1-inkweek': dict(
+   hook="Blog every day for a week. Seven days, seven posts, any topic. Finish all seven and win a prize.",
+   date="Mon 22 to Sun 28 Mar", time="Post by midnight each day", where="Online, plus our group chat",
+   steps=[("Sign up and join the group chat", "Before the week starts we add you to the Inkweek group chat, where everyone shares their posts and cheers each other on."),
+          ("Publish a post every day", "One post a day, Monday to Sunday, up by midnight (Sydney time). At least 500 words and a title, somewhere anyone can read it without logging in: Substack, Medium, your own site, anywhere."),
+          ("Write about anything", "Fiction, non-fiction, essays, stories, reviews, a rant about your commute. Stuck, or never blogged before? We'll have prompts to get you going."),
+          ("Drop your link in the chat", "Share each post when it's up. Then go and read someone else's."),
+          ("Finish 7/7, win a prize", "Everyone who posts all seven days wins a prize, and every blog gets featured here on eaunsw.com.")],
+   good=["<b>No AI.</b> Every word you publish has to be yours. Using AI to research or brainstorm is fine.",
+         "Writing ahead is fine, as long as you publish one post each day.",
+         "Miss a day and you're out of the 7/7 run, but keep writing with us.",
+         "Don't want your blog featured on our site? Just tell us.",
+         "No writing experience needed.",
+         'Inspired by <a href="https://www.inkhaven.blog/">Inkhaven</a>, a month-long blogging residency in Berkeley.']),
  't6-moral-dilemmas-in-real-life': dict(
    hook="The trolley problem and friends, built for real. Come and pull the lever.",
    steps=[("Pick a dilemma", "The trolley problem and a few other famous ones, built as models on our stall."),
@@ -178,7 +199,7 @@ COPY = {
    good=["Free snacks.", "Takes about a minute.", "Grim topic, cheerful stall."]),
 }
 
-KIND = {'ev': 'indoor event', 'tb': 'outdoor event'}
+KIND = {'ev': 'indoor event', 'tb': 'outdoor event', 'on': 'online challenge'}
 HOME_WEEKS = 2  # without JS, or before term, the home carousel shows the first two weeks (site.js then shows this week + next)
 MONTHS = {m: i + 1 for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())}
 EDGE = '<svg class="edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 V22 C240 2 480 40 720 24 C960 8 1200 40 1440 16 V48 Z"/></svg>'
@@ -284,8 +305,8 @@ def _event_page(x, wid, label, dates, prev, nxt):
     steps = ''.join(f'<li data-reveal style="--i:{i - 1}"><span class="evp-n" aria-hidden="true">{i}</span><div><h3>{E(t)}</h3><p>{d}</p></div></li>'
                     for i, (t, d) in enumerate(c['steps'], 1))
     good = ''.join(f'<li>{g}</li>' for g in c['good'])
-    when = (f'<dl class="evp-when"><div><dt>When</dt><dd>{label}, {dates}</dd></div><div><dt>Date</dt><dd>TBA</dd></div>'
-            f'<div><dt>Time</dt><dd>TBA</dd></div><div><dt>Where</dt><dd>TBA</dd></div></dl>')
+    when = (f'<dl class="evp-when"><div><dt>When</dt><dd>{label}, {dates}</dd></div><div><dt>Date</dt><dd>{c.get("date", "TBA")}</dd></div>'
+            f'<div><dt>Time</dt><dd>{c.get("time", "TBA")}</dd></div><div><dt>Where</dt><dd>{c.get("where", "TBA")}</dd></div></dl>')
     pn = ''
     if prev:
         pn += f'<a class="evp-step-link prev" href="{prev["href"]}"><span class="hand">Before this</span><b><span aria-hidden="true">&larr;</span> {E(prev["name"])}</b></a>'
