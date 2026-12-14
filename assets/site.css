@@ -2365,19 +2365,6 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .fs-part-intro > p { margin: 0; font-size: 18px; line-height: 1.6; }
 .fs-part ~ .fs-part { margin-top: 64px; }
 @media (max-width: 760px) { .fs-part-intro { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
-/* Approach: five paper notes, slightly tilted, pinned to the grid paper */
-.fs-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 28px; max-width: 1040px; margin: 0 auto; padding: 8px 0 0; list-style: none; }
-.fs-note { position: relative; flex: 0 1 300px; padding: 30px 24px 24px; background: #fff7c2; color: #111111; box-shadow: 0 10px 22px rgba(0, 0, 0, .13), 0 2px 4px rgba(0, 0, 0, .08); rotate: var(--r, 0deg); }
-.fs-note:nth-child(even) { background: #ffffff; }
-.fs-note::before { content: ""; position: absolute; top: -11px; left: 50%; width: 86px; height: 22px; translate: -50% 0; rotate: calc(var(--r, 0deg) * -2); background: rgba(255, 255, 255, .55); border: 1px solid rgba(0, 0, 0, .08); }
-.fs-note h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; color: #111111; }
-.fs-note p { margin: 0; font-size: 16.5px; line-height: 1.5; color: #333333; }
-@media (max-width: 640px) { .fs-note { flex-basis: 100%; } }
-/* 14 Dec: all approach notes yellow; in dark mode a dimmer yellow so they don't glare */
-.fs-note:nth-child(even) { background: #fff7c2; }
-:root[data-theme="dark"] .fs-note { background: #cbb95a; box-shadow: 0 10px 22px rgba(0, 0, 0, .35), 0 2px 4px rgba(0, 0, 0, .25); }
-:root[data-theme="dark"] .fs-note p { color: #2a2a1a; }
-:root[data-theme="dark"] .fs-note::before { background: rgba(255, 255, 255, .28); }
 /* 14 Dec: Code of Conduct sign-off */
 .coc-thanks { margin-top: 40px; padding-top: 20px; border-top: 2px dashed var(--line); font-size: 19px; text-wrap: balance; }
 /* 14 Dec: dark mode: the hand-drawn sun a slightly darker yellow */
@@ -2393,3 +2380,10 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .wrap.fs-prose p { max-width: none; text-wrap: pretty; }
 /* 14 Dec: format paragraphs a touch smaller so the first one fits on four lines on desktop */
 .wrap.fs-prose p:not(.fs-credit) { font-size: 17.5px; }
+/* 14 Dec: Approach as four subheadings in a 2x2 grid, then the Code of Conduct line */
+.fs-ap4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; }
+.fs-ap4 > div { padding-top: 16px; border-top: 2px solid var(--ink); }
+.fs-ap4 h3 { margin: 0 0 8px; font-size: 22px; }
+.fs-ap4 p { margin: 0; font-size: 17.5px; line-height: 1.6; }
+.fs-ap-coc { margin: 44px 0 0; text-align: center; font-size: 18px; }
+@media (max-width: 760px) { .fs-ap4 { grid-template-columns: minmax(0, 1fr); gap: 28px; } }

@@ -219,12 +219,11 @@ HOW = [
     ('1f4c5', 'Tuesdays, 5 to 6:30pm', 'Part 1 runs in Weeks 1 to 5 of Term 1. After the Week 6 break, Part 2 is Weeks 7 and 8.'),
     ('1f381', 'A certificate and a free book', 'Come to 6 of the 7 sessions and they’re yours.'),
 ]
-APPROACH = [
-    ('1f914', 'Take the ideas seriously', 'Ask yourself: how would I tell if this is true? And if it is, what would I do differently?'),
-    ('1f5e3', 'Treat disagreement as useful', 'When thoughtful people reach different conclusions, that’s worth digging into, not smoothing over.'),
-    ('1f504', 'Strong opinions, weakly held', 'Have a go and say what you think. Changing your mind means the discussion is working.'),
-    ('2764', 'Remember what’s at stake', 'These topics are about real lives, and everyone comes from somewhere different. Be generous with each other.'),
-    ('1f52d', 'Keep exploring', 'Seven sessions only scratch the surface. If something grabs you, follow the links and keep going.'),
+APPROACH = [   # 14 Dec 2026: four, expanded (user); 'Keep exploring' dropped (it's the last section's name)
+    ('1f914', 'Take the ideas seriously', 'Effective altruism makes some big claims, and some of them might change how you think about your time, your money or your career. Rather than nodding along or brushing them off, ask yourself: how would I tell if this is true? And if it is, what would I do&nbsp;differently?'),
+    ('1f5e3', 'Treat disagreement as useful', 'Thoughtful people often reach different conclusions from the same evidence. When that happens in your group, it&rsquo;s worth digging into why, rather than smoothing it over. That&rsquo;s where most of the learning happens.'),
+    ('1f504', 'Strong opinions, weakly held', 'Have a go and say what you actually think, even if you&rsquo;re not sure. Then hold it loosely: if someone makes a good point, changing your mind isn&rsquo;t losing. It means the discussion is working.'),
+    ('2764', 'Remember what&rsquo;s at stake', 'These topics are about real lives, and everyone in the room comes from somewhere different. Some of them may be personal for people. Be curious, be kind, and be generous with each other.'),
 ]
 FAQ = [
     ('Do I need any background?', 'No. If you’re curious and like talking ideas through, you’re qualified. Every degree is welcome.'),
@@ -288,16 +287,17 @@ def fellowship_page():
 {chr(10).join(parts)}
   </div>
 </section>''')
-    # how we hope you'll approach it: five notes pinned to the board
-    appr = '\n'.join(f'''      <li class="fs-note" style="--r:{r}deg"><h3>{E(t)}</h3><p>{E(d)}</p></li>''' for (c, t, d), r in zip(APPROACH, (-2, 1.5, -1, 2, -1.5)))
+    # how we hope you'll approach it: four subheadings, each with a short paragraph (14 Dec 2026)
+    appr = '\n'.join(f'''      <div><h3>{t}</h3><p>{d}</p></div>''' for c, t, d in APPROACH)
     out.append(f'''<section class="band band-wash grid-paper fs-approach" id="approach" aria-labelledby="ap-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="ap-h">How we hope you&rsquo;ll approach it</h2>
   </div>
   <div class="wrap" data-reveal>
-    <ul class="fs-notes">
+    <div class="fs-ap4">
 {appr}
-    </ul>
+    </div>
+    <p class="fs-ap-coc">As well as these, we ask everyone to follow our <a href="code-of-conduct.html">Code of Conduct</a>.</p>
   </div>
 </section>''')
     # keep going: EA Australia's full public reading list (link verified public 9 Dec 2026)
