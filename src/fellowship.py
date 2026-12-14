@@ -238,7 +238,7 @@ def fellowship_page():
   <canvas class="dots" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1 class="rise">The Intro <span class="em">Fellowship</span>.</h1>
+      <h1 class="rise">The Intro Fellowship.</h1>
       <div class="actions rise" style="--i:1">
         <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up</button>
         <a class="btn btn-ghost" href="#syllabus">See the syllabus <span class="arrow" aria-hidden="true">&darr;</span></a>
