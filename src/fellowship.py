@@ -93,6 +93,10 @@ def counts(s):
 # Tuesdays 5 to 6:30pm (was 6 to 7:30pm until 10 Dec 2026). T1 2027 Week 1 starts Mon 15 Feb (UNSW/AGSM key dates).
 N = len(SESSIONS)
 NWORD = {6: 'six', 7: 'seven', 8: 'eight'}[N]
+# 14 Dec: part headings on the fellowship page (plain text, no pill)
+PART_HEAD = {1: 'Weeks 1&ndash;5: The core ideas', 2: 'Weeks 7 and 8: Your own view'}
+# session questions as shown on the fellowship page, where the syllabus's 'q' isn't a question
+QUESTION = {2: 'Why do some ways of helping do a hundred times more good than others?'}
 PARTS = {1: ('Part 1', 'The core ideas', 'Weeks 1 to 5'), 2: ('Part 2', 'Your own view', 'Weeks 7 and 8')}
 WEEKS = 'Weeks 1 to 5, 7 and 8'
 CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -250,25 +254,49 @@ def fellowship_page():
   </div>
   {EDGE}
 </section>''')
-    how = '\n'.join(f'''        <p><b>{E(t)}.</b> {E(d)}</p>''' for c, t, d in HOW)
+    # 14 Dec: light formatting: lead line, a block per part with its questions (from our own sessions), then how it works
+    how = '\n'.join(f'''        <div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>''' for c, t, d in HOW)
+    def qs(part):
+        return '\n'.join(f'''          <li>{E(QUESTION.get(x['n'], x['q']))}</li>''' for x in SESSIONS if x['part'] == part)
     out.append(f'''<section class="band ea-band fs-about" id="about" aria-labelledby="about-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="about-h">What is the Intro Fellowship?</h2>
   </div>
-  <div class="wrap fs-about-grid">
-    <div class="fs-about-text" data-reveal>
-      <p><b>Effective altruism</b> is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it.</p>
-      <p>In Part 1 we&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future. In Part 2, after a week off, we&rsquo;ll push back on all of it and work out what it means for your own life.</p>
-      <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
-      <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
+  <div class="wrap">
+    <p class="fs-lead" data-reveal><b>Effective altruism</b> is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it.</p>
+    <div class="fs-parts">
+      <div class="fs-pt" data-reveal>
+        <h3>{PART_HEAD[1]}</h3>
+        <p>We&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future.</p>
+        <p class="fs-q-h">Questions you&rsquo;ll explore:</p>
+        <ul class="fs-qs">
+{qs(1)}
+        </ul>
+      </div>
+      <div class="fs-pt" data-reveal style="--i:1">
+        <h3>{PART_HEAD[2]}</h3>
+        <p>After a week off, we&rsquo;ll push back on all of it and work out what it means for your own life.</p>
+        <p class="fs-q-h">Questions you&rsquo;ll explore:</p>
+        <ul class="fs-qs">
+{qs(2)}
+        </ul>
+      </div>
     </div>
-    <div class="fs-how-plain" data-reveal style="--i:1">
-      <h3>How it works</h3>
+    <div class="fs-about-grid">
+      <div class="fs-about-text" data-reveal>
+        <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
+        <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
+      </div>
+      <div class="fs-how-plain" data-reveal style="--i:1">
+        <h3>How it works</h3>
+        <dl>
 {how}
+        </dl>
+      </div>
     </div>
   </div>
 </section>''')
-    appr = '\n'.join(f'''    <p><b>{E(t)}.</b> {E(d)}</p>''' for c, t, d in APPROACH)
+    appr = '\n'.join(f'''      <div><h3>{E(t)}</h3><p>{E(d)}</p></div>''' for c, t, d in APPROACH)
     out.append(f'''<section class="band band-wash grid-paper fs-approach" id="approach" aria-labelledby="ap-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="ap-h">How we hope you&rsquo;ll approach it</h2>
@@ -285,16 +313,14 @@ def fellowship_page():
     for p, (pn_, pt, pw) in PARTS.items():
         boxes = '\n'.join('      ' + box(fe[s['n']], fe[s['n']]['when']) for s in SESSIONS if s['part'] == p)
         parts.append(f'''    <div class="fs-part" data-reveal>
-      <h3><span class="fs-part-n">{pn_}</span> {E(pt)}</h3>
-      <p class="fs-part-w">{pw}</p>
+      <h3>{PART_HEAD[p]}</h3>
     </div>
     <div class="fs-sess-grid" data-reveal>
 {boxes}
     </div>''')
     out.append(f'''<section class="band fs-syl" id="syllabus" aria-labelledby="syl-h">
   <div class="wrap upcoming-head" data-reveal>
-    <h2 id="syl-h">The {NWORD} sessions</h2>
-    <p class="fs-sub">{'Each one has its own page with the readings, videos and one short activity to do before you come. ' if SESSION_PAGES else ''}Week 6 is a break.</p>
+    <h2 id="syl-h">The syllabus</h2>
   </div>
   <div class="wrap">
 {chr(10).join(parts)}
@@ -307,7 +333,7 @@ def fellowship_page():
   <div class="wrap fs-keep-grid">
     <div data-reveal>
       <h2 id="keep-h">Keep going</h2>
-      <p>Seven sessions only scratch the surface. EA Australia&rsquo;s full Intro Course reading list has every required and recommended reading for each topic, plus pages of &ldquo;more to explore&rdquo;.</p>
+      <p>EA Australia&rsquo;s full Intro Course has many optional readings for each topic, plus pages of &ldquo;more to explore&rdquo;.</p>
       <div class="actions"><a class="btn btn-line" href="{EAA_LIST}">EA Australia&rsquo;s reading list <span class="arrow" aria-hidden="true">&nearr;</span></a></div>
     </div>
     <div class="fs-keep-shelf" aria-hidden="true" data-reveal style="--i:1">

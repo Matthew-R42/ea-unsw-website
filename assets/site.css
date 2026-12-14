@@ -2347,8 +2347,24 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .fs-hero .page-hero-art.hero-poster img { rotate: none; }
 /* 14 Dec: "See the syllabus" has a down arrow: it doesn't slide right on hover */
 .fs-hero a[href="#syllabus"]:hover .arrow { transform: none; }
-/* 14 Dec: About + Approach as plain text (no icons, no box, no dashed rows) */
+/* 14 Dec: About + Approach with light formatting: lead line, a block per part (thin rule on top), how-it-works as a simple two-column list */
+.fs-lead { max-width: 36em; margin: 0 auto 40px; text-align: center; font-size: 21px; line-height: 1.5; text-wrap: balance; }
+.fs-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin: 0 0 56px; }
+.fs-pt { padding-top: 16px; border-top: 2px solid var(--ink); }
+.fs-pt h3 { margin: 0 0 10px; font-size: 24px; }
+.fs-pt p { margin: 0 0 12px; font-size: 17.5px; line-height: 1.55; }
+.fs-pt .fs-q-h { margin: 18px 0 6px; font-weight: 700; }
+.fs-qs { margin: 0; padding-left: 1.2em; font-size: 17.5px; line-height: 1.5; }
+.fs-qs li { margin: 0 0 6px; }
 .fs-about-grid { align-items: start; }
-.fs-how-plain h3 { margin: 0 0 12px; font-size: 22px; }
-.fs-how-plain p, .fs-plain p { margin: 0 0 14px; font-size: 18px; line-height: 1.55; text-wrap: pretty; }
+.fs-about-text p:first-child { font-size: 18.5px; }
+.fs-how-plain h3 { margin: 0 0 8px; font-size: 22px; }
+.fs-how-plain dl { margin: 0; }
+.fs-how-plain dl > div { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.5; }
+.fs-how-plain dt { font-weight: 700; }
+.fs-how-plain dd { margin: 0; color: var(--ink-soft); }
 .fs-plain { max-width: 40em; margin: 0 auto; }
+.fs-plain > div { margin: 0 0 22px; }
+.fs-plain h3 { margin: 0 0 4px; font-size: 20px; }
+.fs-plain p { margin: 0; font-size: 18px; line-height: 1.55; }
+@media (max-width: 760px) { .fs-parts { grid-template-columns: minmax(0, 1fr); gap: 36px; } .fs-how-plain dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
