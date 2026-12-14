@@ -94,7 +94,7 @@ def counts(s):
 N = len(SESSIONS)
 NWORD = {6: 'six', 7: 'seven', 8: 'eight'}[N]
 # 14 Dec: part headings on the fellowship page (plain text, no pill)
-PART_HEAD = {1: 'Weeks 1&ndash;5: The core ideas', 2: 'Weeks 7 and 8: Your own view'}
+PART_HEAD = {1: 'Weeks 1 - 5: The core ideas', 2: 'Weeks 7 - 8: Your own view'}
 # session questions as shown on the fellowship page, where the syllabus's 'q' isn't a question
 QUESTION = {2: 'Why do some ways of helping do a hundred times more good than others?'}
 PARTS = {1: ('Part 1', 'The core ideas', 'Weeks 1 to 5'), 2: ('Part 2', 'Your own view', 'Weeks 7 and 8')}
