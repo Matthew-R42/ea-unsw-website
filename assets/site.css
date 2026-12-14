@@ -2382,3 +2382,5 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .coc-thanks { margin-top: 40px; padding-top: 20px; border-top: 2px dashed var(--line); font-size: 19px; text-wrap: balance; }
 /* 14 Dec: dark mode: the hand-drawn sun a slightly darker yellow */
 :root[data-theme="dark"] .sun-art img { filter: brightness(.9) sepia(.12) saturate(1.1); }
+/* 14 Dec: footer lightbulb 5px higher */
+.foot .brand .bulb { position: relative; top: -5px; }
