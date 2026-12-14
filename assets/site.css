@@ -2325,6 +2325,6 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
   #prioritise .itn-more { position: static; top: auto; max-width: none; width: 100%; margin: 24px 0 0; box-sizing: border-box; }
   #prioritise .lens-right { display: flex; flex-direction: column; }
   #prioritise .lens-figure { position: relative; flex: 1 1 0; min-height: 0; }
-  #prioritise .lens-figure svg { position: absolute; inset: -44px 0 -24px; top: -44px; width: 100%; height: calc(100% + 68px); max-width: none; margin: 0; }
+  #prioritise .lens-figure svg { position: absolute; inset: -44px 0 -24px; top: -44px; width: 100%; height: calc(100% + 68px); max-width: none; margin: 0; transform: translateX(56px); }
   #prioritise .itn-say { position: static; top: auto; padding: 0; margin: 28px 0 0; }
 }
