@@ -254,66 +254,46 @@ def fellowship_page():
   </div>
   {EDGE}
 </section>''')
-    # 14 Dec: light formatting: lead line, a block per part with its questions (from our own sessions), then how it works
-    how = '\n'.join(f'''        <div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>''' for c, t, d in HOW)
-    def qs(part):
-        return '\n'.join(f'''          <li>{E(QUESTION.get(x['n'], x['q']))}</li>''' for x in SESSIONS if x['part'] == part)
+    # 14 Dec page flow (user): what it is and what's expected -> Part 1 and Part 2 (with their sessions) -> approach -> keep exploring
+    how = '\n'.join(f'''          <div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>''' for c, t, d in HOW)
     out.append(f'''<section class="band ea-band fs-about" id="about" aria-labelledby="about-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="about-h">What is the Intro Fellowship?</h2>
   </div>
-  <div class="wrap">
-    <p class="fs-lead" data-reveal><b>Effective altruism</b> is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it.</p>
-    <div class="fs-parts">
-      <div class="fs-pt" data-reveal>
-        <h3>{PART_HEAD[1]}</h3>
-        <p>We&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future.</p>
-        <p class="fs-q-h">Questions you&rsquo;ll explore:</p>
-        <ul class="fs-qs">
-{qs(1)}
-        </ul>
-      </div>
-      <div class="fs-pt" data-reveal style="--i:1">
-        <h3>{PART_HEAD[2]}</h3>
-        <p>After a week off, we&rsquo;ll push back on all of it and work out what it means for your own life.</p>
-        <p class="fs-q-h">Questions you&rsquo;ll explore:</p>
-        <ul class="fs-qs">
-{qs(2)}
-        </ul>
-      </div>
+  <div class="wrap fs-about-grid">
+    <div class="fs-about-text" data-reveal>
+      <p class="fs-lead"><b>Effective altruism</b> is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it.</p>
+      <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
+      <p>The fellowship is split into two parts, with a week off in between.</p>
+      <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
     </div>
-    <div class="fs-about-grid">
-      <div class="fs-about-text" data-reveal>
-        <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
-        <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
-      </div>
-      <div class="fs-how-plain" data-reveal style="--i:1">
-        <h3>How it works</h3>
-        <dl>
+    <div class="fs-how-plain" data-reveal style="--i:1">
+      <h3>What it looks like</h3>
+      <dl>
 {how}
-        </dl>
-      </div>
+      </dl>
     </div>
   </div>
 </section>''')
-    appr = '\n'.join(f'''      <div><h3>{E(t)}</h3><p>{E(d)}</p></div>''' for c, t, d in APPROACH)
-    out.append(f'''<section class="band band-wash grid-paper fs-approach" id="approach" aria-labelledby="ap-h">
-  <div class="wrap upcoming-head" data-reveal>
-    <h2 id="ap-h">How we hope you&rsquo;ll approach it</h2>
-  </div>
-  <div class="wrap" data-reveal>
-    <div class="fs-plain">
-{appr}
-    </div>
-  </div>
-</section>''')
-    # 14 Dec: sessions in their two parts, each one a box exactly like the events page's
+    # the two parts: what each covers, its questions (from our own sessions), then its sessions as events-page boxes
     fe = {x['n']: x for wid, *_ in TERM_WEEKS for x in week_items(wid, []) if x['k'] == 'fe'}
+    part_text = {1: 'We&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future.',
+                 2: 'After a week off, we&rsquo;ll push back on all of it and work out what it means for your own life.'}
     parts = []
-    for p, (pn_, pt, pw) in PARTS.items():
-        boxes = '\n'.join('      ' + box(fe[s['n']], fe[s['n']]['when']) for s in SESSIONS if s['part'] == p)
+    for p in PARTS:
+        qs = '\n'.join(f'''          <li>{E(QUESTION.get(x['n'], x['q']))}</li>''' for x in SESSIONS if x['part'] == p)
+        boxes = '\n'.join('      ' + box(fe[x['n']], fe[x['n']]['when']) for x in SESSIONS if x['part'] == p)
         parts.append(f'''    <div class="fs-part" data-reveal>
       <h3>{PART_HEAD[p]}</h3>
+    </div>
+    <div class="fs-part-intro" data-reveal>
+      <p>{part_text[p]}</p>
+      <div>
+        <p class="fs-q-h">Questions you&rsquo;ll explore:</p>
+        <ul class="fs-qs">
+{qs}
+        </ul>
+      </div>
     </div>
     <div class="fs-sess-grid" data-reveal>
 {boxes}
@@ -324,6 +304,18 @@ def fellowship_page():
   </div>
   <div class="wrap">
 {chr(10).join(parts)}
+  </div>
+</section>''')
+    # how we hope you'll approach it: five notes pinned to the board
+    appr = '\n'.join(f'''      <li class="fs-note" style="--r:{r}deg"><h3>{E(t)}</h3><p>{E(d)}</p></li>''' for (c, t, d), r in zip(APPROACH, (-2, 1.5, -1, 2, -1.5)))
+    out.append(f'''<section class="band band-wash grid-paper fs-approach" id="approach" aria-labelledby="ap-h">
+  <div class="wrap upcoming-head" data-reveal>
+    <h2 id="ap-h">How we hope you&rsquo;ll approach it</h2>
+  </div>
+  <div class="wrap" data-reveal>
+    <ul class="fs-notes">
+{appr}
+    </ul>
   </div>
 </section>''')
     # keep going: EA Australia's full public reading list (link verified public 9 Dec 2026)
