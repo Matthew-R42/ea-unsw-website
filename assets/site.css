@@ -2345,3 +2345,5 @@ div.fs-sess:hover { transform: none; }
 div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs-sess-title { background: none; color: inherit; }
 /* 14 Dec: fellowship hero book stands straight */
 .fs-hero .page-hero-art.hero-poster img { rotate: none; }
+/* 14 Dec: "See the syllabus" has a down arrow: it doesn't slide right on hover */
+.fs-hero a[href="#syllabus"]:hover .arrow { transform: none; }
