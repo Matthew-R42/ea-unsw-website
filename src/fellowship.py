@@ -4,6 +4,7 @@ Edit the data in syllabus.py, not the HTML, then run: python3 build.py
 """
 import html
 from syllabus import SESSIONS, DATES, TIME, SESSION_PAGES
+from events import WEEKS as TERM_WEEKS, week_items, box, CAR_NAV
 
 E = lambda s: html.escape(s, quote=True)
 
@@ -238,14 +239,7 @@ def fellowship_page():
   <div class="wrap">
     <div>
       <h1 class="rise">The Intro <span class="em">Fellowship</span>.</h1>
-      <p class="lede rise" style="--i:1">Seven sessions in two parts. Big questions about how to do the most good. A free book at the end.</p>
-      <ul class="fs-facts rise" style="--i:2">
-        <li><span aria-hidden="true">&#128197;</span> Tuesdays, 5 to 6:30pm</li>
-        <li><span aria-hidden="true">&#128467;&#65039;</span> Term 1 2027, {WEEKS}</li>
-        <li><span aria-hidden="true">&#128101;</span> Small groups</li>
-        <li><span aria-hidden="true">&#127881;</span> Free</li>
-      </ul>
-      <div class="actions rise" style="--i:3">
+      <div class="actions rise" style="--i:1">
         <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up</button>
         <a class="btn btn-ghost" href="#syllabus">See the syllabus <span class="arrow" aria-hidden="true">&darr;</span></a>
       </div>
@@ -292,34 +286,36 @@ def fellowship_page():
     </ul>
   </div>
 </section>''')
-    def card(s):
-        tag, href = ('a', f' href="{s["slug"]}"') if SESSION_PAGES else ('div', '')
-        return f'''      <{tag} class="fs-sess"{href} data-reveal style="--i:{(s['n'] - 1) % 3}">
-        <span class="fs-sess-img"><img src="assets/events/{s['poster']}.webp" width="800" height="400" loading="lazy" decoding="async" alt=""></span>
-        <span class="fs-sess-body">
-          <span class="fs-hand">{week_label(s)} &middot; {DATES[s['n']]}</span>
-          <b class="fs-sess-title">{E(s['title'])}</b>
-          <span class="fs-sess-q">{E(s['q'])}</span>
-          <span class="fs-sess-meta">{s['must_min']} min of prep &middot; {counts(s)}</span>
-        </span>
-      </{tag}>'''
-    parts = []
-    for p, (pn_, pt, pw) in PARTS.items():
-        cards = '\n'.join(card(s) for s in SESSIONS if s['part'] == p)
-        parts.append(f'''    <div class="fs-part" data-reveal>
-      <h3><span class="fs-part-n">{pn_}</span> {E(pt)}</h3>
-      <p class="fs-part-w">{pw}</p>
-    </div>
-    <div class="fs-sess-grid">
-{cards}
-    </div>''')
+    # 14 Dec: the sessions as the events page shows its weeks (same boxes, week rows, break week like a flex week)
+    rows = []
+    for wid, label, dates, _ in TERM_WEEKS:
+        if wid not in ('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8'):
+            continue
+        items = [x for x in week_items(wid, []) if x['k'] == 'fe']
+        if not items:
+            rows.append(f'''      <section class="wk pg-wk wk-rest" id="{wid}" data-reveal>
+        <header class="pg-head"><h2>{label}</h2></header>
+        <div class="pg-body">
+          <p class="rest-line"><span class="emo-inline" aria-hidden="true">🛋️</span> <b>Break week.</b> No session this week.</p>
+        </div>
+      </section>''')
+            continue
+        boxes = '\n            '.join(box(x, x['when'], when_cls=' pg-when') for x in items)
+        rows.append(f'''      <section class="wk pg-wk" id="{wid}" data-reveal>
+        <header class="pg-head"><h2>{label}</h2><span>{dates}</span></header>
+        <div class="pg-body">
+          <div class="ev-car" aria-roledescription="carousel" aria-label="Session this week"><div class="ev-car-track" tabindex="0">{boxes}
+          </div>{CAR_NAV}</div>
+        </div>
+      </section>''')
     out.append(f'''<section class="band fs-syl" id="syllabus" aria-labelledby="syl-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="syl-h">The {NWORD} sessions</h2>
-    <p class="fs-sub">{'Each one has its own page with the readings, videos and one short activity to do before you come. ' if SESSION_PAGES else ''}Week 6 is a break.</p>
   </div>
   <div class="wrap">
-{chr(10).join(parts)}
+    <div class="timeline pg-list">
+{chr(10).join(rows)}
+    </div>
   </div>
 </section>''')
     # keep going: EA Australia's full public reading list (link verified public 9 Dec 2026)

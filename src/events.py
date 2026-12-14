@@ -214,7 +214,7 @@ def week_items(wid, events):
     for s in SESSIONS:
         if s['week'] == week_no:
             out.append(dict(k='fe', n=s['n'], img=s['poster'], name=s['title'], alt=FELLOW_ALT[s['n']], card=None,
-                            when=f'{DATES[s["n"]]}, {TIME}', href=s['slug'] if SESSION_PAGES else 'fellowship.html'))
+                            when='Details TBD', href=s['slug'] if SESSION_PAGES else 'fellowship.html'))
     return out
 
 
