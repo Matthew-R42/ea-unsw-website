@@ -303,8 +303,8 @@
       parts.forEach(function (p) {
         var dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
         if (d >= R) return;
-        /* 14 Dec: each dot its own speed, from a gentle drift to a fast fling (was 8 to 14) */
-        var a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.7, v = (1 - d / R * 0.7) * (3 + Math.random() * 22);
+        /* 14 Dec: speed proportional to how close the dot was to the click (right under it: up to 24; at the edge of the 170px circle: 0), with a little jitter */
+        var a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.7, v = (1 - d / R) * 24 * (0.9 + Math.random() * 0.2);
         p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v;
         if (!p.free) p.scat = now + 900 + Math.random() * 600;
       });
