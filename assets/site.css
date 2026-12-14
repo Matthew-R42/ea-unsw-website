@@ -2331,7 +2331,7 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
 /* 14 Dec: "Click on the buttons!" stays beside the buttons but sits higher (arrow angled down to them), clear of the bigger Venn's Big circle */
 @media (min-width: 1180px) {
   #prioritise .toggle-row .lens-tap { position: relative; top: -46px; }
-  #prioritise .lens-tap svg { transform: translateY(16px) rotate(-28deg); }
+  #prioritise .lens-tap svg { transform: translateY(-10px) rotate(-38deg); transform-origin: 93% 82%; }
 }
 /* 14 Dec: on narrow screens the "Read more about the ITN framework" box is the last thing in the section */
 @media (max-width: 980px) {
