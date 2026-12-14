@@ -142,8 +142,8 @@ dict(
     ],
 ),
 dict(
-    n=4, week=4, part=1, slug='fellowship-session-4.html', poster='f4-smarter-than-us',
-    title='Smarter than us',
+    n=4, week=4, part=1, slug='fellowship-session-4.html', poster='f4-whats-the-deal-with-ai',
+    title='What\u2019s the deal with AI?',
     q='Could the most powerful technology we build turn out to be the most dangerous?',
     quote='Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.',
     quote_by='Statement on AI Risk, signed by hundreds of AI researchers, 2023',

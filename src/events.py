@@ -33,7 +33,7 @@ FELLOW_ALT = {
     1: "Poster: The Intro Fellowship, part 1, book 1 of 7: The effectiveness mindset. Why does how you help matter so much? Week 1, Term 1 2027. Free book if you finish.",
     2: "Poster: The Intro Fellowship, part 1, book 2 of 7: Differences in impact. How much better is the best option? Week 2, Term 1 2027. Free book if you finish.",
     3: "Poster: The Intro Fellowship, part 1, book 3 of 7: Radical empathy. Who counts? Week 3, Term 1 2027. Free book if you finish.",
-    4: "Poster: The Intro Fellowship, part 1, book 4 of 7: Smarter than us. Could our most powerful technology be our most dangerous? Week 4, Term 1 2027. Free book if you finish.",
+    4: "Poster: The Intro Fellowship, part 1, book 4 of 7: What’s the deal with AI? Could our most powerful technology be our most dangerous? Week 4, Term 1 2027. Free book if you finish.",
     5: "Poster: The Intro Fellowship, part 1, book 5 of 7: The long view. What do we owe people who don't exist yet? Week 5, Term 1 2027. Free book if you finish.",
     6: "Poster: The Intro Fellowship, part 2, book 6 of 7: What might we be missing? What if we're wrong? Week 7, Term 1 2027. Free book if you finish.",
     7: "Poster: The Intro Fellowship, part 2, book 7 of 7: Putting it into practice. What will you do with your 80,000 hours? Week 8, Term 1 2027. Free book if you finish.",
