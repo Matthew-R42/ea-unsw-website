@@ -3,7 +3,7 @@
 Edit the data in syllabus.py, not the HTML, then run: python3 build.py
 """
 import html
-from syllabus import SESSIONS, DATES, TIME
+from syllabus import SESSIONS, DATES, TIME, SESSION_PAGES
 
 E = lambda s: html.escape(s, quote=True)
 
@@ -293,7 +293,8 @@ def fellowship_page():
   </div>
 </section>''')
     def card(s):
-        return f'''      <a class="fs-sess" href="{s['slug']}" data-reveal style="--i:{(s['n'] - 1) % 3}">
+        tag, href = ('a', f' href="{s["slug"]}"') if SESSION_PAGES else ('div', '')
+        return f'''      <{tag} class="fs-sess"{href} data-reveal style="--i:{(s['n'] - 1) % 3}">
         <span class="fs-sess-img"><img src="assets/events/{s['poster']}.webp" width="800" height="400" loading="lazy" decoding="async" alt=""></span>
         <span class="fs-sess-body">
           <span class="fs-hand">{week_label(s)} &middot; {DATES[s['n']]}</span>
@@ -301,7 +302,7 @@ def fellowship_page():
           <span class="fs-sess-q">{E(s['q'])}</span>
           <span class="fs-sess-meta">{s['must_min']} min of prep &middot; {counts(s)}</span>
         </span>
-      </a>'''
+      </{tag}>'''
     parts = []
     for p, (pn_, pt, pw) in PARTS.items():
         cards = '\n'.join(card(s) for s in SESSIONS if s['part'] == p)
@@ -315,7 +316,7 @@ def fellowship_page():
     out.append(f'''<section class="band fs-syl" id="syllabus" aria-labelledby="syl-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="syl-h">The {NWORD} sessions</h2>
-    <p class="fs-sub">Each one has its own page with the readings, videos and one short activity to do before you come. Week 6 is a break.</p>
+    <p class="fs-sub">{'Each one has its own page with the readings, videos and one short activity to do before you come. ' if SESSION_PAGES else ''}Week 6 is a break.</p>
   </div>
   <div class="wrap">
 {chr(10).join(parts)}
@@ -342,8 +343,9 @@ def fellowship_page():
 
 
 def pages():
-    """{filename: (meta, body)} for the fellowship page and every session page."""
+    """{filename: (meta, body)} for the fellowship page and (if SESSION_PAGES) every session page."""
     out = {'fellowship.html': fellowship_page()}
-    for s in SESSIONS:
-        out[s['slug']] = session_page(s)
+    if SESSION_PAGES:
+        for s in SESSIONS:
+            out[s['slug']] = session_page(s)
     return out

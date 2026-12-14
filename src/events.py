@@ -7,7 +7,7 @@ To change an event: edit WEEKS (name, poster, alt text, when) or COPY (the event
 Then run: python3 build.py
 """
 import html, re
-from syllabus import SESSIONS, DATES, TIME
+from syllabus import SESSIONS, DATES, TIME, SESSION_PAGES
 
 E = lambda s: html.escape(s, quote=True)
 RUBRIC = 'https://campus.hellorubric.com/?s=15954&amp;mid=23499'
@@ -214,7 +214,7 @@ def week_items(wid, events):
     for s in SESSIONS:
         if s['week'] == week_no:
             out.append(dict(k='fe', n=s['n'], img=s['poster'], name=s['title'], alt=FELLOW_ALT[s['n']], card=None,
-                            when=f'{DATES[s["n"]]}, {TIME}', href=s['slug']))
+                            when=f'{DATES[s["n"]]}, {TIME}', href=s['slug'] if SESSION_PAGES else 'fellowship.html'))
     return out
 
 

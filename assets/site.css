@@ -2340,3 +2340,6 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
   #prioritise .lens-right { order: 1; margin-top: 36px; }
   #prioritise .itn-more { order: 2; margin-top: 28px; }
 }
+/* 14 Dec: while the session pages are off (SESSION_PAGES in src/syllabus.py) the session cards are not links: no hover lift */
+div.fs-sess:hover { transform: none; }
+div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs-sess-title { background: none; color: inherit; }

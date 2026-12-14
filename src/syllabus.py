@@ -314,3 +314,9 @@ for s in SESSIONS:
     assert must_min <= 60, (s['title'], must_min)
     assert 1 <= vids <= 2, (s['title'], vids)
     s['must_min'] = must_min
+
+
+# 14 Dec 2026: the user took the session pages off the site until they finish them. While False, no
+# fellowship-session-N.html is built, the session cards on fellowship.html are not links and the events/home
+# fellowship boxes point at fellowship.html. Set True to bring them back.
+SESSION_PAGES = False
