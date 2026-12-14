@@ -299,12 +299,12 @@
       if (e.target.closest('a, button')) return;
       var r = hero.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
       /* click: dots near the click scatter outwards (closer ones fly further), drift for a moment, then fly back into the lightbulb */
-      var now = performance.now(), R = 300;   /* 14 Dec: wider reach (was 170) */
+      var now = performance.now(), R = 150;   /* 14 Dec: reach 150px (the 300px version, halved) */
       parts.forEach(function (p) {
         var dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
         if (d >= R) return;
-        /* 14 Dec: speed falls off fast with distance from the click: 26 right under it, about 10 at 60px, 2 at 150px, almost 0 at the 300px edge (with a little jitter) */
-        var a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.7, v = 26 * Math.exp(-d / 60) * (0.9 + Math.random() * 0.2);
+        /* 14 Dec: speed falls off fast with distance from the click: 26 right under it, about 10 at 30px, 2 at 75px, almost 0 at the 150px edge (with a little jitter) */
+        var a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.7, v = 26 * Math.exp(-d / 30) * (0.9 + Math.random() * 0.2);
         p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v;
         if (!p.free) p.scat = now + 900 + Math.random() * 600;
       });
