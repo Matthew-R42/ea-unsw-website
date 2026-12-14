@@ -2378,3 +2378,5 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 :root[data-theme="dark"] .fs-note { background: #cbb95a; box-shadow: 0 10px 22px rgba(0, 0, 0, .35), 0 2px 4px rgba(0, 0, 0, .25); }
 :root[data-theme="dark"] .fs-note p { color: #2a2a1a; }
 :root[data-theme="dark"] .fs-note::before { background: rgba(255, 255, 255, .28); }
+/* 14 Dec: Code of Conduct sign-off */
+.coc-thanks { margin-top: 40px; padding-top: 20px; border-top: 2px dashed var(--line); font-size: 19px; text-wrap: balance; }
