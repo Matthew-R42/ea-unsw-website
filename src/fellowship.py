@@ -222,7 +222,7 @@ HOW = [
 APPROACH = [   # 14 Dec 2026: four, expanded (user); 'Keep exploring' dropped (it's the last section's name)
     ('1f914', 'Take the ideas seriously', 'Effective altruism makes some big claims, and some of them might really change how you think about your time, money, or career. Rather than just nodding along, ask yourself: how would I tell if this is true? And if it is, what would I do&nbsp;differently?'),
     ('1f5e3', 'Treat disagreement as useful', 'It&rsquo;s very unlikely that you&rsquo;ll agree with everything you learn about here. When disagreements inevitably happen, it&rsquo;s worth thinking about why, and talking it through. Even though you might not change your mind, knowing about other positions is still useful.'),
-    ('1f504', 'Strong opinions, weakly held', 'We want everyone to have a go in expressing their beliefs and perspectives in various topics, even if it&rsquo;s your first time thinking about them. But be receptive to learning and revising your views in the face of new evidence or information.'),
+    ('1f504', 'Strong opinions, weakly held', 'We want everyone to have a go in expressing their beliefs and perspectives in various topics, even if it&rsquo;s your first time thinking about them. But be receptive to learning and revising your views in the face of new evidence, compelling arguments, or updated information.'),
     ('2764', 'Remember what&rsquo;s at stake', 'Remember that everyone in the room has a different background and context. Be curious, be kind, and be generous with each other. Consider the possibility that an abstract thought experiment for you may be someone else&rsquo;s lived experience.'),
 ]
 FAQ = [
