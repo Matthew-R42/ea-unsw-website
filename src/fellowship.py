@@ -258,20 +258,18 @@ def fellowship_page():
     # 14 Dec: plain paragraphs, no lists or columns (user); all the how-it-works facts are in the prose
     out.append(f'''<section class="band ea-band fs-about" id="about" aria-labelledby="about-h">
   <div class="wrap upcoming-head" data-reveal>
-    <h2 id="about-h">What is the Intro Fellowship?</h2>
+    <h2 id="about-h">What is the format?</h2>
   </div>
   <div class="wrap fs-prose" data-reveal>
-    <p>Effective altruism is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it. The Intro Fellowship is a free reading and discussion group where you&rsquo;ll explore its core ideas over seven sessions.</p>
-    <p>You&rsquo;ll meet the same small group each week, with a student facilitator, on Tuesdays from 5 to 6:30pm. Each session is a conversation, not a lecture, and nobody expects you to know the answers. Before each one there&rsquo;s under an hour of prep: up to four readings and videos, plus one short activity to bring. Anything extra is optional.</p>
-    <p>The fellowship is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, Week 6 is a break, and Part 2 is Weeks 7 and 8. Come to 6 of the 7 sessions and you&rsquo;ll get a certificate and a free book.</p>
-    <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
-    <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
+    <p>The Intro Fellowship is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of seven 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s around an hour of pre-readings and videos, as well as a few short activities. We ask everyone to do the pre-readings, because they make the discussion so much better. But if it&rsquo;s a busy week and you&rsquo;re low on capacity, please come anyway. We&rsquo;d much rather see you there.</p>
+    <p>The fellowship is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, and Part 2 is Weeks 7 and 8. If you come to at least six of those sessions, you&rsquo;ll get a certificate and a free book.</p>
+    <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course. Thank you!</p>
   </div>
 </section>''')
     # the two parts: what each covers, its questions (from our own sessions), then its sessions as events-page boxes
     fe = {x['n']: x for wid, *_ in TERM_WEEKS for x in week_items(wid, []) if x['k'] == 'fe'}
     part_text = {1: 'In Part 1 we&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future. Along the way we&rsquo;ll ask: if you want to help, how do you help the most? Why do some ways of helping do a hundred times more good than others? Who counts? Could the most powerful technology we build turn out to be the most dangerous? And what do we owe people who haven&rsquo;t been born yet?',
-                 2: 'After a week off, Part 2 pushes back on all of it. We&rsquo;ll ask what effective altruism might be getting wrong, and then work out what it means for your own life. You&rsquo;ll spend around 80,000 hours working, so what should they be for?'}
+                 2: 'After a week off, Part 2 pushes back on all of it. We&rsquo;ll ask what effective altruism might be getting wrong, and then work out what it means for your own life. You&rsquo;ll spend around 80,000 hours working, so what should they be for? People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.'}
     parts = []
     for p in PARTS:
         boxes = '\n'.join('      ' + box(fe[x['n']], fe[x['n']]['when']) for x in SESSIONS if x['part'] == p)
