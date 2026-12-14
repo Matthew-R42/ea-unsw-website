@@ -223,7 +223,7 @@ APPROACH = [   # 14 Dec 2026: four, expanded (user); 'Keep exploring' dropped (i
     ('1f914', 'Take the ideas seriously', 'Effective altruism makes some big claims, and some of them might really change how you think about your time, money, or career. Rather than just nodding along, ask yourself: how would I tell if this is true? And if it is, what would I do&nbsp;differently?'),
     ('1f5e3', 'Treat disagreement as useful', 'Thoughtful people often reach different conclusions from the same evidence. When that happens in your group, it&rsquo;s worth digging into why, rather than smoothing it over. That&rsquo;s where most of the learning happens.'),
     ('1f504', 'Strong opinions, weakly held', 'Have a go and say what you actually think, even if you&rsquo;re not sure. Then hold it loosely: if someone makes a good point, changing your mind isn&rsquo;t losing. It means the discussion is working.'),
-    ('2764', 'Remember what&rsquo;s at stake', 'These topics are about real lives, and everyone in the room comes from somewhere different. Some of them may be personal for people. Consider that your abstract concepts may be someone else&rsquo;s lived experience. Be curious, be kind, and be generous with each other.'),
+    ('2764', 'Remember what&rsquo;s at stake', 'Remember that everyone in the room has a different background and context. Be curious, be kind, and be generous with each other. Consider that an abstract thought experiment for you may be someone else&rsquo;s lived experience.'),
 ]
 FAQ = [
     ('Do I need any background?', 'No. If you’re curious and like talking ideas through, you’re qualified. Every degree is welcome.'),
