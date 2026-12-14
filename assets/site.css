@@ -1898,7 +1898,7 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 .coc h2 { font-size: clamp(30px, 3.4vw, 42px); }
 /* 8 Dec: draft notice just above O-Week */
 .wrap p.draft-note { max-width: none; margin: 0 0 28px; text-align: center; font-size: 19px; font-style: italic; }
-.band:has(.draft-note) { padding-top: 32px; }
+.band:has(.draft-note):not(#can) { padding-top: 32px; }
 /* 8 Dec: "2027T1" is longer, so the one-line heading is a touch smaller on phones */
 @media (max-width: 640px) { .page-hero h1.one-line { font-size: min(8.8vw, 44px); } }
 /* the italic digits lean into the space before them, so open it up */
@@ -2347,3 +2347,11 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .fs-hero .page-hero-art.hero-poster img { rotate: none; }
 /* 14 Dec: "See the syllabus" has a down arrow: it doesn't slide right on hover */
 .fs-hero a[href="#syllabus"]:hover .arrow { transform: none; }
+/* 14 Dec: de-fluffed About + Approach: labels only */
+.fs-how li { padding: 12px 0; }
+.fs-how h3 { margin: 0; }
+.fs-about-grid { align-items: center; }
+.fs-ap3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 860px; margin: 0 auto; padding: 0; list-style: none; text-align: center; }
+.fs-ap3 img { display: block; width: 72px; height: 72px; margin: 0 auto 14px; }
+.fs-ap3 h3 { margin: 0; font-size: 21px; }
+@media (max-width: 640px) { .fs-ap3 { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
