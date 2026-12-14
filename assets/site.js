@@ -258,12 +258,12 @@
         var flung = p.scat && now < p.scat;
         if (p.free || el < p.delay || flung) {
           p.vx += Math.cos(now / 2300 + p.seed) * 0.004; p.vy += Math.sin(now / 2700 + p.seed) * 0.004;
-          var drag = flung ? 0.95 : 0.985; p.vx *= drag; p.vy *= drag;
+          var drag = flung ? 0.985 : 0.985; p.vx *= drag; p.vy *= drag;   /* 14 Dec: flung dots glide (was 0.95) */
           p.x += p.vx; p.y += p.vy;
           if (flung) {
             /* scattered bulb dots bounce off the hero edges instead of wrapping to the other side */
-            if (p.x < p.r) { p.x = p.r; p.vx = Math.abs(p.vx) * 0.5; } else if (p.x > W - p.r) { p.x = W - p.r; p.vx = -Math.abs(p.vx) * 0.5; }
-            if (p.y < p.r) { p.y = p.r; p.vy = Math.abs(p.vy) * 0.5; } else if (p.y > H - p.r) { p.y = H - p.r; p.vy = -Math.abs(p.vy) * 0.5; }
+            if (p.x < p.r) { p.x = p.r; p.vx = Math.abs(p.vx) * 0.7; } else if (p.x > W - p.r) { p.x = W - p.r; p.vx = -Math.abs(p.vx) * 0.7; }
+            if (p.y < p.r) { p.y = p.r; p.vy = Math.abs(p.vy) * 0.7; } else if (p.y > H - p.r) { p.y = H - p.r; p.vy = -Math.abs(p.vy) * 0.7; }
           } else {
             if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
             if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
@@ -303,9 +303,10 @@
       parts.forEach(function (p) {
         var dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
         if (d >= R) return;
-        var a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.7, v = (1 - d / R) * (8 + Math.random() * 6);
+        /* 14 Dec: each dot its own speed, from a gentle drift to a fast fling (was 8 to 14) */
+        var a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.7, v = (1 - d / R * 0.7) * (3 + Math.random() * 22);
         p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v;
-        if (!p.free) p.scat = now + 600 + Math.random() * 300;
+        if (!p.free) p.scat = now + 900 + Math.random() * 600;
       });
     });
     if ('IntersectionObserver' in window) {
