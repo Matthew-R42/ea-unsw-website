@@ -286,36 +286,25 @@ def fellowship_page():
     </ul>
   </div>
 </section>''')
-    # 14 Dec: the sessions as the events page shows its weeks (same boxes, week rows, break week like a flex week)
-    rows = []
-    for wid, label, dates, _ in TERM_WEEKS:
-        if wid not in ('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8'):
-            continue
-        items = [x for x in week_items(wid, []) if x['k'] == 'fe']
-        if not items:
-            rows.append(f'''      <section class="wk pg-wk wk-rest" id="{wid}" data-reveal>
-        <header class="pg-head"><h2>{label}</h2></header>
-        <div class="pg-body">
-          <p class="rest-line"><span class="emo-inline" aria-hidden="true">🛋️</span> <b>Break week.</b> No session this week.</p>
-        </div>
-      </section>''')
-            continue
-        boxes = '\n            '.join(box(x, x['when'], when_cls=' pg-when') for x in items)
-        rows.append(f'''      <section class="wk pg-wk" id="{wid}" data-reveal>
-        <header class="pg-head"><h2>{label}</h2><span>{dates}</span></header>
-        <div class="pg-body">
-          <div class="ev-car" aria-roledescription="carousel" aria-label="Session this week"><div class="ev-car-track" tabindex="0">{boxes}
-          </div>{CAR_NAV}</div>
-        </div>
-      </section>''')
+    # 14 Dec: sessions in their two parts, each one a box exactly like the events page's
+    fe = {x['n']: x for wid, *_ in TERM_WEEKS for x in week_items(wid, []) if x['k'] == 'fe'}
+    parts = []
+    for p, (pn_, pt, pw) in PARTS.items():
+        boxes = '\n'.join('      ' + box(fe[s['n']], fe[s['n']]['when']) for s in SESSIONS if s['part'] == p)
+        parts.append(f'''    <div class="fs-part" data-reveal>
+      <h3><span class="fs-part-n">{pn_}</span> {E(pt)}</h3>
+      <p class="fs-part-w">{pw}</p>
+    </div>
+    <div class="fs-sess-grid" data-reveal>
+{boxes}
+    </div>''')
     out.append(f'''<section class="band fs-syl" id="syllabus" aria-labelledby="syl-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="syl-h">The {NWORD} sessions</h2>
+    <p class="fs-sub">{'Each one has its own page with the readings, videos and one short activity to do before you come. ' if SESSION_PAGES else ''}Week 6 is a break.</p>
   </div>
   <div class="wrap">
-    <div class="timeline pg-list">
-{chr(10).join(rows)}
-    </div>
+{chr(10).join(parts)}
   </div>
 </section>''')
     # keep going: EA Australia's full public reading list (link verified public 9 Dec 2026)
