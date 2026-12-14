@@ -268,7 +268,7 @@ def fellowship_page():
     # the two parts: what each covers, its questions (from our own sessions), then its sessions as events-page boxes
     fe = {x['n']: x for wid, *_ in TERM_WEEKS for x in week_items(wid, []) if x['k'] == 'fe'}
     part_text = {1: 'In Part 1 we&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future. Along the way we&rsquo;ll ask questions like: if you want to help, how do you help the most? Why do some ways of helping do a hundred times more good than others? Who counts? Could the most powerful technology we build turn out to be the most dangerous? And what do we owe people who haven&rsquo;t been born yet?',
-                 2: 'In Part 2 we&rsquo;ll turn the questions back on effective altruism itself, and then on you. What might EA be getting wrong? And with around 80,000 hours in your working life, what will you do with them? People in EA disagree a lot about which problems matter most, and that&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.'}
+                 2: 'In Part 2 we&rsquo;ll turn the questions back on effective altruism itself, and then on you. What might EA be getting wrong? And with around 80,000 hours in your working life, what will you do with them? People in EA disagree a lot about which problems matter most. We hope you&rsquo;ll take the ideas seriously and make up your own mind.'}
     parts = []
     for p in PARTS:
         boxes = '\n'.join('      ' + box(fe[x['n']], fe[x['n']]['when']) for x in SESSIONS if x['part'] == p)
