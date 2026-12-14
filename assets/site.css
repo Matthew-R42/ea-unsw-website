@@ -2328,8 +2328,7 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
   #prioritise .lens-figure svg { position: absolute; inset: -44px 0 -24px; top: -44px; width: 100%; height: calc(100% + 68px); max-width: none; margin: 0; }
   #prioritise .itn-say { position: static; top: auto; padding: 0; margin: 28px 0 0; }
 }
-/* 14 Dec: "Click on the buttons!" tucked in (shorter arrow, two short lines) so the bigger Venn's Big circle clears it */
-@media (min-width: 981px) {
-  #prioritise .toggle-row .lens-tap { width: 162px; gap: 6px; margin-right: -178px; }
-  #prioritise .lens-tap svg { width: 32px; height: 26px; }
-}
+/* 14 Dec: "Click on the buttons!" above the buttons at every width (as on narrower screens), so the bigger Venn never touches it */
+#prioritise .toggle-row { flex-direction: column-reverse; align-items: center; }
+#prioritise .toggle-row .lens-tap { width: auto; margin: 0 0 14px; }
+#prioritise .lens-tap svg { display: none; }
