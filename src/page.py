@@ -13,7 +13,8 @@ meta keys (all strings; values are inserted as-is, so write them already HTML-es
   body_class   optional class on <body>
   join_btn     optional extra class on the navbar "Join us!" button (home: " join-late")
   join         "no" to leave out the shared "Come say hi" band (home has its own in its body)
-  legal        "short" for the footer line without the Code of Conduct link (used on the Code of Conduct page itself)
+  legal        "short" for the footer line without the Code of Conduct link (unused since 14 Dec 2026)
+  still_footer "yes": the "Come say hi" band and footer don't rise up as they scroll in (Code of Conduct page, user 14 Dec 2026)
   pre_main     optional text between </header> and <main> (image-credit comments); default is a blank line
 """
 import os, re
@@ -55,10 +56,13 @@ def render(meta, body):
         'join_btn_class': m.get('join_btn', ''),
         'pre_main': m.get('pre_main', '\n\n'),
         'body': body,
-        'join': '' if m.get('join') == 'no' else JOIN,
+        'join': '' if m.get('join') == 'no' else (JOIN.replace(' data-reveal', '') if m.get('still_footer') == 'yes' else JOIN),
         'legal': LEGAL[m.get('legal', 'full')],
     }
-    return re.sub(r'\{\{(\w+)\}\}', lambda x: vals[x.group(1)], LAYOUT)
+    out = re.sub(r'\{\{(\w+)\}\}', lambda x: vals[x.group(1)], LAYOUT)
+    if m.get('still_footer') == 'yes':
+        out = out.replace('<div class="wrap foot-row" data-reveal>', '<div class="wrap foot-row">')
+    return out
 
 
 # Hand-written pages: src/pages/NAME.html = a metadata comment, then the <main> content.
