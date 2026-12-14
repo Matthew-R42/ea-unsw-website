@@ -2391,3 +2391,5 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .fs-part-p { max-width: none; text-wrap: pretty; }
 .wrap.fs-prose { max-width: var(--wrap); }
 .wrap.fs-prose p { max-width: none; text-wrap: pretty; }
+/* 14 Dec: format paragraphs a touch smaller so the first one fits on four lines on desktop */
+.wrap.fs-prose p:not(.fs-credit) { font-size: 17.5px; }
