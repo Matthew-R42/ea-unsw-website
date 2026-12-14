@@ -333,7 +333,7 @@ def fellowship_page():
   <div class="wrap fs-keep-grid">
     <div data-reveal>
       <h2 id="keep-h">Keep exploring</h2>
-      <p>EA Australia&rsquo;s full Intro Course has many optional readings for each topic, plus pages of &ldquo;more to explore&rdquo;.</p>
+      <p>EA Australia&rsquo;s full Intro Course has many optional readings for each topic, as well as &ldquo;more to explore&rdquo; sections for each week.</p>
       <div class="actions"><a class="btn btn-line" href="{EAA_LIST}">EA Australia&rsquo;s reading list <span class="arrow" aria-hidden="true">&nearr;</span></a></div>
     </div>
     <div class="fs-keep-shelf" aria-hidden="true" data-reveal style="--i:1">
