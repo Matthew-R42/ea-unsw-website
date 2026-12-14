@@ -297,7 +297,7 @@ def fellowship_page():
     <div class="fs-ap4">
 {appr}
     </div>
-    <p class="fs-ap-coc">As well as these, we ask everyone to follow our <a href="code-of-conduct.html">Code of Conduct</a>.</p>
+    <p class="fs-ap-coc">As always, we ask everyone to follow our <a href="code-of-conduct.html">Code of Conduct</a>.</p>
   </div>
 </section>''')
     # keep going: EA Australia's full public reading list (link verified public 9 Dec 2026)
