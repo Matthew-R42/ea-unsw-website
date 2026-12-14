@@ -27,7 +27,7 @@ REDIRECTS = {
 # Built pages that are NOT rebuilt: the committed file stays as it is (the live version), so the new one can
 # go live later. 9 Dec 2026: the user pushed everything except the new fellowship overview page; to release
 # it, empty this set and run build.py.
-HOLD = {'fellowship.html'}
+HOLD = set()
 
 
 def redirect(to, title):
