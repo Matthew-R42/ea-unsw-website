@@ -255,46 +255,30 @@ def fellowship_page():
   {EDGE}
 </section>''')
     # 14 Dec page flow (user): what it is and what's expected -> Part 1 and Part 2 (with their sessions) -> approach -> keep exploring
-    how = '\n'.join(f'''          <div><dt>{E(t)}</dt><dd>{E(d)}</dd></div>''' for c, t, d in HOW)
+    # 14 Dec: plain paragraphs, no lists or columns (user); all the how-it-works facts are in the prose
     out.append(f'''<section class="band ea-band fs-about" id="about" aria-labelledby="about-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="about-h">What is the Intro Fellowship?</h2>
   </div>
-  <div class="wrap fs-about-grid">
-    <div class="fs-about-text" data-reveal>
-      <p class="fs-lead"><b>Effective altruism</b> is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it.</p>
-      <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
-      <p>The fellowship is split into two parts, with a week off in between.</p>
-      <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
-    </div>
-    <div class="fs-how-plain" data-reveal style="--i:1">
-      <h3>What it looks like</h3>
-      <dl>
-{how}
-      </dl>
-    </div>
+  <div class="wrap fs-prose" data-reveal>
+    <p>Effective altruism is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it. The Intro Fellowship is a free reading and discussion group where you&rsquo;ll explore its core ideas over seven sessions.</p>
+    <p>You&rsquo;ll meet the same small group each week, with a student facilitator, on Tuesdays from 5 to 6:30pm. Each session is a conversation, not a lecture, and nobody expects you to know the answers. Before each one there&rsquo;s under an hour of prep: up to four readings and videos, plus one short activity to bring. Anything extra is optional.</p>
+    <p>The fellowship is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, Week 6 is a break, and Part 2 is Weeks 7 and 8. Come to 6 of the 7 sessions and you&rsquo;ll get a certificate and a free book.</p>
+    <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
+    <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
   </div>
 </section>''')
     # the two parts: what each covers, its questions (from our own sessions), then its sessions as events-page boxes
     fe = {x['n']: x for wid, *_ in TERM_WEEKS for x in week_items(wid, []) if x['k'] == 'fe'}
-    part_text = {1: 'We&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future.',
-                 2: 'After a week off, we&rsquo;ll push back on all of it and work out what it means for your own life.'}
+    part_text = {1: 'In Part 1 we&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future. Along the way we&rsquo;ll ask: if you want to help, how do you help the most? Why do some ways of helping do a hundred times more good than others? Who counts? Could the most powerful technology we build turn out to be the most dangerous? And what do we owe people who haven&rsquo;t been born yet?',
+                 2: 'After a week off, Part 2 pushes back on all of it. We&rsquo;ll ask what effective altruism might be getting wrong, and then work out what it means for your own life. You&rsquo;ll spend around 80,000 hours working, so what should they be for?'}
     parts = []
     for p in PARTS:
-        qs = '\n'.join(f'''          <li>{E(QUESTION.get(x['n'], x['q']))}</li>''' for x in SESSIONS if x['part'] == p)
         boxes = '\n'.join('      ' + box(fe[x['n']], fe[x['n']]['when']) for x in SESSIONS if x['part'] == p)
         parts.append(f'''    <div class="fs-part" data-reveal>
       <h3>{PART_HEAD[p]}</h3>
     </div>
-    <div class="fs-part-intro" data-reveal>
-      <p>{part_text[p]}</p>
-      <div>
-        <p class="fs-q-h">Questions you&rsquo;ll explore:</p>
-        <ul class="fs-qs">
-{qs}
-        </ul>
-      </div>
-    </div>
+    <p class="fs-part-p" data-reveal>{part_text[p]}</p>
     <div class="fs-sess-grid" data-reveal>
 {boxes}
     </div>''')

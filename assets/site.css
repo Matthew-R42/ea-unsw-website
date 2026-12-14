@@ -2382,3 +2382,8 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .coc-thanks { margin-top: 40px; padding-top: 20px; border-top: 2px dashed var(--line); font-size: 19px; text-wrap: balance; }
 /* 14 Dec: dark mode: the hand-drawn sun a slightly darker yellow */
 :root[data-theme="dark"] .sun-art img { filter: brightness(.9) sepia(.12) saturate(1.1); }
+/* 14 Dec: About and the part intros are plain paragraphs */
+.fs-prose { max-width: 760px; }
+.fs-prose p { margin: 0 0 16px; font-size: 18px; line-height: 1.6; }
+.fs-prose p.fs-credit { margin-top: 22px; font-size: 15.5px; text-align: left; }
+.fs-part-p { max-width: 760px; margin: 0 0 28px; font-size: 18px; line-height: 1.6; }
