@@ -207,17 +207,20 @@ def session_page(s):
 # ---------------------------------------------------------------- main fellowship page
 EAA_LIST = 'https://docs.google.com/document/d/1KI7drmbPWVXXSkQDJnMKUAJCbEYz7Ny1zdxfg0nOs5E/edit'
 
-# 14 Dec: de-fluffed (labels only; the user will rewrite the words)
+# 14 Dec: shown as plain text (no icons, no box); the icon codes are kept in case they come back
 HOW = [
-    ('1f465', 'Small groups'),
-    ('1f4d6', 'Under an hour of prep'),
-    ('1f4c5', 'Tuesdays, 5 to 6:30pm'),
-    ('1f381', 'Free book if you come to 6 of 7'),
+    ('1f465', 'Small groups', 'You’ll meet the same small group each week, with a student facilitator.'),
+    ('1f4d6', 'Under an hour of prep', 'Each week has up to four readings and videos (an hour at most), plus one short activity to bring. Extras are optional.'),
+    ('1f4ac', 'One discussion a week', 'It’s a conversation, not a lecture. Nobody expects you to know the answers.'),
+    ('1f4c5', 'Tuesdays, 5 to 6:30pm', 'Part 1 runs in Weeks 1 to 5 of Term 1. After the Week 6 break, Part 2 is Weeks 7 and 8.'),
+    ('1f381', 'A certificate and a free book', 'Come to 6 of the 7 sessions and they’re yours.'),
 ]
 APPROACH = [
-    ('1f914', 'Take the ideas seriously'),
-    ('1f5e3', 'Disagree out loud'),
-    ('1f504', 'Change your mind'),
+    ('1f914', 'Take the ideas seriously', 'Ask yourself: how would I tell if this is true? And if it is, what would I do differently?'),
+    ('1f5e3', 'Treat disagreement as useful', 'When thoughtful people reach different conclusions, that’s worth digging into, not smoothing over.'),
+    ('1f504', 'Strong opinions, weakly held', 'Have a go and say what you think. Changing your mind means the discussion is working.'),
+    ('2764', 'Remember what’s at stake', 'These topics are about real lives, and everyone comes from somewhere different. Be generous with each other.'),
+    ('1f52d', 'Keep exploring', 'Seven sessions only scratch the surface. If something grabs you, follow the links and keep going.'),
 ]
 FAQ = [
     ('Do I need any background?', 'No. If you’re curious and like talking ideas through, you’re qualified. Every degree is welcome.'),
@@ -247,32 +250,33 @@ def fellowship_page():
   </div>
   {EDGE}
 </section>''')
-    how = '\n'.join(f'''        <li><img src="assets/fellowship/i-{c}.svg" width="44" height="44" alt=""><h3>{E(t)}</h3></li>''' for c, t in HOW)
+    how = '\n'.join(f'''        <p><b>{E(t)}.</b> {E(d)}</p>''' for c, t, d in HOW)
     out.append(f'''<section class="band ea-band fs-about" id="about" aria-labelledby="about-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="about-h">What is the Intro Fellowship?</h2>
   </div>
   <div class="wrap fs-about-grid">
     <div class="fs-about-text" data-reveal>
-      <p>Seven weekly discussions on how to do the most good. Part 1 is the core ideas. Part 2 pushes back on them.</p>
+      <p><b>Effective altruism</b> is the project of using evidence and reason to work out how to help others as much as possible, and then actually doing it.</p>
+      <p>In Part 1 we&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future. In Part 2, after a week off, we&rsquo;ll push back on all of it and work out what it means for your own life.</p>
+      <p>People in EA disagree a lot about which problems matter most. That&rsquo;s a feature, not a bug. We hope you&rsquo;ll take the ideas seriously and make up your own mind.</p>
       <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course, with ideas borrowed from the EA Monash and EA UWA programs. Thank you!</p>
     </div>
-    <div class="fs-how" data-reveal style="--i:1">
-      <ul>
+    <div class="fs-how-plain" data-reveal style="--i:1">
+      <h3>How it works</h3>
 {how}
-      </ul>
     </div>
   </div>
 </section>''')
-    appr = '\n'.join(f'''    <li><img src="assets/fellowship/i-{c}.svg" width="72" height="72" alt=""><h3>{E(t)}</h3></li>''' for c, t in APPROACH)
+    appr = '\n'.join(f'''    <p><b>{E(t)}.</b> {E(d)}</p>''' for c, t, d in APPROACH)
     out.append(f'''<section class="band band-wash grid-paper fs-approach" id="approach" aria-labelledby="ap-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="ap-h">How we hope you&rsquo;ll approach it</h2>
   </div>
   <div class="wrap" data-reveal>
-    <ul class="fs-ap3">
+    <div class="fs-plain">
 {appr}
-    </ul>
+    </div>
   </div>
 </section>''')
     # 14 Dec: sessions in their two parts, each one a box exactly like the events page's

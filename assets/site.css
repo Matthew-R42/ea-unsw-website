@@ -2347,11 +2347,8 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .fs-hero .page-hero-art.hero-poster img { rotate: none; }
 /* 14 Dec: "See the syllabus" has a down arrow: it doesn't slide right on hover */
 .fs-hero a[href="#syllabus"]:hover .arrow { transform: none; }
-/* 14 Dec: de-fluffed About + Approach: labels only */
-.fs-how li { padding: 12px 0; }
-.fs-how h3 { margin: 0; }
-.fs-about-grid { align-items: center; }
-.fs-ap3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 860px; margin: 0 auto; padding: 0; list-style: none; text-align: center; }
-.fs-ap3 img { display: block; width: 72px; height: 72px; margin: 0 auto 14px; }
-.fs-ap3 h3 { margin: 0; font-size: 21px; }
-@media (max-width: 640px) { .fs-ap3 { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+/* 14 Dec: About + Approach as plain text (no icons, no box, no dashed rows) */
+.fs-about-grid { align-items: start; }
+.fs-how-plain h3 { margin: 0 0 12px; font-size: 22px; }
+.fs-how-plain p, .fs-plain p { margin: 0 0 14px; font-size: 18px; line-height: 1.55; text-wrap: pretty; }
+.fs-plain { max-width: 40em; margin: 0 auto; }
