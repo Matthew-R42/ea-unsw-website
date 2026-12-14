@@ -1,4 +1,4 @@
-"""Intro Fellowship pages: fellowship.html and fellowship-session-1..7.html, built from src/syllabus.py.
+"""Scholars Program pages: fellowship.html and fellowship-session-1..7.html, built from src/syllabus.py.
 
 Edit the data in syllabus.py, not the HTML, then run: python3 build.py
 """
@@ -93,9 +93,9 @@ def counts(s):
 # Tuesdays 5 to 6:30pm (was 6 to 7:30pm until 10 Dec 2026). T1 2027 Week 1 starts Mon 15 Feb (UNSW/AGSM key dates).
 N = len(SESSIONS)
 NWORD = {6: 'six', 7: 'seven', 8: 'eight'}[N]
-# 14 Dec: part headings on the fellowship page (plain text, no pill)
+# 14 Dec: part headings on the program page (plain text, no pill)
 PART_HEAD = {1: 'Weeks 1 - 5: The core ideas', 2: 'Weeks 7 - 8: Your own view'}
-# session questions as shown on the fellowship page, where the syllabus's 'q' isn't a question
+# session questions as shown on the program page, where the syllabus's 'q' isn't a question
 QUESTION = {2: 'Why do some ways of helping do a hundred times more good than others?'}
 PARTS = {1: ('Part 1', 'The core ideas', 'Weeks 1 to 5'), 2: ('Part 2', 'Your own view', 'Weeks 7 and 8')}
 WEEKS = 'Weeks 1 to 5, 7 and 8'
@@ -109,7 +109,7 @@ def session_page(s):
     i0 = SESSIONS.index(s)
     prev = SESSIONS[i0 - 1] if i0 > 0 else None
     nxt = SESSIONS[i0 + 1] if i0 < len(SESSIONS) - 1 else None
-    desc = f"Intro Fellowship session {s['n']} of {N}: {s['title']}. Readings, videos and a short activity. EA UNSW, Term 1 2027."
+    desc = f"Scholars Program session {s['n']} of {N}: {s['title']}. Readings, videos and a short activity. EA UNSW, Term 1 2027."
     credits = '\n'.join(f"  assets/fellowship/{i['img']}.webp: " + ('YouTube thumbnail, ' + i['url'] if i['kind'] == 'Video' else 'image from or related to ' + i['url'] + ' (' + i['by'] + ')') for i in s['must'] + s['more'])
     meta = dict(title=E(s['title'] + ' | EA UNSW'), description=E(desc), url=s['slug'][:-5], fonts='italic', nav='fellowship.html',
                 pre_main='\n\n\n<!-- Image credits (borrowed to illustrate each linked item; check with the owners before relying on them long-term):\n' + credits.replace('--', '-') + '\n-->\n')
@@ -129,11 +129,11 @@ def session_page(s):
         <li><span aria-hidden="true">&#128218;</span> {counts(s)}</li>
       </ul>
       <div class="actions rise" style="--i:4">
-        <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up for the fellowship</button>
+        <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up for the Scholars Program</button>
       </div>
       {POP}
     </div>
-    <div class="page-hero-art hero-poster"><img src="assets/events/a4/{s['poster']}.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: {E(s['title'])}, book {s['n']} of {N} of the EA UNSW Intro Fellowship."></div>
+    <div class="page-hero-art hero-poster"><img src="assets/events/a4/{s['poster']}.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: {E(s['title'])}, book {s['n']} of {N} of the EA UNSW Scholars Program."></div>
   </div>
   {EDGE}
 </section>''')
@@ -203,7 +203,7 @@ def session_page(s):
     out.append(f'''<nav class="band fs-pager" aria-label="Other sessions">
   <div class="wrap fs-pn-row">
     {pn(prev, 'prev', '<span aria-hidden="true">&larr;</span> ', '', 'Previous session')}
-    {pn(nxt, 'next', '', ' <span aria-hidden="true">&rarr;</span>', 'Next session') if nxt else '<a class="fs-pn next" href="fellowship.html#syllabus"><span class="fs-pn-label">That&rsquo;s the last one <span aria-hidden="true">&rarr;</span></span><b>Back to the fellowship</b><span class="fs-pn-week">All {NWORD} sessions</span></a>'}
+    {pn(nxt, 'next', '', ' <span aria-hidden="true">&rarr;</span>', 'Next session') if nxt else '<a class="fs-pn next" href="fellowship.html#syllabus"><span class="fs-pn-label">That&rsquo;s the last one <span aria-hidden="true">&rarr;</span></span><b>Back to the program</b><span class="fs-pn-week">All {NWORD} sessions</span></a>'}
   </div>
 </nav>''')
     return meta, '\n'.join(out) + '\n'
@@ -230,26 +230,26 @@ FAQ = [
     ('How much work is it?', 'Under an hour of readings and videos before each session, one short activity to bring, and one discussion a week. No essays, no marks.'),
     ('What if I miss a week?', 'You can miss one session and still get your certificate and book.'),
     ('Can I just do Part 1?', 'Please sign up for both. Part 2 is where you push back on the ideas and work out what you think, and it’s only two sessions.'),
-    ('Can I come to events without doing the fellowship?', 'Yes. Events are separate, and you’re welcome at all of them.'),
+    ('Can I come to events without doing the program?', 'Yes. Events are separate, and you’re welcome at all of them.'),
 ]
 
 def fellowship_page():
-    desc = 'EA UNSW’s Intro Fellowship, Term 1 2027: seven small-group sessions in two parts on how to do the most good, with under an hour of readings and videos each week.'
-    meta = dict(title='Intro Fellowship | EA UNSW', description=E(desc), url='fellowship', fonts='italic', nav='fellowship.html',
+    desc = 'EA UNSW’s Scholars Program, Term 1 2027: seven small-group sessions in two parts on how to do the most good, with under an hour of readings and videos each week.'
+    meta = dict(title='Scholars Program | EA UNSW', description=E(desc), url='fellowship', fonts='italic', nav='fellowship.html',
                 pre_main='\n\n\n<!-- Icons in assets/fellowship/i-*.svg: Twemoji by Twitter, Inc and other contributors, CC BY 4.0 (https://github.com/jdecked/twemoji). Session images: EA UNSW posters. -->\n')
     out = []
     out.append(f'''<section class="page-hero band-night grid-paper on-dark fs-hero">
   <canvas class="dots" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1 class="rise">The Intro Fellowship.</h1>
+      <h1 class="rise">The Scholars Program.</h1>
       <div class="actions rise" style="--i:1">
         <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up</button>
         <a class="btn btn-ghost" href="#syllabus">See the syllabus <span class="arrow" aria-hidden="true">&darr;</span></a>
       </div>
       {POP}
     </div>
-    <div class="page-hero-art hero-poster"><img src="assets/events/a4/e8-intro-fellowship.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: The Intro Fellowship. Seven sessions on doing the most good. Free book if you finish. Term 1 2027, {WEEKS}."></div>
+    <div class="page-hero-art hero-poster"><img src="assets/events/a4/e8-intro-fellowship.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: The Scholars Program. Seven sessions on doing the most good. Free book if you finish. Term 1 2027, {WEEKS}."></div>
   </div>
   {EDGE}
 </section>''')
@@ -260,8 +260,8 @@ def fellowship_page():
     <h2 id="about-h">What is the format?</h2>
   </div>
   <div class="wrap fs-prose" data-reveal>
-    <p>The Intro Fellowship is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of seven 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s <b>around an hour of pre-readings and videos</b>, as well as a few short activities. We ask all participants to do the pre-readings to have the relevant background for the discussion (but don&rsquo;t stress too much if it&rsquo;s been a busy week and you don&rsquo;t have the time.)</p>
-    <p>The fellowship is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, and Part 2 is Weeks 7 and 8. If you come to at least six of those sessions, you&rsquo;ll get <b>a certificate and a free book</b>.</p>
+    <p>The Scholars Program is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of seven 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s <b>around an hour of pre-readings and videos</b>, as well as a few short activities. We ask all participants to do the pre-readings to have the relevant background for the discussion (but don&rsquo;t stress too much if it&rsquo;s been a busy week and you don&rsquo;t have the time.)</p>
+    <p>The program is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, and Part 2 is Weeks 7 and 8. If you come to at least six of those sessions, you&rsquo;ll get <b>a certificate and a free book</b>.</p>
     <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course. Thank you!</p>
   </div>
 </section>''')
@@ -321,7 +321,7 @@ def fellowship_page():
 
 
 def pages():
-    """{filename: (meta, body)} for the fellowship page and (if SESSION_PAGES) every session page."""
+    """{filename: (meta, body)} for the program page and (if SESSION_PAGES) every session page."""
     out = {'fellowship.html': fellowship_page()}
     if SESSION_PAGES:
         for s in SESSIONS:
