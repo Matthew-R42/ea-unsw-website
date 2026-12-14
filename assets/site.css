@@ -2373,3 +2373,8 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .fs-note h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; color: #111111; }
 .fs-note p { margin: 0; font-size: 16.5px; line-height: 1.5; color: #333333; }
 @media (max-width: 640px) { .fs-note { flex-basis: 100%; } }
+/* 14 Dec: all approach notes yellow; in dark mode a dimmer yellow so they don't glare */
+.fs-note:nth-child(even) { background: #fff7c2; }
+:root[data-theme="dark"] .fs-note { background: #cbb95a; box-shadow: 0 10px 22px rgba(0, 0, 0, .35), 0 2px 4px rgba(0, 0, 0, .25); }
+:root[data-theme="dark"] .fs-note p { color: #2a2a1a; }
+:root[data-theme="dark"] .fs-note::before { background: rgba(255, 255, 255, .28); }
