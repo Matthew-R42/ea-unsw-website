@@ -2319,11 +2319,12 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
 .sun-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sun-art .sun-rays { animation: spin 40s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .sun-art .sun-rays { animation: none; } }
-/* 14 Dec: read-more box as wide as the problem card; bigger Venn; ITN sentence's last line level with the bottom of the read-more box */
+/* 14 Dec: read-more box as wide as the problem card, right under it; the Venn fills the right column's spare height so the ITN sentence's last line is level with the bottom of the box */
 @media (min-width: 981px) {
   #prioritise .lens { align-items: stretch; margin-bottom: 0; }
-  #prioritise .lens > div { display: flex; flex-direction: column; }
-  #prioritise .itn-more { position: static; top: auto; max-width: none; width: 100%; margin: auto 0 0; box-sizing: border-box; }
-  #prioritise .itn-say { position: static; top: auto; padding: 0; margin: auto 0 0; }
-  #prioritise .lens-figure svg { width: 460px; top: 0; margin-bottom: 0; }
+  #prioritise .itn-more { position: static; top: auto; max-width: none; width: 100%; margin: 24px 0 0; box-sizing: border-box; }
+  #prioritise .lens-right { display: flex; flex-direction: column; }
+  #prioritise .lens-figure { position: relative; flex: 1 1 0; min-height: 0; }
+  #prioritise .lens-figure svg { position: absolute; inset: -44px 0 -24px; top: -44px; width: 100%; height: calc(100% + 68px); max-width: none; margin: 0; }
+  #prioritise .itn-say { position: static; top: auto; padding: 0; margin: 28px 0 0; }
 }
