@@ -261,8 +261,8 @@ def fellowship_page():
     <h2 id="about-h">What is the format?</h2>
   </div>
   <div class="wrap fs-prose" data-reveal>
-    <p>The Intro Fellowship is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of seven 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s around an hour of pre-readings and videos, as well as a few short activities. We ask everyone to do the pre-readings, because they make the discussion so much better. But if it&rsquo;s a busy week and you&rsquo;re low on capacity, please come anyway. We&rsquo;d much rather see you there.</p>
-    <p>The fellowship is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, and Part 2 is Weeks 7 and 8. If you come to at least six of those sessions, you&rsquo;ll get a certificate and a free book.</p>
+    <p>The Intro Fellowship is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of seven 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s <b class="hl">around an hour of pre-readings and videos</b>, as well as a few short activities. We ask everyone to do the pre-readings, because they make the discussion so much better. But if it&rsquo;s a busy week and you&rsquo;re low on capacity, please come anyway. We&rsquo;d still love to see you there.</p>
+    <p>The fellowship is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, and Part 2 is Weeks 7 and 8. If you come to at least six of those sessions, you&rsquo;ll get <b class="hl">a certificate and a free book</b>.</p>
     <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course. Thank you!</p>
   </div>
 </section>''')
