@@ -220,7 +220,7 @@ HOW = [
     ('1f381', 'A certificate and a free book', 'Come to 6 of the 7 sessions and they’re yours.'),
 ]
 APPROACH = [   # 14 Dec 2026: four, expanded (user); 'Keep exploring' dropped (it's the last section's name)
-    ('1f914', 'Take the ideas seriously', 'Effective altruism makes some big claims, and some of them might change how you think about your time, your money or your career. Rather than nodding along or brushing them off, ask yourself: how would I tell if this is true? And if it is, what would I do&nbsp;differently?'),
+    ('1f914', 'Take the ideas seriously', 'Effective altruism makes some big claims, and some of them might really change how you think about your time, money, or career. Rather than just nodding along, ask yourself: how would I tell if this is true? And if it is, what would I do&nbsp;differently?'),
     ('1f5e3', 'Treat disagreement as useful', 'Thoughtful people often reach different conclusions from the same evidence. When that happens in your group, it&rsquo;s worth digging into why, rather than smoothing it over. That&rsquo;s where most of the learning happens.'),
     ('1f504', 'Strong opinions, weakly held', 'Have a go and say what you actually think, even if you&rsquo;re not sure. Then hold it loosely: if someone makes a good point, changing your mind isn&rsquo;t losing. It means the discussion is working.'),
     ('2764', 'Remember what&rsquo;s at stake', 'These topics are about real lives, and everyone in the room comes from somewhere different. Some of them may be personal for people. Be curious, be kind, and be generous with each other.'),
