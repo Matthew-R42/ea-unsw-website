@@ -332,7 +332,7 @@ def fellowship_page():
     out.append(f"""<section class="band ea-band fs-keep" id="keep-going" aria-labelledby="keep-h">
   <div class="wrap fs-keep-grid">
     <div data-reveal>
-      <h2 id="keep-h">Keep going</h2>
+      <h2 id="keep-h">Keep exploring</h2>
       <p>EA Australia&rsquo;s full Intro Course has many optional readings for each topic, plus pages of &ldquo;more to explore&rdquo;.</p>
       <div class="actions"><a class="btn btn-line" href="{EAA_LIST}">EA Australia&rsquo;s reading list <span class="arrow" aria-hidden="true">&nearr;</span></a></div>
     </div>
