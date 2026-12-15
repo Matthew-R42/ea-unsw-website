@@ -403,8 +403,13 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .form-err { color: #a3261a; font-weight: 600; }
 
 /* Team */
-.team { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-.person { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 22px 14px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); transition: transform .2s ease, box-shadow .2s ease; }
+/* Team cards (rebuilt 15 Dec 2026). --per = cards per row; a short last row is centred.
+   Everything is in normal flow, so a card is always as tall as its contents. Never go back to absolutely
+   positioned faces or a fixed height: with justify-items on .person, Chrome shrank the cards to slivers
+   (Firefox/LibreWolf didn't). Check with tools/tests/layout.html in both browsers. */
+.team { --per: 5; --gap: 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: var(--gap); }
+.team > .person { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per) - .05px); min-width: 0; }
+.person { text-align: center; padding: 22px 14px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); transition: transform .2s ease, box-shadow .2s ease; }
 .person:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 6px 8px 0 var(--ink); }
 .person:nth-child(even):hover { transform: translateY(-6px) rotate(1deg); }
 .avatar { width: 112px; height: 112px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--sun); display: grid; place-content: center; font: 800 46px/1 var(--display); overflow: hidden; }
@@ -434,7 +439,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 @media (max-width: 980px) {
   
   
-  .team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .team { --per: 3; }
   .roles { grid-template-columns: 1fr; }
   .path { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 26px; }
   .path::before { display: none; }
@@ -444,7 +449,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
   .word-art { width: 120px; height: 120px; }
   .people { grid-template-columns: repeat(10, 1fr); }
   
-  .team { grid-template-columns: 1fr 1fr; }
+  .team { --per: 2; --gap: 14px; }
   
   
   
@@ -621,13 +626,13 @@ p, li, dd { text-wrap: pretty; }
 .path span.n { color: var(--ink); }
 
 /* Team cards flip */
-.person.flip { padding: 0; border: 0; background: none; perspective: 900px; cursor: pointer; display: block; }
+.person.flip { padding: 0; border: 0; background: none; perspective: 900px; cursor: pointer; display: flex; }
 .person.flip:hover, .person.flip:nth-child(even):hover { transform: none; box-shadow: none; }
-.flip-in { position: relative; height: 262px; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.2, .4, 1); }
+.flip-in { display: flex; flex: 1 1 100%; min-width: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.2, .4, 1); }
 .person.flip:hover .flip-in { transform: rotateY(14deg); }
 .person.flip.flipped .flip-in { transform: rotateY(180deg); }
 .person.flip.flipped:hover .flip-in { transform: rotateY(166deg); }
-.face { position: absolute; inset: 0; display: grid; gap: 7px; justify-items: center; align-content: center; text-align: center; padding: 16px 12px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face { flex: 1 1 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; justify-items: center; align-content: start; overflow-wrap: break-word; text-align: center; padding: 26px 12px 20px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .face.back { transform: rotateY(180deg); background: var(--sun); }
 .face.back .hand { font-family: var(--hand); font-weight: 600; font-size: 16px; margin-top: 4px; }
 .face.back .todo { border-color: var(--ink); color: var(--ink); }
@@ -676,7 +681,7 @@ p, li, dd { text-wrap: pretty; }
 .tcard, .cause, .tile, .link-tile, .icard, .reward, .wk-card, .rolecard, .read { will-change: transform; }
 
 @media (max-width: 980px) { .hero-grid { padding-bottom: 40px; } .page-hero .wrap { padding-block: 44px 76px; } }
-@media (max-width: 640px) { .flip-in { height: 236px; } .pick-hint { margin-top: -10px; } }
+@media (max-width: 640px) { .pick-hint { margin-top: -10px; } }
 
 /* The Altruism card goes pale yellow so no dark block sits on the light page */
 
@@ -1517,10 +1522,8 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 .give-line mark { background: linear-gradient(transparent 55%, var(--sun) 55%); color: inherit; font-weight: 700; padding: 0 2px; }
 :root[data-theme="dark"] .give-line mark { background: none; color: var(--sun); }
 .sec-head.sec-head-center { margin-left: auto; margin-right: auto; text-align: center; justify-items: center; }
-@media (max-width: 640px) { .team .flip-in { height: 276px; } }
 /* 23 Nov: degree line under each role on the front of the team cards */
 .person .study { font-family: "Inter", var(--body); font-size: 13px; line-height: 1.35; color: var(--ink-soft); opacity: .8; max-width: 15em; margin-top: -2px; }
-.team .face.front { align-content: start; padding-top: 26px; }
 .person .study { text-wrap: balance; }
 .team { padding-bottom: 8px; }
 
@@ -1625,10 +1628,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 @media (max-width: 640px) {
   .page-hero .wrap:has(.hero-photo) { gap: 0; }
   .page-hero-art.hero-photo { margin-top: 26px; }
-  .team { align-items: stretch; }
-  .team .flip-in { height: 100%; }
-  .team .face { position: relative; inset: auto; height: 100%; padding: 22px 10px 20px; }
-  .team .person.flip:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+  .team .face { padding: 22px 10px 20px; }
 }
 /* 26 Nov: "What's on in Term 1." stays on one line on phones */
 @media (max-width: 640px) { .page-hero h1.one-line { white-space: nowrap; font-size: min(10.2vw, 44px); } }
@@ -2387,3 +2387,22 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .fs-ap4 p { margin: 0; font-size: 17.5px; line-height: 1.6; }
 .fs-ap-coc { margin: 44px 0 0; text-align: center; font-size: 18px; }
 @media (max-width: 760px) { .fs-ap4 { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+/* small phones: logo, theme button and Menu stay on one line */
+@media (max-width: 359px) {
+  .site-head .nav { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 6px; }
+  .site-head .nav > nav { grid-column: 1 / -1; }
+  .site-head .brand { min-width: 0; gap: 6px; }
+  .site-head .brand-text { font-size: 14px; }
+  .site-head .menu-toggle { padding-inline: 10px; }
+}
+/* 15 Dec 2026: very narrow screens (folded phones, about 280px): nothing may stick out sideways */
+@media (max-width: 310px) {
+  .page-hero h1 { font-size: 34px; }
+  .team { --per: 1; }
+  main a { overflow-wrap: anywhere; }
+  .area-body a { white-space: normal; }
+  .site-head .brand-text { font-size: 11.5px; }
+  .site-head .menu-toggle { padding-inline: 7px; font-size: 13px; }
+  .site-head .theme-toggle { width: 34px; height: 34px; }
+}

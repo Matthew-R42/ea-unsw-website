@@ -1,4 +1,4 @@
-# EA UNSW Scholars Program syllabus, Term 1 2027 (drafted 9 Dec 2026).
+# EA UNSW: EA Intro Program syllabus, Term 1 2027 (drafted 9 Dec 2026).
 # Adapted from CEA's Introduction to EA curriculum, via EA Australia's Intro Course (July 2026),
 # with ideas from EA Monash (Scholars Program 2026) and EA UWA (Intro Program 2025).
 # 9 Dec 2026 (later): split into Part 1 (Weeks 1 to 5, with a new AI safety session in Week 4) and

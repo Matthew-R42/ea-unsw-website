@@ -14,7 +14,7 @@ user asks; otherwise work on a branch and show them first.
 | `src/page.py` | `render(meta, body)`; the metadata keys are documented at the top. Also the font sets (`FONTS`) and navbar items (`NAV`). |
 | `src/pages/*.html` | Hand-written pages: a `<!--meta ... -->` block, then the `<main>` content. index, what-is-ea, events, team, subcommittee, fellowship-signup, code-of-conduct. |
 | `src/events.py` | Term 1 2027 events table (`WEEKS`) and event-page copy (`COPY`). Builds the events timeline + week strip (`<!--build:strip-->`, `<!--build:weeks-->` in `src/pages/events.html`), the home carousel (`<!--build:home-events-->` in `src/pages/index.html`) and every `event-*.html`. |
-| `src/syllabus.py` | Intro Fellowship content: 7 sessions, dates, time. Asserts the user's rules (≤4 compulsory links, ≤8 links, ≤60 min compulsory, 1–2 videos a week). |
+| `src/syllabus.py` | EA Intro Program content: 7 sessions, dates, time. Asserts the user's rules (≤4 compulsory links, ≤8 links, ≤60 min compulsory, 1–2 videos a week). |
 | `src/fellowship.py` | Builds `fellowship.html` and `fellowship-session-N.html` from the syllabus. Fellowship boxes on the events page/home come from the syllabus too (by `week`). `build.py` HOLD keeps `fellowship.html` at its committed (live, older) version until released: empty HOLD and rebuild. |
 | `assets/site.css` | All styles. Colour tokens at the top; later sections override earlier ones (appended over time), so search for every rule on a selector before changing it. |
 | `assets/site.js` | All behaviour, one commented block per feature (menu, theme, hero bulb dots, What-is-EA interactives, carousels, forms, team pop-ups...). |
@@ -39,6 +39,7 @@ user asks; otherwise work on a branch and show them first.
 - Preview: `python3 tools/serve.py` → http://127.0.0.1:4173/ (no-store caching). `?still` freezes animations, `?theme=dark|light` forces a theme.
 - Screenshot: `tools/shot.sh 'index.html?still' /tmp/x.png 1200 800` (LibreWolf flatpak, headless). Then look at the PNG.
 - `tools/tests/errors.html` — every page, light + dark: script errors and sideways scroll. `?only=a.html,b.html` to limit. Takes ~4 min for all: `tools/shot.sh tools/tests/errors.html /tmp/e.png 1200 1700 300`.
+- `tools/tests/layout.html` — every main page at 22 widths (280 to 3440px): sideways scroll, squashed team cards, header wrapping. Run it in Chromium AND LibreWolf (command in the file's header): on 15 Dec 2026 the team cards were broken in Chrome only. Known: what-is-ea at 280px is 7px over (clipped, harmless).
 - `tools/tests/styles.html` + `compare_styles.py` — computed-style snapshot of every element; proves CSS refactors change nothing (see the file's header).
 - `tools/tests/functions.html` — 21 tests of the sign-up/cancel functions (mocked relay).
 - `tools/tests/contrast.html` — text below 3:1 contrast in dark mode that is fine in light mode.
@@ -48,7 +49,7 @@ user asks; otherwise work on a branch and show them first.
 
 - Australian English. Friendly, plain, short. No em-dash-heavy marketing voice.
 - The site presents a **general** EA club: AI safety is one cause among several, never the club's identity. Don't name specific AI-safety programs (BlueDot, Kairos, Pathfinder) in how the club describes itself.
-- The fellowship is "Intro Fellowship", Tuesdays 5–6:30pm, 7 sessions in two parts (Weeks 1–5, then 7–8).
+- The fellowship is "EA Intro Program", Tuesdays 5–6:30pm, 7 sessions in two parts (Weeks 1–5, then 7–8).
 - "Creative Writing Session", never "contest".
 - Logo/lightbulb: always CEA's standard EA lightbulb (the `#bulb` symbol in `src/layout.html`); never a redrawn one.
 - No member personal data, credentials or API keys in this repo (it is public).

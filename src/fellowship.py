@@ -1,4 +1,4 @@
-"""Scholars Program pages: fellowship.html and fellowship-session-1..7.html, built from src/syllabus.py.
+"""EA Intro Program pages: fellowship.html and fellowship-session-1..7.html, built from src/syllabus.py.
 
 Edit the data in syllabus.py, not the HTML, then run: python3 build.py
 """
@@ -109,7 +109,7 @@ def session_page(s):
     i0 = SESSIONS.index(s)
     prev = SESSIONS[i0 - 1] if i0 > 0 else None
     nxt = SESSIONS[i0 + 1] if i0 < len(SESSIONS) - 1 else None
-    desc = f"Scholars Program session {s['n']} of {N}: {s['title']}. Readings, videos and a short activity. EA UNSW, Term 1 2027."
+    desc = f"EA Intro Program session {s['n']} of {N}: {s['title']}. Readings, videos and a short activity. EA UNSW, Term 1 2027."
     credits = '\n'.join(f"  assets/fellowship/{i['img']}.webp: " + ('YouTube thumbnail, ' + i['url'] if i['kind'] == 'Video' else 'image from or related to ' + i['url'] + ' (' + i['by'] + ')') for i in s['must'] + s['more'])
     meta = dict(title=E(s['title'] + ' | EA UNSW'), description=E(desc), url=s['slug'][:-5], fonts='italic', nav='fellowship.html',
                 pre_main='\n\n\n<!-- Image credits (borrowed to illustrate each linked item; check with the owners before relying on them long-term):\n' + credits.replace('--', '-') + '\n-->\n')
@@ -129,11 +129,11 @@ def session_page(s):
         <li><span aria-hidden="true">&#128218;</span> {counts(s)}</li>
       </ul>
       <div class="actions rise" style="--i:4">
-        <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up for the Scholars Program</button>
+        <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up for the EA Intro Program</button>
       </div>
       {POP}
     </div>
-    <div class="page-hero-art hero-poster"><img src="assets/events/a4/{s['poster']}.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: {E(s['title'])}, book {s['n']} of {N} of the EA UNSW Scholars Program."></div>
+    <div class="page-hero-art hero-poster"><img src="assets/events/a4/{s['poster']}.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: {E(s['title'])}, book {s['n']} of {N} of the EA Intro Program."></div>
   </div>
   {EDGE}
 </section>''')
@@ -234,22 +234,22 @@ FAQ = [
 ]
 
 def fellowship_page():
-    desc = 'EA UNSW’s Scholars Program, Term 1 2027: seven small-group sessions in two parts on how to do the most good, with under an hour of readings and videos each week.'
-    meta = dict(title='Scholars Program | EA UNSW', description=E(desc), url='fellowship', fonts='italic', nav='fellowship.html',
+    desc = 'EA UNSW’s EA Intro Program, Term 1 2027: seven small-group sessions in two parts on how to do the most good, with under an hour of readings and videos each week.'
+    meta = dict(title='EA Intro Program | EA UNSW', description=E(desc), url='fellowship', fonts='italic', nav='fellowship.html',
                 pre_main='\n\n\n<!-- Icons in assets/fellowship/i-*.svg: Twemoji by Twitter, Inc and other contributors, CC BY 4.0 (https://github.com/jdecked/twemoji). Session images: EA UNSW posters. -->\n')
     out = []
     out.append(f'''<section class="page-hero band-night grid-paper on-dark fs-hero">
   <canvas class="dots" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1 class="rise">The Scholars Program.</h1>
+      <h1 class="rise">The EA Intro Program.</h1>
       <div class="actions rise" style="--i:1">
         <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up</button>
         <a class="btn btn-ghost" href="#syllabus">See the syllabus <span class="arrow" aria-hidden="true">&darr;</span></a>
       </div>
       {POP}
     </div>
-    <div class="page-hero-art hero-poster"><img src="assets/events/a4/e8-intro-fellowship.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: The Scholars Program. Seven sessions on doing the most good. Free book if you finish. Term 1 2027, {WEEKS}."></div>
+    <div class="page-hero-art hero-poster"><img src="assets/events/a4/e8-intro-fellowship.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: The EA Intro Program. Seven sessions on doing the most good. Free book if you finish. Term 1 2027, {WEEKS}."></div>
   </div>
   {EDGE}
 </section>''')
@@ -260,7 +260,7 @@ def fellowship_page():
     <h2 id="about-h">What is the format?</h2>
   </div>
   <div class="wrap fs-prose" data-reveal>
-    <p>The Scholars Program is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of seven 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s around <b>an hour of pre-readings and videos</b>, as well as a few short activities. We ask all participants to do the pre-readings to have the relevant background for the discussion (but don&rsquo;t stress too much if it&rsquo;s been a busy week and you don&rsquo;t have the time.)</p>
+    <p>The EA Intro Program is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of seven 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s around <b>an hour of pre-readings and videos</b>, as well as a few short activities. We ask all participants to do the pre-readings to have the relevant background for the discussion (but don&rsquo;t stress too much if it&rsquo;s been a busy week and you don&rsquo;t have the time.)</p>
     <p>The program is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, and Part 2 is Weeks 7 and 8. If you come to at least six of those sessions, you&rsquo;ll get <b>a certificate and a free book</b>. Light refreshments will be provided at every session.</p>
     <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course. Thank you!</p>
   </div>

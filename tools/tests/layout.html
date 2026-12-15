@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>layout checks</title>
+<!-- Layout check at many screen widths. Run it in Chromium AND LibreWolf: they disagree about some CSS
+     (15 Dec 2026: Chrome squashed the About us cards to slivers, LibreWolf drew them fine).
+       chrome headless dump-dom, or: tools/shot.sh tools/tests/layout.html /tmp/l.png 1200 1600 300
+     ?only=team.html limits the pages; ?w=320,1130 limits the widths. Reports:
+       SIDEWAYS  page scrolls sideways      CARD   a team card too narrow, or its contents spill out
+       TRAP      display:block element with justify-items set: Chrome applies it to block children, Firefox doesn't -->
+<style>body{font:13px monospace} iframe{border:0;display:block;height:900px}</style><pre id="o">running</pre>
+<script>
+const q=new URLSearchParams(location.search), o=document.getElementById('o'), L=[];
+const pages=(q.get('only')||'index.html,what-is-ea.html,events.html,fellowship.html,team.html,subcommittee.html,fellowship-signup.html,code-of-conduct.html').split(',');
+const W=(q.get('w')||'280,320,360,390,430,540,600,640,641,700,768,820,900,980,981,1024,1130,1280,1440,1920,2560,3440').split(',').map(Number);
+let done=false,k=0; (function hold(){ if(done) return; const i=new Image(); i.src='/__wait.gif?'+(k++); document.body.append(i); setTimeout(hold,2000); })();   /* keeps LibreWolf's screenshot waiting */
+(async()=>{ let n=0;
+ for(const p of pages){ for(const w of W){
+  const f=document.createElement('iframe'); f.style.width=w+'px'; f.src='/'+p+'?still'; document.body.append(f);
+  await new Promise(r=>f.onload=r); await f.contentDocument.fonts.ready; await new Promise(r=>setTimeout(r,60));
+  const d=f.contentDocument, cs=e=>f.contentWindow.getComputedStyle(e), say=(k,t)=>L.push(k+' '+p+' @'+w+' '+t); n++;
+  if(d.documentElement.scrollWidth>d.documentElement.clientWidth+1) say('SIDEWAYS',d.documentElement.scrollWidth);
+  const seen=new Set();
+  d.querySelectorAll('main *').forEach(e=>{ const c=cs(e); if((c.display==='block'||c.display==='flow-root')&&!/normal|legacy|stretch/.test(c.justifyItems)&&e.children.length){const k=e.tagName+'.'+e.className; if(!seen.has(k)){seen.add(k); if(w===W[0]||p==='team.html') say('TRAP',k+' '+c.justifyItems);}} });
+  if(w<360){const t=d.querySelector('.menu-toggle').getBoundingClientRect(),b=d.querySelector('.brand').getBoundingClientRect(); if(t.top>b.bottom||t.right>d.documentElement.clientWidth||b.right>t.left) say('MENU','header does not fit on one line');}
+  const cards=[...d.querySelectorAll('.person')];
+  cards.forEach(c=>{ const b=c.querySelector('.face').getBoundingClientRect(); if(b.width<110) say('CARD',c.querySelector('h3').textContent+' width '+b.width.toFixed());
+   c.querySelectorAll('.avatar,h3,.role,.study').forEach(e=>{const r=d.createRange(); r.selectNodeContents(e); const x=e.className==='avatar'?e.getBoundingClientRect():r.getBoundingClientRect(); if(x.left<b.left-1||x.right>b.right+1||x.top<b.top-1||x.bottom>b.bottom+1) say('CARD',c.querySelector('h3').textContent+' '+(e.className||'name')+' spills');}); });
+  if(cards.length&&q.has('rows')) L.push(w+': '+cards.map(c=>{const b=c.querySelector('.face').getBoundingClientRect();return [b.left,b.top,b.width,b.height].map(Math.round).join('/')}).join('  '));
+  f.remove(); o.textContent=n+' checked so far\n'+L.join('\n'); } }
+ o.textContent='DONE '+n+' checks, '+L.length+' lines\n'+L.join('\n'); document.title='done'; done=true; })();
+</script>
