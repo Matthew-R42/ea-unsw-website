@@ -303,8 +303,8 @@
       parts.forEach(function (p) {
         var dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
         if (d >= R) return;
-        /* 14 Dec: speed falls off fast with distance from the click: 26 right under it, about 10 at 30px, 2 at 75px, almost 0 at the 150px edge (with a little jitter) */
-        var a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.7, v = 26 * Math.exp(-d / 30) * (0.9 + Math.random() * 0.2);
+        /* speed falls off fast with distance from the click: 52 right under it (15 Dec: doubled from 26), about 19 at 30px, 4 at 75px, almost 0 at the 150px edge (with a little jitter) */
+        var a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.7, v = 52 * Math.exp(-d / 30) * (0.9 + Math.random() * 0.2);
         p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v;
         if (!p.free) p.scat = now + 900 + Math.random() * 600;
       });
