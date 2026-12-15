@@ -2406,3 +2406,8 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
   .site-head .menu-toggle { padding-inline: 7px; font-size: 13px; }
   .site-head .theme-toggle { width: 34px; height: 34px; }
 }
+
+/* 15 Dec 2026: explainer video under the What is EA hero; same background as the example band below it */
+.vid-band { padding-block: 48px 24px; }
+.vid-box { max-width: 860px; margin-inline: auto; }
+@media (max-width: 640px) { .vid-band { padding-block: 28px 12px; } }
