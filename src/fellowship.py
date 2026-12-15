@@ -235,21 +235,21 @@ FAQ = [
 
 def fellowship_page():
     desc = 'EA UNSW’s EA Intro Program, Term 1 2027: seven small-group sessions in two parts on how to do the most good, with under an hour of readings and videos each week.'
-    meta = dict(title='EA Intro Program | EA UNSW', description=E(desc), url='fellowship', fonts='italic', nav='fellowship.html',
+    meta = dict(title='Intro Program | EA UNSW', description=E(desc), url='fellowship', fonts='italic', nav='fellowship.html',
                 pre_main='\n\n\n<!-- Icons in assets/fellowship/i-*.svg: Twemoji by Twitter, Inc and other contributors, CC BY 4.0 (https://github.com/jdecked/twemoji). Session images: EA UNSW posters. -->\n')
     out = []
     out.append(f'''<section class="page-hero band-night grid-paper on-dark fs-hero">
   <canvas class="dots" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1 class="rise">The EA Intro Program.</h1>
+      <h1 class="rise">The Intro Program.</h1>
       <div class="actions rise" style="--i:1">
         <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up</button>
         <a class="btn btn-ghost" href="#syllabus">See the syllabus <span class="arrow" aria-hidden="true">&darr;</span></a>
       </div>
       {POP}
     </div>
-    <div class="page-hero-art hero-poster"><img src="assets/events/a4/e8-intro-fellowship.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: The EA Intro Program. Seven sessions on doing the most good. Free book if you finish. Term 1 2027, {WEEKS}."></div>
+    <div class="page-hero-art hero-poster"><img src="assets/events/a4/e8-intro-fellowship.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: The Intro Program. Seven sessions on doing the most good. Free book if you finish. Term 1 2027, {WEEKS}."></div>
   </div>
   {EDGE}
 </section>''')

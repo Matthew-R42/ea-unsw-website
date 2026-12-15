@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAYOUT = open(os.path.join(HERE, 'layout.html'), encoding='utf-8').read()
 JOIN = open(os.path.join(HERE, 'join.html'), encoding='utf-8').read()
 
-NAV = [('what-is-ea.html', 'What is EA?'), ('events.html', 'Events'), ('fellowship.html', 'EA Intro Program'), ('team.html', 'About us')]
+NAV = [('what-is-ea.html', 'What is EA?'), ('events.html', 'Events'), ('fellowship.html', 'Intro Program'), ('team.html', 'About us')]
 
 FONTS = {
     'base': 'family=Merriweather:opsz,wght@18..144,400..900&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Montserrat:wght@600&amp;family=Roboto:wght@400&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@1,8..60,500&amp;display=swap',
