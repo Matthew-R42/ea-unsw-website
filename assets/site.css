@@ -386,21 +386,6 @@ input[type="range"] { width: 100%; max-width: 420px; accent-color: var(--teal); 
 .path span.n { font-size: 14.5px; line-height: 1.25; color: #fff; }
 
 /* Forms */
-.form { display: grid; gap: 22px; max-width: 720px; }
-.field { display: grid; gap: 7px; }
-.field label, .field legend { font-weight: 700; font-size: 16.5px; padding: 0; }
-.field .hint { font-size: 14.5px; color: var(--ink-soft); }
-.field input[type="text"], .field input[type="email"], .field textarea, .field select { width: 100%; font: 400 17px/1.4 var(--body); color: var(--ink); padding: 12px 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); }
-.field textarea { min-height: 110px; resize: vertical; }
-.field input:focus, .field textarea:focus, .field select:focus { outline: 3px solid var(--sun-deep); outline-offset: 2px; }
-fieldset.field { border: 0; margin: 0; padding: 0; }
-.checks { display: flex; flex-wrap: wrap; gap: 8px; }
-.checks label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15.5px; padding: 9px 13px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); cursor: pointer; }
-.checks label:has(input:checked) { background: var(--sun); }
-.checks input { accent-color: var(--ink); width: 16px; height: 16px; }
-.form-done { padding: 26px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); box-shadow: 6px 6px 0 var(--ink); display: grid; gap: 14px; max-width: 720px; }
-.form-done textarea { width: 100%; min-height: 200px; font: 400 14.5px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); }
-.form-err { color: #a3261a; font-weight: 600; }
 
 /* Team */
 /* Team cards (rebuilt 15 Dec 2026). --per = cards per row; a short last row is centred.
@@ -422,13 +407,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .person .role { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-strong); }
 .person .deg { font-size: 15px; color: var(--ink-soft); }
 .todo { border: 1.5px dashed var(--ink-soft); border-radius: 8px; padding: 2px 8px; font-size: 13.5px; color: var(--ink-soft); }
-.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.rolecard { padding: 26px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); display: grid; gap: 12px; align-content: start; transition: transform .2s ease, box-shadow .2s ease; }
-.rolecard:hover { transform: translateY(-5px); box-shadow: 6px 8px 0 var(--ink); }
-.rolecard:hover .art { animation: wiggle .5s ease; }
-.rolecard .art { width: 84px; height: 84px; }
-.rolecard h3 { font-size: 25px; }
-.rolecard ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; color: var(--ink-soft); font-size: 16px; }
 
 @keyframes beat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.14); } 60% { transform: scale(.97); } }
 @keyframes pop { from { opacity: 0; transform: translate(-50%, -80%) scale(.6); } }
@@ -440,7 +418,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
   
   
   .team { --per: 3; }
-  .roles { grid-template-columns: 1fr; }
   .path { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 26px; }
   .path::before { display: none; }
 }
@@ -466,7 +443,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 
 /* ---------- v3 ---------- */
 p, li, dd { text-wrap: pretty; }
-.lede, .panel p, .tcard p, .cause p, .wk-card p, .read span, .rolecard li, .value p, .faq p { text-wrap: balance; }
+.lede, .panel p, .tcard p, .cause p, .wk-card p, .read span, .value p, .faq p { text-wrap: balance; }
 
 /* Handwritten labels (Shantell Sans, drawn from an artist's handwriting). Used for
    every small label that used to be capitals. */
@@ -521,12 +498,6 @@ p, li, dd { text-wrap: pretty; }
 /* Three-tile explainer */
 
 /* Form flourishes */
-.form .field { animation: rise .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 55ms); }
-.field input, .field textarea { transition: box-shadow .16s ease, transform .16s ease; }
-.field input:focus, .field textarea:focus { box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
-.form-done { animation: popin .5s cubic-bezier(.3, 1.4, .5, 1) both; position: relative; }
-.confetti { position: absolute; left: 50%; top: 30px; width: 10px; height: 14px; border-radius: 2px; pointer-events: none; animation: confetti 1.3s cubic-bezier(.2, .7, .3, 1) forwards; }
-@keyframes confetti { from { opacity: 1; transform: translate(0, 0) rotate(0); } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
 
 @media (max-width: 640px) {
   .hero-note { white-space: normal; align-items: flex-start; }
@@ -655,12 +626,6 @@ p, li, dd { text-wrap: pretty; }
   .subcomm-panel p br { display: none; }
 }
 :root[data-theme="dark"] .subcomm-panel { border-top-color: var(--line); }
-.pick-hint { font-family: var(--hand); font-weight: 600; font-size: 18px; color: var(--teal-strong); margin: -22px 0 18px; }
-.rolecard.pick { cursor: pointer; position: relative; user-select: none; -webkit-user-select: none; }
-.rolecard.pick::after { content: ""; position: absolute; top: 18px; right: 18px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; display: grid; place-content: center; font: 800 16px/1 var(--body); }
-.rolecard.pick[aria-pressed="true"] { background: var(--sun); box-shadow: 6px 8px 0 var(--ink); }
-.rolecard.pick[aria-pressed="true"]::after { content: "\2713"; background: var(--ink); color: var(--sun); }
-.rolecard.pick[aria-pressed="true"] ul { color: var(--ink); }
 
 /* Star the events you're keen on */
 
@@ -676,21 +641,19 @@ p, li, dd { text-wrap: pretty; }
 /* Small things that answer back */
 .art.boing svg { animation: boing .6s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes boing { 0% { transform: scale(1) rotate(0); } 35% { transform: scale(1.25) rotate(-10deg); } 70% { transform: scale(.95) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
-.tile .art, .rolecard .art, .wk-card .art, .cmp .art, .icard .art, .reward .art { cursor: pointer; }
+.tile .art, .wk-card .art, .cmp .art, .icard .art, .reward .art { cursor: pointer; }
 
-.tcard, .cause, .tile, .link-tile, .icard, .reward, .wk-card, .rolecard, .read { will-change: transform; }
+.tcard, .cause, .tile, .link-tile, .icard, .reward, .wk-card, .read { will-change: transform; }
 
 @media (max-width: 980px) { .hero-grid { padding-bottom: 40px; } .page-hero .wrap { padding-block: 44px 76px; } }
-@media (max-width: 640px) { .pick-hint { margin-top: -10px; } }
+@media (max-width: 640px) { }
 
 /* The Altruism card goes pale yellow so no dark block sits on the light page */
 
 .lens-core { pointer-events: none; }
 .page-hero-art text { font: 600 12.5px var(--hand); }
-.rolecard.pick[aria-pressed="true"]::after { color: #fff; font-size: 18px; }
 
 /* Hidden field that only bots fill in */
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 button[disabled] { opacity: .6; cursor: progress; }
 
 /* Event emojis and "Words you'll learn today" */
@@ -834,7 +797,6 @@ b.sunny { text-shadow: 0 0 6px rgba(255, 218, 31, .5), 0 0 16px rgba(255, 218, 3
 :root[data-theme="dark"] .band-sun,
 :root[data-theme="dark"] .btn-sun,
 :root[data-theme="dark"] .bubble,
-:root[data-theme="dark"] .checks label:has(input:checked),
 :root[data-theme="dark"] .chip .pulse,
 :root[data-theme="dark"] .chipbtn:hover,
 :root[data-theme="dark"] .dist-tip,
@@ -860,7 +822,6 @@ b.sunny { text-shadow: 0 0 6px rgba(255, 218, 31, .5), 0 0 16px rgba(255, 218, 3
 :root[data-theme="dark"] .res a:hover,
 :root[data-theme="dark"] .reward,
 :root[data-theme="dark"] .rich-warm,
-:root[data-theme="dark"] .rolecard.pick[aria-pressed="true"],
 :root[data-theme="dark"] .say-hi a,
 :root[data-theme="dark"] .sched-head .chip,
 :root[data-theme="dark"] .social a:hover,
@@ -886,7 +847,6 @@ b.sunny { text-shadow: 0 0 6px rgba(255, 218, 31, .5), 0 0 16px rgba(255, 218, 3
 }
 :root[data-theme="dark"] .faq summary::after,
 :root[data-theme="dark"] .nav-links a:not(.btn)::before,
-:root[data-theme="dark"] .rolecard.pick::after,
 :root[data-theme="dark"] .sess summary::after,
 :root[data-theme="dark"] .steps li::before,
 :root[data-theme="dark"] .story li::before {
@@ -2414,10 +2374,10 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 /* No border: the thumbnail fades out to transparent at its edges, so it suits light and dark mode. Once it's playing the
    video has plain rounded edges, so the fade never covers the player's controls. */
 #vid-h { display: block; }
-.vid-box, .ea-photo { --f: 34px; }   /* 16 Dec: the home page group photo fades the same way; its dark tint (::after) fades with it */
+.vid-box { --f: 34px; }
 .vid-box .yt { border: 0; }
 .vid-box button.yt { border-radius: 0; background: none; }
-.vid-box button.yt img, .ea-photo picture, .ea-photo::after {
+.vid-box button.yt img {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
@@ -2426,12 +2386,19 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .vid-box button.yt:hover img { transform: none; }
 .vid-box button.yt .play { border-color: #111; }
 .vid-box button.yt .play::after { border-left-color: #111; }
-@media (max-width: 640px) { .vid-box, .ea-photo { --f: 16px; } }
-.ea-photo { border: 0; border-radius: 0; background: none; }
-/* stall photo: fades over 8px and keeps its rounded corners (a blurred rounded rectangle as the mask, drawn at the photo's desktop / phone width) */
-.intro-photo { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 490 416.5' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Crect x='4' y='4' width='482' height='408.5' rx='15' filter='url(%23f)'/%3E%3C/svg%3E"); }
-@media (max-width: 640px) { .intro-photo { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358 304.3' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Crect x='4' y='4' width='350' height='296.3' rx='15' filter='url(%23f)'/%3E%3C/svg%3E"); } }
-.intro-photo img { -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }
+@media (max-width: 640px) { .vid-box { --f: 16px; } }
+/* 17 Dec: home page photos fade at the edges with rounded corners. --m is a blurred rounded rectangle used as the mask: it
+   has no viewBox, so it follows the photo's size and the corners never stretch. The black stroke insets it
+   (calc() on the rect's size would be simpler, but Chromium draws nothing). Fade width = 4 x stdDeviation = --f. */
+.ea-photo { --f: 24px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='40' fill='%23fff' stroke='%23000' stroke-width='24'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E"); border: 0; border-radius: 0; background: none; }
+@media (max-width: 640px) { .ea-photo { --f: 12px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='26' fill='%23fff' stroke='%23000' stroke-width='12'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E"); } }
+.ea-photo picture, .ea-photo::after { -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }   /* ::after = its dark tint */
+/* Photos without an outline: the same, over 4px, with no shadow. Left alone: photos with
+   an outline (white in dark mode: .hero-photo, .charity-photo, .about-photo, team photos), all event and Intro Program posters, the cause card videos, and drawings, logos and diagrams. A new kind of photo: add its selector to this list. */
+.intro-photo img, .more-card .more-pic img {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='1'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='18' fill='%23fff' stroke='%23000' stroke-width='4'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E");
+  border: 0; border-radius: 0; box-shadow: none; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
+}
 .ea-photo .ea-credit { right: calc(var(--f) + 8px); bottom: calc(var(--f) + 4px); }
 @media (min-width: 311px) and (max-width: 359px) { .page-hero h1.whatis-h { font-size: 38px; } }   /* so "Effective Altruism" fits on one line */
 /* 16 Dec: stacked layout (phones, small tablets): the heading is plain text, so the italic "is" stays in its sentence
@@ -2478,3 +2445,79 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
 .nf-hero .lede a { color: var(--sun); font-weight: 600; text-underline-offset: 4px; }
 .nf-hero .edge path { fill: var(--sun); }
 :root[data-theme="dark"] .nf-hero .edge path { fill: #c9a619; }
+
+/* 17 Dec 2026: home "Supported by" (src/sponsors.py): two big logos, then four small ones, no boxes. Both rows span the
+   full content width: every size is a multiple of --u, which is 1px on a full-width screen and shrinks with the page. */
+.sp-home { --u: min(1px, (100vw - 84px) / 1096); }
+.sp-home .upcoming-head { margin-bottom: 52px; }
+.sp-big, .sp-small { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.sp-small { margin-top: calc(var(--u) * 72); }
+.sp-logo { display: flex; align-items: center; gap: calc(var(--u) * 14); color: var(--ink); text-decoration: none; transition: transform .16s ease; }
+.sp-logo:hover { transform: translateY(-3px); }
+:root .sp-home .sp-logo.sp-logo span { color: var(--ink); }   /* no link hover colour: half of the logos are pictures and couldn't match */
+.sp-logo img { display: block; width: auto; height: calc(var(--u) * 60); max-width: none; }
+.sp-logo span { font: 700 calc(var(--u) * 23)/1.2 var(--body); white-space: nowrap; }
+.sp-logo.sp-eaa img { width: calc(var(--u) * 520); height: auto; }
+.sp-logo.sp-cea img { width: calc(var(--u) * 480); height: auto; }
+.sp-logo.sp-pathfinder img { height: calc(var(--u) * 52); }
+.sp-logo.sp-pathfinder span { font: 400 calc(var(--u) * 34)/1 var(--display); }
+.sp-logo.sp-gigascale img { border-radius: 20%; }
+.sp-logo:is(.sp-gigascale, .sp-sydney-ai-safety-space) span { width: min-content; white-space: normal; }
+.sp-logo.sp-sydney-ai-safety-space span { width: 6.6em; }
+.sp-logo.sp-aisanz img { height: calc(var(--u) * 52); }
+.sp-logo .on-dark-bg, :root[data-theme="dark"] .sp-logo .on-light { display: none; }
+:root[data-theme="dark"] .sp-logo .on-dark-bg { display: block; }
+:root[data-theme="dark"] .sp-logo.sp-cea img { filter: invert(1); }   /* all black; EAA has its own dark file, so its bulb is the same in both modes */
+@media (max-width: 640px) {   /* phones: big logos stacked, small ones in pairs; --u is 1px on a 390px phone */
+  .sp-home { --u: min(1.4px, (100vw - 32px) / 358); }
+  .sp-home .upcoming-head { margin-bottom: 38px; }
+  .sp-big { flex-direction: column; gap: calc(var(--u) * 34); }
+  .sp-logo.sp-eaa img, .sp-logo.sp-cea img { width: calc(var(--u) * 350); }
+  .sp-small { display: grid; grid-template-columns: repeat(2, max-content); gap: calc(var(--u) * 32) 0; width: calc(var(--u) * 350); margin: calc(var(--u) * 48) auto 0; }
+  .sp-logo { gap: calc(var(--u) * 9); }
+  .sp-logo img { height: calc(var(--u) * 42); }
+  .sp-logo span { font-size: calc(var(--u) * 17); }
+  .sp-logo.sp-pathfinder img, .sp-logo.sp-aisanz img { height: calc(var(--u) * 38); }
+  .sp-logo.sp-pathfinder span { font-size: calc(var(--u) * 25); }
+}
+/* home, light mode only: the Intro Program band is the paler cream and the sponsors band the yellower one */
+:root:not([data-theme="dark"]) main > section:has(> .fellow-cta):has(+ .sp-home) { background-color: color-mix(in srgb, var(--paper) 86%, var(--sun)); }
+:root:not([data-theme="dark"]) main > section.sp-home { background-color: var(--soft); }
+/* 17 Dec 2026: "Put together, ..." (home) and "Suppose you want to donate ..." (What is EA) are body text: body font, not the serif */
+.together.two-line, .ex-band .together.ex-lead { font: 400 clamp(19px, 2vw, 23px)/1.5 var(--body); }
+@media (min-width: 900px) { .together.two-line { max-width: 42em; } }
+
+/* 17 Dec 2026: spacing pass over the whole site (user asked: fix anything too compact or too far apart) */
+.page-hero h1 { line-height: 1.06; }   /* was .97: two-line titles nearly touched */
+.page-hero h1.whatis-h { line-height: 1.14; }
+.page-hero h1:has(+ .actions, + .hero-actions, + .btn-row, + .btns) { margin-bottom: 32px; }
+/* heading to the text under it: 24-30px for big headings (was anything from 12 to 44), 8-10px for small ones (was 4 to 6) */
+.role-intro { gap: 24px; }
+.intro-copy h2 { margin-bottom: 22px; }
+.fs-keep h2 { margin-bottom: 18px; }
+#principles .upcoming-head h2 { margin-bottom: 28px; }
+.ex-band2 .upcoming-head h2 { margin-bottom: 30px; }
+.fs-about .upcoming-head { margin-bottom: 30px; }
+.evp-steps h3 { margin-bottom: 8px; }
+.aim-item h4 { margin-bottom: 9px; }
+#principles h3 + p { margin-top: 9px; }
+.coc h3 { margin: 34px 0 9px; }
+.coc p, .coc ul { margin-bottom: 18px; }
+.coc .coc-urgent { margin-bottom: 22px; }
+/* leftover margins that made the bottom of a section deeper than the top */
+.ex-band2 .choose-text:last-child, .fs-prose > p:last-child, .coc > :last-child { margin-bottom: 0; }
+/* prices sat right under the paragraph */
+.charity-col .price { padding-top: 20px; }
+/* coloured bands that are not under a hero wave: same space above and below */
+#prioritise { padding-top: 92px; }
+#more, .fs-keep { padding-block: 64px; }
+@media (max-width: 980px) { #prioritise { padding-top: 64px; } #more, .fs-keep { padding-block: 52px; } }
+@media (max-width: 640px) { .evp-when { row-gap: 18px; } }
+/* 17 Dec 2026 TRIAL (user may undo: delete this block): more air under "How do we know what problems to work on?" */
+#prioritise .upcoming-head h2 { margin-bottom: 68px; }
+#prioritise .lens-sub { margin-bottom: 18px; }
+#prioritise .lens-cards, #prioritise .itn-more { margin-top: 32px; }
+@media (max-width: 980px) { #prioritise .upcoming-head h2 { margin-bottom: 48px; } }
+/* END TRIAL */
+/* 17 Dec 2026: unticking "Is it big?" slides its circle left: "Click on the buttons!" sits further up and left, clear of it */
+@media (min-width: 1180px) { #prioritise .toggle-row .lens-tap { top: -66px; left: -62px; } }

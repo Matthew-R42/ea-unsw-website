@@ -519,18 +519,6 @@
     });
   });
 
-  function confetti(host) {
-    if (calm) return;
-    var cols = ['#ffda1f', '#555555', '#d6d6d3', '#111111', '#ff8f6b'];
-    for (var i = 0; i < 36; i++) {
-      var c = doc.createElement('span'); c.className = 'confetti';
-      c.style.background = cols[i % cols.length];
-      c.style.setProperty('--x', (Math.random() * 520 - 260) + 'px'); c.style.setProperty('--y', (Math.random() * 260 - 60) + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
-      c.style.animationDelay = (Math.random() * 120) + 'ms';
-      host.appendChild(c); (function (c) { setTimeout(function () { c.remove(); }, 1700); })(c);
-    }
-  }
-
   /* Syllabus: open the session named in the address, e.g. fellowship.html#s3 */
   function openFromHash() {
     var el = location.hash && doc.getElementById(location.hash.slice(1));
@@ -539,63 +527,6 @@
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
-
-  /* Forms. There is no server behind this site, so a form turns the answers into
-     an email to the club address. Nothing is sent until the person presses send
-     in their own email app. To use a Google Form or another service instead,
-     set data-action on the <form> to its address and remove this handler. */
-  $$('form[data-mailto]').forEach(function (form) {
-    var sending = false;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (sending) return;
-      var lines = [], seen = {}, err = $('.form-err', form);
-      $$('[name]', form).forEach(function (f) {
-        var name = f.name;
-        if (seen[name] || name === 'website') return;
-        var label = f.getAttribute('data-label') || name, val;
-        if (f.type === 'checkbox') { seen[name] = 1; val = $$('[name="' + name + '"]:checked', form).map(function (c) { return c.value; }).join(', '); }
-        else if (f.type === 'radio') { seen[name] = 1; var r = $('[name="' + name + '"]:checked', form); val = r ? r.value : ''; }
-        else val = f.value.trim();
-        lines.push(label + ':\n' + (val || '(left blank)') + '\n');
-      });
-      if (!form.checkValidity()) { if (err) err.hidden = false; form.reportValidity(); return; }
-      if (err) err.hidden = true;
-      var body = lines.join('\n'), to = form.getAttribute('data-mailto'), subject = form.getAttribute('data-subject');
-      var emailEl = $('input[type="email"]', form), nameEl = $('input[type="text"][required]', form), hp = $('input[name="website"]', form);
-      var btn = $('button[type="submit"]', form), btnHtml = btn ? btn.innerHTML : '';
-
-      /* Fallback: open the visitor's own email app with the answers filled in. */
-      function viaEmailApp() {
-        var href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        var done = $('#' + form.getAttribute('data-done'));
-        $('textarea', done).value = 'To: ' + to + '\nSubject: ' + subject + '\n\n' + body;
-        $('a.btn', done).href = href;
-        form.hidden = true; done.hidden = false; done.scrollIntoView({ block: 'center' }); confetti(done);
-        location.href = href;
-      }
-
-      /* First choice: send through the site, which emails the person a confirmation with a cancel link. */
-      var api = form.getAttribute('data-api'), sent = api && $('#' + form.getAttribute('data-sent'));
-      if (!api || !sent || !window.fetch) { viaEmailApp(); return; }
-      sending = true;
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
-      var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
-      fetch(api, {
-        method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
-        body: JSON.stringify({ form: form.getAttribute('data-form'), name: nameEl ? nameEl.value.trim() : '', email: emailEl ? emailEl.value.trim() : '', answers: body, website: hp ? hp.value : '' })
-      }).then(function (res) { return res.ok ? res.json() : { ok: false }; }).then(function (out) {
-        if (!out || !out.ok) throw new Error('not sent');
-        $('.sent-to', sent).textContent = emailEl ? emailEl.value.trim() : 'you';
-        form.hidden = true; sent.hidden = false; sent.scrollIntoView({ block: 'center' }); confetti(sent);
-      }).catch(function () {
-        viaEmailApp();
-      }).then(function () {
-        clearTimeout(timer); sending = false;
-        if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
-      });
-    });
-  });
 
   /* ---------- v4: more to play with ---------- */
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -714,28 +645,6 @@
 
   /* Lens circles are switches too */
   $$('.toggle[data-lens]').forEach(function (b) { var c = doc.getElementById(b.getAttribute('data-lens')); if (c) c.addEventListener('click', function () { b.click(); }); });
-
-  /* Subcommittee: tap the roles that sound like you, and the matching boxes on the form get ticked */
-  (function () {
-    var picks = $$('.rolecard.pick'), hint = $('#pick-hint'), boxes = $$('input[name="s-area"]');
-    function box(area) { return boxes.filter(function (i) { return i.value === area; })[0]; }
-    function paint() {
-      var chosen = picks.filter(function (p) { return p.getAttribute('aria-pressed') === 'true'; });
-      if (hint) hint.textContent = chosen.length ? 'Nice. We\u2019ve ticked ' + chosen.map(function (p) { return $('h3', p).textContent; }).join(' + ') + ' on the form below.' : 'Tap the ones that sound like you, and we\u2019ll tick them below.';
-    }
-    picks.forEach(function (card) {
-      var b = box(card.getAttribute('data-area'));
-      pressable(card, function () {
-        var on = card.getAttribute('aria-pressed') !== 'true';
-        card.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (b) b.checked = on;
-        paint();
-      });
-      if (b) b.addEventListener('change', function () { card.setAttribute('aria-pressed', b.checked ? 'true' : 'false'); paint(); });
-    });
-    var m = /[?&]area=([^&]+)/.exec(location.search);
-    if (m) decodeURIComponent(m[1]).split('|').forEach(function (a) { var b = box(a); if (b) { b.checked = true; b.dispatchEvent(new Event('change')); } });
-  })();
 
   /* Event carousel on the home page: arrows scroll by about one screenful of cards, and fade at either end (19 Nov) */
   $$('.ev-car').forEach(function (car) {

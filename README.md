@@ -14,12 +14,13 @@ How the site is put together, how to test it, and the content rules are in [CLAU
 
 ## Sign-up emails
 
-The fellowship sign-up and subcommittee forms send through the site. Each sign-up becomes two emails
+The two form pages (fellowship sign-up, subcommittee) were removed on 17 Dec 2026, to be redone from
+scratch. What is below is still in place for the new ones: a form posts to `/api/signup`, and each sign-up becomes two emails
 from the club Gmail (effectivealtruismunsw@gmail.com): the answers to the club inbox (reply goes to
 the person), and a confirmation to the person with a link to cancel. Cancelling emails the club
 inbox again. Nothing is stored anywhere else.
 
-Until the steps below are done, or if sending ever fails, the forms fall back to opening the
+Until the steps below are done, or if sending ever fails, the old forms fell back to opening the
 visitor's own email app with their answers filled in.
 
 One-time set-up (needs the club Google account and the Cloudflare account):

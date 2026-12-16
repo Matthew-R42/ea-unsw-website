@@ -8,7 +8,7 @@
 <style>body{font:13px monospace} iframe{border:0;display:block;height:900px}</style><pre id="o">running</pre>
 <script>
 const q=new URLSearchParams(location.search), o=document.getElementById('o'), L=[];
-const pages=(q.get('only')||'index.html,what-is-ea.html,events.html,fellowship.html,team.html,subcommittee.html,fellowship-signup.html,code-of-conduct.html').split(',');
+const pages=(q.get('only')||'index.html,what-is-ea.html,events.html,fellowship.html,team.html,code-of-conduct.html').split(',');
 const W=(q.get('w')||'280,320,360,390,430,540,600,640,641,700,768,820,900,980,981,1024,1130,1280,1440,1920,2560,3440').split(',').map(Number);
 let done=false,k=0; (function hold(){ if(done) return; const i=new Image(); i.src='/__wait.gif?'+(k++); document.body.append(i); setTimeout(hold,2000); })();   /* keeps LibreWolf's screenshot waiting */
 (async()=>{ let n=0;

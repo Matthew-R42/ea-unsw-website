@@ -13,13 +13,14 @@ user asks; otherwise work on a branch and show them first.
 | `src/layout.html` | `<head>`, navbar and footer shared by every page (`{{placeholders}}` filled by `src/page.py`). Asset `?v=` cache versions live here. |
 | `src/join.html` | The yellow "Come say hi" band at the bottom of every page except home (home has its own, in its body). |
 | `src/page.py` | `render(meta, body)`; the metadata keys are documented at the top. Also the font sets (`FONTS`) and navbar items (`NAV`). |
-| `src/pages/*.html` | Hand-written pages: a `<!--meta ... -->` block, then the `<main>` content. index, what-is-ea, events, team, subcommittee, fellowship-signup, code-of-conduct, 404 (shown by Cloudflare for any address that doesn't exist; its links are made absolute). |
+| `src/pages/*.html` | Hand-written pages: a `<!--meta ... -->` block, then the `<main>` content. index, what-is-ea, events, team, code-of-conduct, 404 (shown by Cloudflare for any address that doesn't exist; its links are made absolute). |
 | `src/hyphen.py` | Adds soft hyphens (`&shy;`) to body text of the pages in `build.py` `HYPHENATE`, so justified phone text can break long words in every browser. Never type `&shy;` by hand. Patterns: `src/hyph-en-gb.tex` (MIT). |
 | `src/events.py` | Term 1 2027 events table (`WEEKS`) and event-page copy (`COPY`). Builds the events timeline + week strip (`<!--build:strip-->`, `<!--build:weeks-->` in `src/pages/events.html`), the home carousel (`<!--build:home-events-->` in `src/pages/index.html`) and every `event-*.html`. |
+| `src/sponsors.py` | The sponsor list: builds the "Supported by" block on the home page (EAA and CEA big on top, the rest small). Logos in `assets/sponsors/` are the groups' own files, with no boxes round them; dark mode is explained in the file. |
 | `src/syllabus.py` | EA Intro Program content: 7 sessions, dates, time. Asserts the user's rules (≤4 compulsory links, ≤8 links, ≤60 min compulsory, 1–2 videos a week). |
 | `src/fellowship.py` | Builds `fellowship.html` and `fellowship-session-N.html` from the syllabus. Fellowship boxes on the events page/home come from the syllabus too (by `week`). `build.py` HOLD keeps `fellowship.html` at its committed (live, older) version until released: empty HOLD and rebuild. |
 | `assets/site.css` | All styles. Colour tokens at the top; later sections override earlier ones (appended over time), so search for every rule on a selector before changing it. |
-| `assets/site.js` | All behaviour, one commented block per feature (menu, theme, hero bulb dots, What-is-EA interactives, carousels, forms, team pop-ups...). |
+| `assets/site.js` | All behaviour, one commented block per feature (menu, theme, hero bulb dots, What-is-EA interactives, carousels, team pop-ups...). |
 | `assets/events/` | Landscape posters 800x400 (`a4/` = portrait 840x1188, `past/` = past events). Made by the poster pipeline in the private vault repo (`ea-unsw-vault/posters/`, local clone `/home/deck/Vault/ea-unsw-vault`); export as WebP into these folders. |
 | `assets/fellowship/` | Session item images 960x540 WebP + Twemoji `i-*.svg`. Credits are in an HTML comment on each session page. |
 | `functions/api/`, `lib/mail.js` | Cloudflare Pages Functions for the sign-up / cancel emails. `mail-relay/Code.gs` = the Google Apps Script relay (not served; set-up in README). |

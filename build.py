@@ -9,6 +9,7 @@ Sources (see CLAUDE.md):
   src/page.py                      render(meta, body): wraps a page body in the layout
   src/pages/*.html                 hand-written pages: metadata comment + <main> content
   src/events.py                    term events table -> events timeline, home carousel, event-*.html
+  src/sponsors.py                  sponsor list -> "Supported by" block on the home page
   src/fellowship.py + syllabus.py  fellowship.html and fellowship-session-N.html
   REDIRECTS below                  old URLs that forward to a renamed page
   HOLD below                       pages kept exactly as committed (not rebuilt) until they are released
@@ -17,7 +18,7 @@ import glob, os, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
-import page, events, fellowship, hyphen  # noqa: E402
+import page, events, fellowship, sponsors, hyphen  # noqa: E402
 
 # old page -> (new page, its title)
 REDIRECTS = {
@@ -44,8 +45,8 @@ def redirect(to, title):
 '''
 
 
-# Pages left out of sitemap.xml: the "page not found" page, and pages not linked from the site yet
-UNLISTED = {'404.html', 'fellowship-signup.html', 'subcommittee.html'}
+# Pages left out of sitemap.xml: the "page not found" page
+UNLISTED = {'404.html'}
 LIST_EVENTS = False   # the event-*.html pages: switch on once the program is final and the event cards are links
 
 
@@ -62,7 +63,7 @@ def build():
     eb, ib = events.fill(eb, ib)
     srcs['events.html'], srcs['index.html'] = (em, eb), (im, ib)
     for name, (meta, body) in srcs.items():
-        out[name] = page.render(meta, body)
+        out[name] = page.render(meta, sponsors.fill(body))
     for name, (meta, body) in {**events.event_pages(), **fellowship.pages()}.items():
         assert name not in out, name
         out[name] = page.render(meta, body)
