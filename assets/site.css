@@ -2414,10 +2414,10 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 /* No border: the thumbnail fades out to transparent at its edges, so it suits light and dark mode. Once it's playing the
    video has plain rounded edges, so the fade never covers the player's controls. */
 #vid-h { display: block; }
-.vid-box { --f: 34px; }
+.vid-box, .ea-photo { --f: 34px; }   /* 16 Dec: the home page group photo fades the same way; its dark tint (::after) fades with it */
 .vid-box .yt { border: 0; }
 .vid-box button.yt { border-radius: 0; background: none; }
-.vid-box button.yt img {
+.vid-box button.yt img, .ea-photo picture, .ea-photo::after {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
@@ -2426,7 +2426,9 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .vid-box button.yt:hover img { transform: none; }
 .vid-box button.yt .play { border-color: #111; }
 .vid-box button.yt .play::after { border-left-color: #111; }
-@media (max-width: 640px) { .vid-box { --f: 16px; } }
+@media (max-width: 640px) { .vid-box, .ea-photo { --f: 16px; } }
+.ea-photo { border: 0; border-radius: 0; background: none; }
+.ea-photo .ea-credit { right: calc(var(--f) + 8px); bottom: calc(var(--f) + 4px); }
 @media (min-width: 311px) and (max-width: 359px) { .page-hero h1.whatis-h { font-size: 38px; } }   /* so "Effective Altruism" fits on one line */
 /* 16 Dec: stacked layout (phones, small tablets): the heading is plain text, so the italic "is" stays in its sentence
    (as a flex box it became its own column), and "Three questions" and its buttons are centred */
