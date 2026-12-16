@@ -9,6 +9,7 @@ user asks; otherwise work on a branch and show them first.
 | --- | --- |
 | `*.html` (root) | **Built output. Never edit by hand** — run `python3 build.py`. Committed because Pages serves the repo as-is. |
 | `build.py` | Builds every page. `--check` fails if any page is out of date with `src/`. Holds the redirects for renamed pages. |
+| `sitemap.xml`, `robots.txt` | For search engines. The sitemap is built by `build.py` (`UNLISTED` and the draft event pages are left out: empty it / set `LIST_EVENTS` once they are linked); `robots.txt` is by hand. Every page has a canonical link to eaunsw.com, and the home page carries the club's details as JSON-LD (`SCHEMA` in `src/page.py`). |
 | `src/layout.html` | `<head>`, navbar and footer shared by every page (`{{placeholders}}` filled by `src/page.py`). Asset `?v=` cache versions live here. |
 | `src/join.html` | The yellow "Come say hi" band at the bottom of every page except home (home has its own, in its body). |
 | `src/page.py` | `render(meta, body)`; the metadata keys are documented at the top. Also the font sets (`FONTS`) and navbar items (`NAV`). |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build every HTML page of eaunsw.com. The *.html files in the repo root are OUTPUT: never edit them by hand.
+"""Build every HTML page of eaunsw.com, and sitemap.xml. The *.html files in the repo root are OUTPUT: never edit them by hand.
 
   python3 build.py           write all pages
   python3 build.py --check   exit 1 (and list files) if any page is out of date with src/
@@ -44,6 +44,17 @@ def redirect(to, title):
 '''
 
 
+# Pages left out of sitemap.xml: built, but not linked from the site yet
+UNLISTED = {'fellowship-signup.html', 'subcommittee.html'}
+LIST_EVENTS = False   # the event-*.html pages: switch on once the program is final and the event cards are links
+
+
+def sitemap(out):
+    names = sorted((n for n in out if n not in REDIRECTS and n not in UNLISTED and (LIST_EVENTS or not n.startswith('event-'))), key=lambda n: (n != 'index.html', n.startswith('event-'), n))
+    urls = ''.join(f'  <url><loc>https://eaunsw.com/{"" if n == "index.html" else n[:-5]}</loc></url>\n' for n in names)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+
+
 def build():
     out = {}
     srcs = {os.path.basename(p): page.read_page(p) for p in sorted(glob.glob(os.path.join(ROOT, 'src/pages/*.html')))}
@@ -61,6 +72,7 @@ def build():
         out[name] = head + '<main' + hyphen.soften(main_) + '</main>' + foot
     for name, (to, title) in REDIRECTS.items():
         out[name] = redirect(to, title)
+    out['sitemap.xml'] = sitemap(out)
     return out
 
 

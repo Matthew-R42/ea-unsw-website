@@ -17,7 +17,7 @@ meta keys (all strings; values are inserted as-is, so write them already HTML-es
   still_footer "yes": the "Come say hi" band and footer don't rise up as they scroll in (Code of Conduct page, user 14 Dec 2026)
   pre_main     optional text between </header> and <main> (image-credit comments); default is a blank line
 """
-import os, re
+import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAYOUT = open(os.path.join(HERE, 'layout.html'), encoding='utf-8').read()
@@ -39,6 +39,21 @@ LEGAL = {
 }
 
 
+# Home page only: who we are, for search engines (schema.org). Invisible to visitors.
+SCHEMA = '<script type="application/ld+json">' + json.dumps({
+    '@context': 'https://schema.org',
+    '@graph': [
+        {'@type': 'WebSite', '@id': 'https://eaunsw.com/#website', 'url': 'https://eaunsw.com/', 'name': 'Effective Altruism UNSW',
+         'alternateName': ['EA UNSW', 'eaunsw.com'], 'inLanguage': 'en-AU', 'publisher': {'@id': 'https://eaunsw.com/#club'}},
+        {'@type': 'Organization', '@id': 'https://eaunsw.com/#club', 'url': 'https://eaunsw.com/', 'name': 'Effective Altruism UNSW',
+         'alternateName': 'EA UNSW', 'description': 'A UNSW community dedicated to helping others as effectively as possible.',
+         'logo': 'https://eaunsw.com/assets/favicon.svg', 'email': 'info@eaunsw.com',
+         'sameAs': ['https://www.instagram.com/effectivealtruism_unsw', 'https://www.facebook.com/eaunsw',
+                    'https://linktr.ee/effectivealtruism_unsw', 'https://discord.gg/EmkWTpc3vR']},
+    ],
+}, ensure_ascii=False) + '</script>\n'
+
+
 def nav(current):
     return ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
 
@@ -50,6 +65,7 @@ def render(meta, body):
         'description': m['description'],
         'og_title': m.get('og_title', m['title']),
         'url': m['url'],
+        'schema': SCHEMA if m['url'] == '' else '',
         'fonts': FONTS[m.get('fonts', 'base')],
         'body_attr': f' class="{m["body_class"]}"' if m.get('body_class') else '',
         'nav': nav(m.get('nav', '')),
