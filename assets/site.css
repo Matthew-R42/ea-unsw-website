@@ -2453,7 +2453,7 @@ html { -webkit-hyphens: none; hyphens: none; }
   .intro-copy > p:not(.ev-note), .charity-col p:not(.price), .choose-text, .pr-lead, .pr-grid p, #prioritise .itn-say,
   .area p:not(.area-tag), .areas-after, .more-card p,
   .fs-prose p, .wrap.fs-prose p.fs-credit, .fs-part-p, .fs-ap4 p, .fs-keep-grid p,
-  .role-intro p, .aim-item p, .subcomm-inner > p, .coc p, .coc li { text-align: justify; text-wrap: wrap; -webkit-hyphens: manual; hyphens: manual; }
+  .role-intro p, .aim-item p, .subcomm-inner > p, .coc p { text-align: justify; text-wrap: wrap; -webkit-hyphens: manual; hyphens: manual; }
   .area-body { padding-inline: 18px; }
   .area h3 { font-size: clamp(16px, (100vw - 68px) * .059, 22px); }   /* 68px = page + card padding: "Millions die every year..." takes two lines from 340px up */
   .fs-ap-coc { text-wrap: balance; }
