@@ -15,6 +15,7 @@ meta keys (all strings; values are inserted as-is, so write them already HTML-es
   join         "no" to leave out the shared "Come say hi" band (home has its own in its body)
   legal        "short" for the footer line without the Code of Conduct link (unused since 14 Dec 2026)
   still_footer "yes": the "Come say hi" band and footer don't rise up as they scroll in (Code of Conduct page, user 14 Dec 2026)
+  not_found    "yes" (404.html only): hidden from search engines, and every link starts with / because it is shown at any address
   pre_main     optional text between </header> and <main> (image-credit comments); default is a blank line
 """
 import json, os, re
@@ -79,6 +80,10 @@ def render(meta, body):
     out = re.sub(r'\{\{(\w+)\}\}', lambda x: vals[x.group(1)], LAYOUT)
     if m.get('still_footer') == 'yes':
         out = out.replace('<div class="wrap foot-row" data-reveal>', '<div class="wrap foot-row">')
+    if m.get('not_found') == 'yes':
+        out = re.sub(r'<link rel="canonical"[^>]*>\n<', '<meta name="robots" content="noindex">\n<', out)
+        out = re.sub(r'<meta property="og:url"[^>]*>\n', '', out)
+        out = re.sub(r' (href|src)="(?!https?:|mailto:|tel:|data:|[#/])([^"]*)"', lambda x: f' {x[1]}="/{"" if x[2] == "index.html" else x[2]}"', out)
     return out
 
 

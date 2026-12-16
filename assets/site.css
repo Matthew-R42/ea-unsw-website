@@ -2468,3 +2468,11 @@ html { -webkit-hyphens: none; hyphens: none; }
   .more-card .more-pic { width: min(274px, 100%); margin-inline: auto; }   /* same size and crop as on desktop */
   .more-card .more-pic img { height: 176px; object-position: left center; }
 }
+/* 16 Dec: "page not found" page: its only section sits right above the yellow band, so it keeps the night background
+   (that spot is normally tinted yellow) and its wave is the band's yellow */
+main > section.nf-hero:has(+ section.join), :root[data-theme="dark"] main > section.nf-hero:has(+ section.join) { background-color: var(--night); }
+.nf-hero .edge, .nf-hero .edge path { fill: var(--sun); }
+:root[data-theme="dark"] .nf-hero .edge, :root[data-theme="dark"] .nf-hero .edge path { fill: #c9a619; }
+.nf-hero .wrap { grid-template-columns: minmax(0, 1fr); }
+.page-hero.nf-hero h1 { max-width: 15em; font-size: clamp(36px, 5.2vw, 68px); line-height: 1.08; }
+.nf-hero .actions { margin-top: 28px; }

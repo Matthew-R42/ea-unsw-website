@@ -44,8 +44,8 @@ def redirect(to, title):
 '''
 
 
-# Pages left out of sitemap.xml: built, but not linked from the site yet
-UNLISTED = {'fellowship-signup.html', 'subcommittee.html'}
+# Pages left out of sitemap.xml: the "page not found" page, and pages not linked from the site yet
+UNLISTED = {'404.html', 'fellowship-signup.html', 'subcommittee.html'}
 LIST_EVENTS = False   # the event-*.html pages: switch on once the program is final and the event cards are links
 
 

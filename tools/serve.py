@@ -34,8 +34,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             f.write(self.rfile.read(int(self.headers['Content-Length'])))
         self._send(b'ok', 'text/plain')
 
-    def _send(self, body, ctype):
-        self.send_response(200)
+    def send_error(self, code, message=None, explain=None):
+        # like Cloudflare Pages: an address that doesn't exist gets 404.html
+        if code == 404 and os.path.exists(os.path.join(ROOT, '404.html')):
+            with open(os.path.join(ROOT, '404.html'), 'rb') as f:
+                return self._send(f.read(), 'text/html; charset=utf-8', 404)
+        super().send_error(code, message, explain)
+
+    def _send(self, body, ctype, code=200):
+        self.send_response(code)
         self.send_header('Content-Type', ctype)
         self.end_headers()
         self.wfile.write(body)
