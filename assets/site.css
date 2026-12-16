@@ -2417,7 +2417,7 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .vid-box, .ea-photo { --f: 34px; }   /* 16 Dec: the home page group photo fades the same way; its dark tint (::after) fades with it */
 .vid-box .yt { border: 0; }
 .vid-box button.yt { border-radius: 0; background: none; }
-.vid-box button.yt img, .ea-photo picture, .ea-photo::after, .intro-photo img {
+.vid-box button.yt img, .ea-photo picture, .ea-photo::after {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
@@ -2428,8 +2428,10 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .vid-box button.yt .play::after { border-left-color: #111; }
 @media (max-width: 640px) { .vid-box, .ea-photo { --f: 16px; } }
 .ea-photo { border: 0; border-radius: 0; background: none; }
-.intro-photo { --f: 3px; }   /* stall photo: only a hint of the same fade */
-.intro-photo img { border: 0; border-radius: 0; box-shadow: none; }
+/* stall photo: fades over 8px and keeps its rounded corners (a blurred rounded rectangle as the mask, drawn at the photo's desktop / phone width) */
+.intro-photo { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 490 416.5' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Crect x='4' y='4' width='482' height='408.5' rx='15' filter='url(%23f)'/%3E%3C/svg%3E"); }
+@media (max-width: 640px) { .intro-photo { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358 304.3' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Crect x='4' y='4' width='350' height='296.3' rx='15' filter='url(%23f)'/%3E%3C/svg%3E"); } }
+.intro-photo img { -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }
 .ea-photo .ea-credit { right: calc(var(--f) + 8px); bottom: calc(var(--f) + 4px); }
 @media (min-width: 311px) and (max-width: 359px) { .page-hero h1.whatis-h { font-size: 38px; } }   /* so "Effective Altruism" fits on one line */
 /* 16 Dec: stacked layout (phones, small tablets): the heading is plain text, so the italic "is" stays in its sentence
@@ -2439,13 +2441,13 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
   #prioritise .lens-sub, #prioritise .toggle-row { align-self: center; }
   #prioritise .toggles { justify-content: center; }
 }
-/* 16 Dec: phones: "Come say hi" and "Everyone is welcome" on the left, the spinning badge from desktop on the right */
+/* 16 Dec: phones: "Come say hi" on the left with "Everyone is welcome" centred under it, the spinning badge from desktop on the right */
 @media (max-width: 640px) {
-  .join-inner { display: grid; grid-template-columns: minmax(0, 1fr) 108px; column-gap: 12px; align-items: center; }
+  .join-inner { display: grid; grid-template-columns: max-content minmax(108px, 1fr); column-gap: 12px; align-items: center; }
   .join .join-title { display: contents; }
-  .join h2 { grid-area: 1 / 1; align-self: end; text-align: left; white-space: nowrap; font-size: min((100vw - 152px) * .172, 48px); }
-  .join .join-inner > p { grid-area: 2 / 1; align-self: start; margin: 8px 0 0; text-align: left; white-space: nowrap; font-size: min(5vw, 19px); }
-  .join .join-title .badge { display: block; grid-area: 1 / 2 / 3 / 3; position: static; width: 108px; height: 108px; }
+  .join h2 { grid-area: 1 / 1; align-self: end; text-align: center; white-space: nowrap; font-size: min((100vw - 152px) * .172, 48px); }
+  .join .join-inner > p { grid-area: 2 / 1; align-self: start; margin: 8px 0 0; text-align: center; white-space: nowrap; font-size: min(5vw, 19px); }
+  .join .join-title .badge { display: block; grid-area: 1 / 2 / 3 / 3; justify-self: end; position: static; width: 108px; height: 108px; }
   .join-inner .say-hi { grid-column: 1 / -1; margin-top: 24px; }
 }
 /* 16 Dec: the pages carry invisible soft hyphens (src/hyphen.py); only the justified phone text below uses them */
