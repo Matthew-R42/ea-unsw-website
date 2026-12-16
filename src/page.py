@@ -34,7 +34,7 @@ FONTS = {
 }
 
 LEGAL = {
-    'full': '<div class="foot-legal"><p>&copy; 2026 Effective Altruism UNSW. All rights reserved. See our <a href="code-of-conduct.html">Code of Conduct</a>.</p><p>Proudly part of the global <a href="https://www.effectivealtruism.org/">Effective Altruism</a> movement.</p></div>',
+    'full': '<div class="foot-legal"><p>&copy; 2026 Effective Altruism UNSW. All rights reserved.<span class="foot-coc"> See our <a href="code-of-conduct.html">Code of Conduct</a>.</span></p><p>Proudly part of the global <a href="https://www.effectivealtruism.org/">Effective Altruism</a> movement.</p></div>',
     'short': '<div class="foot-legal"><p>&copy; 2026 Effective Altruism UNSW. All rights reserved.</p><p>Proudly part of the global <a href="https://www.effectivealtruism.org/">Effective Altruism</a> movement.</p></div>',
 }
 

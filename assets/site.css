@@ -2444,5 +2444,6 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
   a[href^="mailto:"], a[href^="tel:"] { -webkit-hyphens: none; hyphens: none; }   /* never a stray hyphen in an address or number */
   .area-body { padding-inline: 18px; }
   .area h3 { font-size: clamp(16px, (100vw - 68px) * .059, 22px); }   /* 68px = page + card padding: "Millions die every year..." takes two lines from 340px up */
+  .foot-coc { display: none; }   /* footer: no "See our Code of Conduct" on phones */
   .more-card p br { display: none; }   /* one paragraph, not two lines */
 }
