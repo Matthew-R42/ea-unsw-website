@@ -316,7 +316,7 @@
     start();
   })();
 
-  /* Three lenses: big, overlooked, solvable */
+  /* Three lenses: big, solvable, overlooked */
   (function () {
     var fig = $('#lens-figure');
     if (!fig) return;

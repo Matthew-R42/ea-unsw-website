@@ -2213,7 +2213,7 @@ a.lens-ex:hover, a.lens-ex:focus-visible { transform: translateY(-3px); box-shad
 a.lens-ex .lens-body b { grid-area: name; display: block; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #222; font: 800 clamp(24px, 2.6vw, 32px)/1.15 var(--display); letter-spacing: -0.02em; color: #151515; }
 .lens-art { grid-area: art; align-self: start; display: grid; place-items: center; width: 92px; height: 92px; padding: 10px; background: #fff; border: 1px solid #222; }
 .lens-art-img { width: 100%; height: 100%; object-fit: contain; }
-a.lens-ex[data-key="110"] .lens-art-img { transform: scale(1.33); }   /* the elephants are drawn small */
+a.lens-ex[data-key="101"] .lens-art-img { transform: scale(1.33); }   /* the elephants are drawn small */
 a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--serif); color: #2a2a2a; }
 @media (max-width: 760px) {
   a.lens-ex { grid-template-columns: 64px minmax(0, 1fr); padding: 16px 18px; }
@@ -2428,3 +2428,20 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .vid-box button.yt .play::after { border-left-color: #111; }
 @media (max-width: 640px) { .vid-box { --f: 16px; } }
 @media (min-width: 311px) and (max-width: 359px) { .page-hero h1.whatis-h { font-size: 38px; } }   /* so "Effective Altruism" fits on one line */
+/* 16 Dec: stacked layout (phones, small tablets): the heading is plain text, so the italic "is" stays in its sentence
+   (as a flex box it became its own column), and "Three questions" and its buttons are centred */
+@media (max-width: 980px) {
+  #principles .upcoming-head h2 { display: block; }
+  #prioritise .lens-sub, #prioritise .toggle-row { align-self: center; }
+  #prioritise .toggles { justify-content: center; }
+}
+/* 16 Dec: phones: body text is justified on What is EA, the Intro Program, About us, the Code of Conduct and the home intro */
+@media (max-width: 640px) {
+  .intro-copy > p:not(.ev-note), .charity-col p:not(.price), .choose-text, .pr-grid p, #prioritise .itn-say,
+  .area p:not(.area-tag), .areas-after,
+  .fs-prose p, .wrap.fs-prose p.fs-credit, .fs-part-p, .fs-ap4 p, .fs-ap-coc, .fs-keep-grid p,
+  .role-intro p, .aim-item p, .subcomm-inner > p, .coc p, .coc li { text-align: justify; text-wrap: wrap; }
+  .area-body { padding-inline: 18px; }
+  .area h3 { font-size: clamp(16px, (100vw - 68px) * .059, 22px); }   /* 68px = page + card padding: "Millions die every year..." takes two lines from 340px up */
+  .more-card p br { display: none; }   /* one paragraph, not two lines */
+}
