@@ -2463,5 +2463,6 @@ html { -webkit-hyphens: none; hyphens: none; }
   .coc h1 { font-size: min((100vw - 32px) * .08, 40px); }   /* "Effective Altruism UNSW" on one line, "Code of Conduct" on the next */
   .coc-l1 { display: block; white-space: nowrap; }
   .foot-coc { display: none; }   /* footer: no "See our Code of Conduct" on phones */
-  .more-card p br { display: none; }   /* one paragraph, not two lines */
+  .more-card .more-pic { width: min(274px, 100%); margin-inline: auto; }   /* same size and crop as on desktop */
+  .more-card .more-pic img { height: 176px; object-position: left center; }
 }
