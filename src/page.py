@@ -40,7 +40,8 @@ LEGAL = {
 
 
 # Home page only: who we are, for search engines (schema.org). Invisible to visitors.
-SCHEMA = '<script type="application/ld+json">' + json.dumps({
+# The first line proves to Google Search Console that the club owns the site: keep it, or the access is lost.
+SCHEMA = '<meta name="google-site-verification" content="Uhn2obQYwwN0Kk0DOmdrUAMDJzi4tylVCmcdA1XcwIs">\n<script type="application/ld+json">' + json.dumps({
     '@context': 'https://schema.org',
     '@graph': [
         {'@type': 'WebSite', '@id': 'https://eaunsw.com/#website', 'url': 'https://eaunsw.com/', 'name': 'Effective Altruism UNSW',
