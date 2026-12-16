@@ -2439,11 +2439,13 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 @media (max-width: 640px) {
   .intro-copy > p:not(.ev-note), .charity-col p:not(.price), .choose-text, .pr-lead, .pr-grid p, #prioritise .itn-say,
   .area p:not(.area-tag), .areas-after, .more-card p,
-  .fs-prose p, .wrap.fs-prose p.fs-credit, .fs-part-p, .fs-ap4 p, .fs-ap-coc, .fs-keep-grid p,
+  .fs-prose p, .wrap.fs-prose p.fs-credit, .fs-part-p, .fs-ap4 p, .fs-keep-grid p,
   .role-intro p, .aim-item p, .subcomm-inner > p, .coc p, .coc li { text-align: justify; text-wrap: wrap; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
   a[href^="mailto:"], a[href^="tel:"] { -webkit-hyphens: none; hyphens: none; }   /* never a stray hyphen in an address or number */
   .area-body { padding-inline: 18px; }
   .area h3 { font-size: clamp(16px, (100vw - 68px) * .059, 22px); }   /* 68px = page + card padding: "Millions die every year..." takes two lines from 340px up */
+  .fs-ap-coc { text-wrap: balance; }
+  .coc-own { display: block; }   /* "Code of Conduct." on its own line, centred */
   .foot-coc { display: none; }   /* footer: no "See our Code of Conduct" on phones */
   .more-card p br { display: none; }   /* one paragraph, not two lines */
 }
