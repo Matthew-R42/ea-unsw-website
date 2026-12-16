@@ -17,7 +17,7 @@ import glob, os, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
-import page, events, fellowship  # noqa: E402
+import page, events, fellowship, hyphen  # noqa: E402
 
 # old page -> (new page, its title)
 REDIRECTS = {
@@ -28,6 +28,9 @@ REDIRECTS = {
 # go live later. 9 Dec 2026: the user pushed everything except the new fellowship overview page; to release
 # it, empty this set and run build.py.
 HOLD = set()
+
+# Pages whose body text is justified on phones: long words get invisible soft hyphens (src/hyphen.py)
+HYPHENATE = {'index.html', 'what-is-ea.html', 'fellowship.html', 'team.html', 'code-of-conduct.html'}
 
 
 def redirect(to, title):
@@ -52,6 +55,10 @@ def build():
     for name, (meta, body) in {**events.event_pages(), **fellowship.pages()}.items():
         assert name not in out, name
         out[name] = page.render(meta, body)
+    for name in HYPHENATE:
+        head, rest = out[name].split('<main', 1)
+        main_, foot = rest.split('</main>', 1)
+        out[name] = head + '<main' + hyphen.soften(main_) + '</main>' + foot
     for name, (to, title) in REDIRECTS.items():
         out[name] = redirect(to, title)
     return out

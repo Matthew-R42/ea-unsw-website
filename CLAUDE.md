@@ -13,6 +13,7 @@ user asks; otherwise work on a branch and show them first.
 | `src/join.html` | The yellow "Come say hi" band at the bottom of every page except home (home has its own, in its body). |
 | `src/page.py` | `render(meta, body)`; the metadata keys are documented at the top. Also the font sets (`FONTS`) and navbar items (`NAV`). |
 | `src/pages/*.html` | Hand-written pages: a `<!--meta ... -->` block, then the `<main>` content. index, what-is-ea, events, team, subcommittee, fellowship-signup, code-of-conduct. |
+| `src/hyphen.py` | Adds soft hyphens (`&shy;`) to body text of the pages in `build.py` `HYPHENATE`, so justified phone text can break long words in every browser. Never type `&shy;` by hand. Patterns: `src/hyph-en-gb.tex` (MIT). |
 | `src/events.py` | Term 1 2027 events table (`WEEKS`) and event-page copy (`COPY`). Builds the events timeline + week strip (`<!--build:strip-->`, `<!--build:weeks-->` in `src/pages/events.html`), the home carousel (`<!--build:home-events-->` in `src/pages/index.html`) and every `event-*.html`. |
 | `src/syllabus.py` | EA Intro Program content: 7 sessions, dates, time. Asserts the user's rules (≤4 compulsory links, ≤8 links, ≤60 min compulsory, 1–2 videos a week). |
 | `src/fellowship.py` | Builds `fellowship.html` and `fellowship-session-N.html` from the syllabus. Fellowship boxes on the events page/home come from the syllabus too (by `week`). `build.py` HOLD keeps `fellowship.html` at its committed (live, older) version until released: empty HOLD and rebuild. |

@@ -2435,13 +2435,23 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
   #prioritise .lens-sub, #prioritise .toggle-row { align-self: center; }
   #prioritise .toggles { justify-content: center; }
 }
+/* 16 Dec: phones: "Come say hi" and "Everyone is welcome" on the left, the spinning badge from desktop on the right */
+@media (max-width: 640px) {
+  .join-inner { display: grid; grid-template-columns: minmax(0, 1fr) 108px; column-gap: 12px; align-items: center; }
+  .join .join-title { display: contents; }
+  .join h2 { grid-area: 1 / 1; align-self: end; text-align: left; white-space: nowrap; font-size: min((100vw - 152px) * .172, 48px); }
+  .join .join-inner > p { grid-area: 2 / 1; align-self: start; margin: 8px 0 0; text-align: left; white-space: nowrap; font-size: min(5vw, 19px); }
+  .join .join-title .badge { display: block; grid-area: 1 / 2 / 3 / 3; position: static; width: 108px; height: 108px; }
+  .join-inner .say-hi { grid-column: 1 / -1; margin-top: 24px; }
+}
+/* 16 Dec: the pages carry invisible soft hyphens (src/hyphen.py); only the justified phone text below uses them */
+html { -webkit-hyphens: none; hyphens: none; }
 /* 16 Dec: phones: body text is justified on What is EA, the Intro Program, About us, the Code of Conduct and the home intro */
 @media (max-width: 640px) {
   .intro-copy > p:not(.ev-note), .charity-col p:not(.price), .choose-text, .pr-lead, .pr-grid p, #prioritise .itn-say,
   .area p:not(.area-tag), .areas-after, .more-card p,
   .fs-prose p, .wrap.fs-prose p.fs-credit, .fs-part-p, .fs-ap4 p, .fs-keep-grid p,
-  .role-intro p, .aim-item p, .subcomm-inner > p, .coc p, .coc li { text-align: justify; text-wrap: wrap; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
-  a[href^="mailto:"], a[href^="tel:"] { -webkit-hyphens: none; hyphens: none; }   /* never a stray hyphen in an address or number */
+  .role-intro p, .aim-item p, .subcomm-inner > p, .coc p, .coc li { text-align: justify; text-wrap: wrap; -webkit-hyphens: manual; hyphens: manual; }
   .area-body { padding-inline: 18px; }
   .area h3 { font-size: clamp(16px, (100vw - 68px) * .059, 22px); }   /* 68px = page + card padding: "Millions die every year..." takes two lines from 340px up */
   .fs-ap-coc { text-wrap: balance; }
