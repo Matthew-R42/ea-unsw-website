@@ -2468,11 +2468,13 @@ html { -webkit-hyphens: none; hyphens: none; }
   .more-card .more-pic { width: min(274px, 100%); margin-inline: auto; }   /* same size and crop as on desktop */
   .more-card .more-pic img { height: 176px; object-position: left center; }
 }
-/* 16 Dec: "page not found" page: its only section sits right above the yellow band, so it keeps the night background
-   (that spot is normally tinted yellow) and its wave is the band's yellow */
-main > section.nf-hero:has(+ section.join), :root[data-theme="dark"] main > section.nf-hero:has(+ section.join) { background-color: var(--night); }
-.nf-hero .edge, .nf-hero .edge path { fill: var(--sun); }
-:root[data-theme="dark"] .nf-hero .edge, :root[data-theme="dark"] .nf-hero .edge path { fill: #c9a619; }
-.nf-hero .wrap { grid-template-columns: minmax(0, 1fr); }
+/* 16 Dec: "page not found" page: fills the screen at any size or zoom, like the old "Coming soon" pages
+   (header, message, slim footer; the message takes whatever height is left). The wave runs into the yellow footer. */
+body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.nf main { flex: 1 0 auto; display: flex; }
+.nf-hero { flex: 1; display: flex; align-items: center; }
+.nf-hero .wrap { width: 100%; grid-template-columns: minmax(0, 1fr); padding-block: 24px 60px; }
 .page-hero.nf-hero h1 { max-width: 15em; font-size: clamp(36px, 5.2vw, 68px); line-height: 1.08; }
-.nf-hero .actions { margin-top: 28px; }
+.nf-hero .lede a { color: var(--sun); font-weight: 600; text-underline-offset: 4px; }
+.nf-hero .edge path { fill: var(--sun); }
+:root[data-theme="dark"] .nf-hero .edge path { fill: #c9a619; }
