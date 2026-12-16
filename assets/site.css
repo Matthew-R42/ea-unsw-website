@@ -2458,6 +2458,8 @@ html { -webkit-hyphens: none; hyphens: none; }
   .area h3 { font-size: clamp(16px, (100vw - 68px) * .059, 22px); }   /* 68px = page + card padding: "Millions die every year..." takes two lines from 340px up */
   .fs-ap-coc { text-wrap: balance; }
   .coc-own { display: block; }   /* "Code of Conduct." on its own line, centred */
+  .coc h1 { font-size: min((100vw - 32px) * .08, 40px); }   /* "Effective Altruism UNSW" on one line, "Code of Conduct" on the next */
+  .coc-l1 { display: block; white-space: nowrap; }
   .foot-coc { display: none; }   /* footer: no "See our Code of Conduct" on phones */
   .more-card p br { display: none; }   /* one paragraph, not two lines */
 }
