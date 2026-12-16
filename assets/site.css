@@ -2417,7 +2417,7 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .vid-box, .ea-photo { --f: 34px; }   /* 16 Dec: the home page group photo fades the same way; its dark tint (::after) fades with it */
 .vid-box .yt { border: 0; }
 .vid-box button.yt { border-radius: 0; background: none; }
-.vid-box button.yt img, .ea-photo picture, .ea-photo::after {
+.vid-box button.yt img, .ea-photo picture, .ea-photo::after, .intro-photo img {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
@@ -2428,6 +2428,8 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .vid-box button.yt .play::after { border-left-color: #111; }
 @media (max-width: 640px) { .vid-box, .ea-photo { --f: 16px; } }
 .ea-photo { border: 0; border-radius: 0; background: none; }
+.intro-photo { --f: 3px; }   /* stall photo: only a hint of the same fade */
+.intro-photo img { border: 0; border-radius: 0; box-shadow: none; }
 .ea-photo .ea-credit { right: calc(var(--f) + 8px); bottom: calc(var(--f) + 4px); }
 @media (min-width: 311px) and (max-width: 359px) { .page-hero h1.whatis-h { font-size: 38px; } }   /* so "Effective Altruism" fits on one line */
 /* 16 Dec: stacked layout (phones, small tablets): the heading is plain text, so the italic "is" stays in its sentence
