@@ -1,3 +1,5 @@
+# NOTE (16 Dec 2026): sun-body.webp and sun-rays.webp were redrawn afterwards from the output of this script (site yellow, navy
+# bulb enlarged and centred, rounder disc, even rays). Running it again would bring back the old lemon and cyan sun.
 # Splits the hand-drawn sun (vault EA_sun-transparent.webp) into assets/wie/sun-body.webp + sun-rays.webp.
 # Needs Pillow + numpy. Run from a scratch folder, then copy the two WebPs into assets/wie/ and bump their ?v=.
 # Usage: python3 sun_layers.py EA_sun-transparent.webp 1.25 12 235 1
