@@ -234,14 +234,18 @@ def week_start(label):
     return '2027-%02d-%02d' % (MONTHS[mon], int(words[0]))
 
 
+# the pen circle round the week you are on (one per week, shown by .is-now)
+LOOP = '<svg class="loop" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M62 5C30 1 6 12 5 31C4 50 30 57 55 55C82 53 97 42 95 27C93 12 70 3 38 8"/></svg>'
+
+
 def strip():
     lis = []
     for wid, label, dates, events in WEEKS:
         n = len(week_items(wid, events)) if events is not None else 0
         aria = 'No events' if not n else f'{n} event{"s" if n > 1 else ""}'
-        link = '<span class="wk-l">O-Week</span><span class="wk-s">OW</span>' if wid == 'ow' else 'W' + wid[1:]
-        lis.append(f'<li{" class=\"on\"" if n else ""} data-wk="{wid}"><span class="dots" role="img" aria-label="{aria}">'
-                   + '<span class="dot"></span>' * n + f'</span><a href="#{wid}">{link}</a></li>')
+        name = 'O-Week' if wid == 'ow' else 'Week ' + wid[1:]
+        text = '<span class="wk-l">O-Week</span><span class="wk-s">OW</span>' if wid == 'ow' else wid[1:]
+        lis.append(f'<li data-wk="{wid}"><a href="#{wid}" aria-label="{name}, {aria[0].lower() + aria[1:]}">{text}</a>{LOOP}</li>')
     return '<ol class="strip" aria-label="Term 1 2027, week by week">' + ''.join(lis) + '</ol>'
 
 
@@ -258,7 +262,7 @@ def timeline():
             continue
         boxes = '\n            '.join(box(x, x['when'], when_cls=' pg-when') for x in week_items(wid, events))
         secs.append(f'''      <section class="wk pg-wk" id="{wid}" data-reveal>
-        <header class="pg-head"><h2>{label}</h2><span>{dates}</span></header>
+        <header class="pg-head"><h2>{label}</h2></header>
         <div class="pg-body">
           <div class="ev-car" aria-roledescription="carousel" aria-label="Events this week"><div class="ev-car-track" tabindex="0">{boxes}
           </div>{CAR_NAV}</div>
@@ -284,7 +288,6 @@ def home_carousel():
 def _hero(back_href, back_text, label, title, hook=None):
     lede = f'\n      <p class="lede rise" style="--i:2">{hook}</p>' if hook else ''
     return f'''<section class="page-hero band-night grid-paper on-dark evp-hero">
-  <canvas class="dots" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <a class="evp-back rise" href="{back_href}"><span aria-hidden="true">&larr;</span> {back_text}</a>
@@ -292,7 +295,6 @@ def _hero(back_href, back_text, label, title, hook=None):
       <h1 class="rise" style="--i:1">{E(title)}</h1>{lede}
     </div>
   </div>
-  {EDGE}
 </section>
 '''
 
@@ -312,7 +314,7 @@ def _event_page(x, wid, label, dates, prev, nxt):
         pn += f'<a class="evp-step-link prev" href="{prev["href"]}"><span class="hand">Before this</span><b><span aria-hidden="true">&larr;</span> {E(prev["name"])}</b></a>'
     if nxt:
         pn += f'<a class="evp-step-link next" href="{nxt["href"]}"><span class="hand">Next up</span><b>{E(nxt["name"])} <span aria-hidden="true">&rarr;</span></b></a>'
-    body = f'''<section class="band evp">
+    body = f'''<section class="band tb evp">
   <div class="wrap evp-grid">
     <figure class="evp-poster" data-reveal><img src="assets/events/a4/{x["img"]}.webp" width="840" height="1188" alt="{E(x["alt"])}"></figure>
     <div class="evp-main">
@@ -342,8 +344,30 @@ def event_pages():
     return out
 
 
+# 17 Dec: the poster board at the top of the events page. Each poster: (poster, centre x %, top in vw, width in vw, tilt).
+# Three rows; the middle one is at the two sides of the title. Phones show only the posters marked 1 (a 3 x 3 grid).
+BOARD = [
+    [('t4-how-will-we-die', 6, 1.5, 10.9, -3, 1), ('e6-shrimp-social', 17.1, .9, 10.6, 2), ('t1-ballpark', 28, 1.7, 11, -1.5), ('t3-what-5-dollars-buys', 39.2, 1, 10.7, 2.5),
+     ('e2-welcome-night', 50.2, 1.4, 11, -2, 1), ('f1-effectiveness-mindset', 61.2, .9, 10.6, 1.5), ('t6-moral-dilemmas-in-real-life', 72.2, 1.6, 10.9, -1), ('i1-inkweek', 83.2, 1, 10.7, 2.5), ('t8-change-my-mind', 94.1, 1.7, 10.8, -2.5, 1)],
+    [('e8-intro-fellowship', 5.8, 17.6, 10.8, 2.5, 1), ('f3-radical-empathy', 17, 16.9, 10.8, -2.5), ('f5-long-view', 83.1, 17.1, 10.8, -2), ('f4-whats-the-deal-with-ai', 94.2, 17.8, 10.7, 3, 1)],
+    [('e3-extinction-level-event', 6.1, 33.4, 10.8, -2, 1), ('t5-see-the-difference', 17.2, 32.9, 10.7, 3), ('e7-end-of-term-send-off', 28.1, 31.9, 11, -2.5), ('t2-charity-and-chill', 39.2, 32.6, 10.7, 1),
+     ('e1-o-week', 50.1, 31.8, 11, -1.5, 1), ('f7-putting-it-into-practice', 61.2, 32.5, 10.6, 2.5), ('e5-guest-speaker-night', 72.1, 31.9, 10.9, -2), ('e4-mid-term-night-out', 83, 33.1, 10.8, 1.5), ('t7-creative-writing-session', 94, 33.5, 10.7, -3, 1)],
+]
+
+
+def board():
+    """Decoration with hover only: the posters are not links (user, 17 Dec)."""
+    out = []
+    for r, row in enumerate(BOARD):
+        for i, (img, x, top, w, tilt, *phone) in enumerate(row):
+            name = img.split('-', 1)[1].replace('-', ' ').capitalize()
+            out.append(f'<li class="r{r + 1}{" ph" if phone else ""}" style="--x:{x}%;--y:{top}vw;--w:{w}vw;--r:{tilt}deg;--n:{i * 2 + r}">'
+                       f'<img src="assets/events/a4/{img}.webp" width="840" height="1188" alt="{name}"></li>')
+    return '<ul class="board-posters" aria-label="Posters for this term\u2019s events">' + ''.join(out) + '</ul>'
+
+
 def fill(events_src, index_src):
     """Put the generated parts into the events and home page sources (at their <!--build:...--> markers)."""
-    events_src = events_src.replace('<!--build:strip-->', strip()).replace('<!--build:weeks-->', timeline())
+    events_src = events_src.replace('<!--build:strip-->', strip()).replace('<!--build:weeks-->', timeline()).replace('<!--build:board-->', board())
     index_src = index_src.replace('<!--build:home-events-->', home_carousel())
     return events_src, index_src

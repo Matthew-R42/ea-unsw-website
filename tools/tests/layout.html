@@ -20,10 +20,11 @@ let done=false,k=0; (function hold(){ if(done) return; const i=new Image(); i.sr
   const seen=new Set();
   d.querySelectorAll('main *').forEach(e=>{ const c=cs(e); if((c.display==='block'||c.display==='flow-root')&&!/normal|legacy|stretch/.test(c.justifyItems)&&e.children.length){const k=e.tagName+'.'+e.className; if(!seen.has(k)){seen.add(k); if(w===W[0]||p==='team.html') say('TRAP',k+' '+c.justifyItems);}} });
   if(w<360){const t=d.querySelector('.menu-toggle').getBoundingClientRect(),b=d.querySelector('.brand').getBoundingClientRect(); if(t.top>b.bottom||t.right>d.documentElement.clientWidth||b.right>t.left) say('MENU','header does not fit on one line');}
-  const cards=[...d.querySelectorAll('.person')];
-  cards.forEach(c=>{ const b=c.querySelector('.face').getBoundingClientRect(); if(b.width<110) say('CARD',c.querySelector('h3').textContent+' width '+b.width.toFixed());
-   c.querySelectorAll('.avatar,h3,.role,.study').forEach(e=>{const r=d.createRange(); r.selectNodeContents(e); const x=e.className==='avatar'?e.getBoundingClientRect():r.getBoundingClientRect(); if(x.left<b.left-1||x.right>b.right+1||x.top<b.top-1||x.bottom>b.bottom+1) say('CARD',c.querySelector('h3').textContent+' '+(e.className||'name')+' spills');}); });
-  if(cards.length&&q.has('rows')) L.push(w+': '+cards.map(c=>{const b=c.querySelector('.face').getBoundingClientRect();return [b.left,b.top,b.width,b.height].map(Math.round).join('/')}).join('  '));
+  /* names on the About us photo: all on screen, none touching another */
+  const who=[...d.querySelectorAll('.who')].map(e=>{const l=[...e.children].filter(x=>cs(x).display!=='none').map(x=>{const r=d.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect();}); return {n:e.dataset.full,l};});
+  who.forEach((a,i)=>{ a.l.forEach(r=>{ if(r.left<2||r.right>d.documentElement.clientWidth-2) say('NAME',a.n+' off screen'); });
+   who.slice(i+1).forEach(b=>{ if(a.l.some(r=>b.l.some(t=>r.left<t.right&&t.left<r.right&&r.top<t.bottom&&t.top<r.bottom))) say('NAME',a.n+' touches '+b.n); }); });
+  if(p==='team.html'&&who.length!==5) say('NAME','expected 5 names, found '+who.length);
   f.remove(); o.textContent=n+' checked so far\n'+L.join('\n'); } }
  o.textContent='DONE '+n+' checks, '+L.length+' lines\n'+L.join('\n'); document.title='done'; done=true; })();
 </script>

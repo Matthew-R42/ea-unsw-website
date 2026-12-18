@@ -14,7 +14,7 @@ join: no
   <canvas id="bulb-canvas" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
-      <h1 class="rise" style="margin-top:0">Let's work out how to do the <span class="em">most good<svg class="squiggle" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C60 2 110 18 170 9 C230 1 290 17 396 7"/></svg></span>.</h1>
+      <h1 class="rise" style="margin-top:0"><span class="ln">Let's work out </span><span class="ln">how to do <s class="was" aria-hidden="true"><span class="w">good</span><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path pathLength="100" d="M3 25 C38 20 72 22 104 18 C136 15 168 17 197 11"/></svg></s><span class="dot" aria-hidden="true">.</span></span><span class="ln now"><span class="mg">the most good</span>.</span></h1>
       <p class="lede rise" style="--i:1">We're a community dedicated to helping others as effectively as possible. We value evidence-based reasoning, taking arguments seriously, and most importantly, <span class="kind">kindness</span>.</p>
       <div class="actions rise" style="--i:2">
         <a class="btn btn-sun" href="https://campus.hellorubric.com/?s=15954&amp;mid=23499">Join us on Rubric <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 C3 12 1 8 3 5 C5 2 9 3 10 6 C11 3 15 2 17 5 C19 8 17 12 10 17 Z" fill="#0a2a30"/></svg></a>
@@ -24,10 +24,10 @@ join: no
     </div>
     <div class="hero-art" role="img" aria-label="Hundreds of small dots gathering into the effective altruism lightbulb"></div>
   </div>
-  <svg class="edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 V22 C240 2 480 40 720 24 C960 8 1200 40 1440 16 V48 Z"/></svg>
+  <svg class="edge pen-edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path class="ln" d="M-10 20.9 Q45 21.2 90 23.4 Q135 24.6 180 22.9 Q225 21.9 270 20.5 Q315 21.7 360 17.1 Q405 17.8 450 17.6 Q495 19.0 540 17.6 Q585 16.9 630 20.9 Q675 19.3 720 22.0 Q765 23.2 810 23.8 Q855 25.0 900 20.5 Q945 20.3 990 19.6 Q1035 18.0 1080 17.8 Q1125 16.6 1170 17.4 Q1215 18.0 1260 20.2 Q1305 19.4 1350 23.0 Q1395 24.8 1440 21.9 H1450"/></svg>
 </section>
 
-<section class="band ea-band" aria-labelledby="ea-h">
+<section class="band ea-band tb" aria-labelledby="ea-h">
   <div class="wrap upcoming-head ea-head" data-reveal>
     <h2 id="ea-h">What is Effective Altruism?</h2>
   </div>
@@ -54,11 +54,13 @@ join: no
       <p class="ea-credit">EAGxAustralasia 2026</p>
     </div>
     <p class="together two-line" data-reveal>Put together, Effective Altruism is about using your <span class="hu">head</span> and your <span class="hu">heart</span> at the same time: caring about others, and trying to find out what really helps them.</p>
-    <p style="text-align:center;margin-top:20px" data-reveal><a class="more" href="what-is-ea.html">Learn more <span class="arrow">&rarr;</span></a></p>
+    <div class="sum-row" data-reveal>
+      <a class="more" href="what-is-ea.html">Learn more <span class="arrow">&rarr;</span></a>
+    </div>
   </div>
 </section>
 
-<section class="band band-soft grid-paper intro-band" aria-labelledby="intro-h">
+<section class="band ta intro-band" aria-labelledby="intro-h">
   <div class="wrap intro-grid">
     <div class="intro-copy" data-reveal>
       <h2 id="intro-h">Bringing Effective Altruism to UNSW</h2>
@@ -69,7 +71,7 @@ join: no
   </div>
 </section>
 
-<section class="band band-wash grid-paper" id="can">
+<section class="band tb sheet" id="can">
   <div class="wrap upcoming-head" data-reveal>
     <h2>Upcoming Events</h2>
   </div>
@@ -80,7 +82,7 @@ join: no
   </div>
 </section>
 
-<section class="band band-soft grid-paper">
+<section class="band ta">
   <div class="wrap fellow-cta">
     <h2 class="fellow-title" data-reveal>Our brand new <span class="fellow-grad">EA Intro Program</span> starts 2027 T1!</h2>
     <a class="fellow-poster" href="fellowship.html" data-reveal><img src="assets/events/a4/e8-intro-fellowship.webp" width="840" height="1188" loading="lazy" decoding="async" alt="Poster: The Intro Program. Seven sessions on doing the most good. Free book if you finish. Term 1 2027, Tuesdays 5 to 6:30pm."></a>
@@ -106,11 +108,11 @@ join: no
   </div>
 </section>
 
-<section class="band band-soft grid-paper sp-home" aria-labelledby="sp-home-h">
+<section class="band tb sp-home sep-line" aria-labelledby="sp-home-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="sp-home-h">Supported by</h2>
   </div>
-  <div class="wrap">
+  <div class="sp-rows">
     <!--build:sponsors-->
   </div>
 </section>
@@ -118,7 +120,7 @@ join: no
 <section class="band band-sun grid-paper join">
   <div class="wrap join-inner" data-reveal>
     <div class="join-title">
-      <h2>Come <span class="em">say hi</span>.</h2>
+      <h2>Come say hi.</h2>
       <div class="badge float-slow" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#111111" stroke-width="3"/><defs><path id="ringpath" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><g class="spin-slow"><circle cx="100" cy="100" r="96" fill="none"/><text fill="#111111"><textPath href="#ringpath" startOffset="0" textLength="490.09" lengthAdjust="spacing">Free to join &#9829; No background needed &#9829; All degrees &#9829;&#160;</textPath></text></g><use href="#bulb" x="72.4" y="42" width="54.4" height="80" color="#111111"/><text class="badge-unsw" x="100" y="150" text-anchor="middle">UNSW</text></svg></div>
     </div>
     <p>Everyone is welcome <svg class="inline-heart" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 C3 12 1 8 3 5 C5 2 9 3 10 6 C11 3 15 2 17 5 C19 8 17 12 10 17 Z" fill="#111111"/></svg></p>

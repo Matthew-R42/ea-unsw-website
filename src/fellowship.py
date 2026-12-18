@@ -238,24 +238,20 @@ def fellowship_page():
     meta = dict(title='Intro Program | EA UNSW', description=E(desc), url='fellowship', fonts='italic', nav='fellowship.html',
                 pre_main='\n\n\n<!-- Icons in assets/fellowship/i-*.svg: Twemoji by Twitter, Inc and other contributors, CC BY 4.0 (https://github.com/jdecked/twemoji). Session images: EA UNSW posters. -->\n')
     out = []
-    out.append(f'''<section class="page-hero band-night grid-paper on-dark fs-hero">
-  <canvas class="dots" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div>
-      <h1 class="rise one-line">The Intro Program.</h1>
-      <div class="actions rise" style="--i:1">
-        <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up</button>
-        <a class="btn btn-ghost" href="#syllabus">See the syllabus <span class="arrow" aria-hidden="true">&darr;</span></a>
-      </div>
-      {POP}
-    </div>
-    <div class="page-hero-art hero-poster"><img src="assets/events/a4/e8-intro-fellowship.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: The Intro Program. Seven sessions on doing the most good. Free book if you finish. Term 1 2027, {WEEKS}."></div>
+    # 17 Dec: the seven session covers fanned out like books
+    fan = ''.join(f'<li style="--i:{i - 3};--a:{abs(i - 3)}"><img src="assets/events/a4/{x["poster"]}.webp" width="840" height="1188" alt="{E(x["title"])}"></li>' for i, x in enumerate(SESSIONS))
+    out.append(f'''<section class="ti ti-books">
+  <h1>The Intro Program.</h1>
+  <div class="actions">
+    <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up</button>
+    <a class="ti-link" href="#syllabus">See the syllabus</a>
   </div>
-  {EDGE}
+  {POP}
+  <ul class="fan">{fan}</ul>
 </section>''')
     # 14 Dec page flow (user): what it is and what's expected -> Part 1 and Part 2 (with their sessions) -> approach -> keep exploring
     # 14 Dec: plain paragraphs, no lists or columns (user); all the how-it-works facts are in the prose
-    out.append(f'''<section class="band ea-band fs-about" id="about" aria-labelledby="about-h">
+    out.append(f'''<section class="band ea-band tb fs-about" id="about" aria-labelledby="about-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="about-h">What is the format?</h2>
   </div>
@@ -279,7 +275,7 @@ def fellowship_page():
     <div class="fs-sess-grid" data-reveal>
 {boxes}
     </div>''')
-    out.append(f'''<section class="band fs-syl" id="syllabus" aria-labelledby="syl-h">
+    out.append(f'''<section class="band fs-syl sheet" id="syllabus" aria-labelledby="syl-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="syl-h">The syllabus</h2>
   </div>
@@ -289,7 +285,7 @@ def fellowship_page():
 </section>''')
     # how we hope you'll approach it: four subheadings, each with a short paragraph (14 Dec 2026)
     appr = '\n'.join(f'''      <div><h3>{t}</h3><p>{d}</p></div>''' for c, t, d in APPROACH)
-    out.append(f'''<section class="band band-wash grid-paper fs-approach" id="approach" aria-labelledby="ap-h">
+    out.append(f'''<section class="band tb fs-approach" id="approach" aria-labelledby="ap-h">
   <div class="wrap upcoming-head" data-reveal>
     <h2 id="ap-h">How we hope you&rsquo;ll approach it</h2>
   </div>
@@ -303,7 +299,7 @@ def fellowship_page():
     # keep going: EA Australia's full public reading list (link verified public 9 Dec 2026)
     spines = ''.join(f'<span style="--c:{c};--h:{h}px"><i></i><i></i></span>' for c, h in
                      [('#0f4c56', 160), ('#c8683f', 160), ('#4f9a8a', 160), ('#2c3e57', 160), ('#8a5a8c', 160), ('#b8902c', 160), ('#0f4c56', 160)])
-    out.append(f"""<section class="band ea-band fs-keep" id="keep-going" aria-labelledby="keep-h">
+    out.append(f"""<section class="band ea-band ta fs-keep sep-line" id="keep-going" aria-labelledby="keep-h">
   <div class="wrap fs-keep-grid">
     <div data-reveal>
       <h2 id="keep-h">Keep exploring</h2>

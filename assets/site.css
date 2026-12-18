@@ -103,11 +103,32 @@ a:hover { color: var(--deep); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 84px 96px; }
 .hero h1 { color: #fff; font-size: clamp(46px, 7.2vw, 98px); font-weight: 800; line-height: .96; margin: 22px 0 26px; }
-/* 6 Dec: home hero headline stays in the old headline font (rest of the titles are Merriweather) */
-.hero h1 { font-family: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.025em; }
-.hero h1 .em { color: var(--sun); position: relative; display: inline-block; font-weight: 500; }
-.hero h1 .squiggle { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 104%; height: .22em; overflow: visible; }
-.hero h1 .squiggle path { fill: none; stroke: var(--sun); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1s .9s ease forwards; }
+/* 17 Dec 2026: home hero headline is bold EB Garamond (effectivealtruism.org's heading font), three set lines, no slanted serif or squiggle */
+.hero h1 { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: clamp(43.7px, 6.84vw, 93px); line-height: 1.02; letter-spacing: -.022em; }
+.hero h1 .ln { display: block; white-space: nowrap; }
+.hero h1 .mg { color: var(--sun); }
+/* "how to do good." -> good is crossed out -> "the most good." is written underneath. The plain styles are the finished state
+   (reduced motion and ?still show only that); the animation plays once on top of them. */
+.hero h1 .was { position: relative; display: inline-block; text-decoration: none; }
+.hero h1 .was .w { opacity: .5; }
+.hero h1 .was svg { position: absolute; left: -5%; top: 40%; width: 110%; height: .42em; overflow: visible; }
+.hero h1 .was path { fill: none; stroke: var(--sun); stroke-width: 8.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.hero h1 .dot { opacity: 0; }
+.hero h1 .now { width: max-content; }
+@media (max-width: 640px) { .hero h1 .was path { stroke-width: 5; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .was path { animation: hl-strike .42s cubic-bezier(.5, .1, .3, 1) backwards; }
+  .hero h1 .was .w { animation: hl-from-white .35s ease .25s backwards; }
+  .hero h1 .dot { animation: hl-from-white .2s ease backwards; }
+  .hero h1 .now { animation: hl-write .95s cubic-bezier(.35, .1, .4, 1) 6s backwards; }   /* only if site.js never runs; normally it writes the line as the bulb fills up */
+  .hero.go h1 .now { animation: none; }
+  .hero.go:not(.written) h1 .now { clip-path: inset(-20% 100% -30% -3%); }
+}
+/* it waits for site.js to add .go: the moment the first dots set off to form the lightbulb */
+@media (scripting: enabled) { .hero:not(.go) h1 :is(.was path, .was .w, .dot) { animation-play-state: paused; } }
+@keyframes hl-strike { from { stroke-dashoffset: 101; } }
+@keyframes hl-from-white { from { opacity: 1; } }
+@keyframes hl-write { from { clip-path: inset(-20% 100% -30% -3%); } to { clip-path: inset(-20% -3% -30% -3%); } }
 .hero .label { color: var(--mist); }
 .hero .lede { color: #dcefee; }
 .hero .actions { margin-top: 34px; }
@@ -136,21 +157,7 @@ a:hover { color: var(--deep); }
 /* Token jars */
 
 /* Week strip */
-.strip { display: grid; grid-template-columns: 1.6fr repeat(10, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
-.strip li { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 11px 2px 9px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); transition: transform .16s ease, border-color .16s ease, background-color .16s ease; }
-.strip li.on { border-color: var(--ink); }
-.strip li:hover { transform: translateY(-3px); }
-.strip a { font: 700 12.5px/1 var(--body); letter-spacing: .03em; color: var(--ink-soft); text-decoration: none; padding: 2px 4px; border-radius: 4px; }
-.strip li.on a { color: var(--ink); }
-.strip a:hover { text-decoration: underline; }
-.strip .dots { display: flex; gap: 5px; min-height: 16px; align-items: center; }
-.strip .dot { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--sun); cursor: pointer; transition: transform .16s cubic-bezier(.3, 1.6, .5, 1); }
 
-.strip .dot.none { background: transparent; border: 1.5px dashed var(--line); cursor: default; }
-.strip .dot:not(.none):hover, .strip .dot:not(.none):focus-visible { transform: scale(1.35); }
-.strip li.is-now { background: var(--ink); border-color: var(--ink); }
-.strip li.is-now a { color: #fff; }
-.strip li.is-now .dot { border-color: #fff; }
 
 .strip-bar { position: sticky; top: 73px; z-index: 20; background: rgba(250, 250, 248, .95); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1.5px solid var(--line); padding-block: 12px; }
 #tip { position: absolute; z-index: 60; max-width: 250px; background: var(--sun); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 8px 11px; border-radius: 10px; font: 500 14px/1.35 var(--body); pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .14s ease, transform .14s ease; }
@@ -285,11 +292,6 @@ a:hover { color: var(--deep); }
   .cards, .links, .values { grid-template-columns: 1fr; }
   
   
-  .strip { grid-template-columns: 1.5fr repeat(10, 1fr); gap: 3px; }
-  .strip li { padding: 8px 0 7px; border-radius: 8px; gap: 5px; }
-  .strip a { font-size: 10px; letter-spacing: 0; padding: 2px 0; }
-  .strip .dots { flex-direction: column; gap: 3px; min-height: 27px; justify-content: center; }
-  .strip .dot { width: 12px; height: 12px; }
   .timeline { padding-left: 0; gap: 20px; }
   .timeline::before, .timeline-fill { display: none; }
   
@@ -309,7 +311,6 @@ a:hover { color: var(--deep); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
-  .hero h1 .squiggle path { stroke-dashoffset: 0; }
   
   
   
@@ -318,7 +319,6 @@ a:hover { color: var(--deep); }
 /* ?still in the URL freezes motion for screenshots and print-style review */
 .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
 .still .reveal { opacity: 1; transform: none; }
-.still .hero h1 .squiggle path { stroke-dashoffset: 0; }
 
 /* ---------- v2 additions ---------- */
 /* Effective + Altruism word cards */
@@ -481,11 +481,6 @@ p, li, dd { text-wrap: pretty; }
 #tip.teal { background: var(--teal); color: #fff; }
 
 /* Strip: the whole box is the link, dots sit on top */
-.strip li { position: relative; cursor: pointer; }
-.strip a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.strip .dots { position: relative; z-index: 1; }
-.strip li.on:hover { background: var(--sun); }
-.strip li.is-now:hover { background: var(--ink); }
 
 /* Impact slider */
 
@@ -514,7 +509,7 @@ p, li, dd { text-wrap: pretty; }
 .rest-line b { color: var(--ink); font-weight: 700; }
 
 /* 16 Nov feedback */
-.kind { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.25em; color: var(--sun); text-shadow: 0 0 6px rgba(255, 218, 31, .9), 0 0 16px rgba(255, 218, 31, .8), 0 0 34px rgba(255, 218, 31, .6); padding: 0 .06em; line-height: 0; }
+.kind { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.25em; color: var(--sun); text-shadow: 0 0 6px rgba(255, 218, 31, .66), 0 0 16px rgba(255, 218, 31, .58), 0 0 34px rgba(255, 218, 31, .42); padding: 0 .06em; line-height: 0; }
 .btn .mark { margin: 0 -2px 0 2px; }
 #tip { max-width: 290px; }
 
@@ -646,7 +641,6 @@ p, li, dd { text-wrap: pretty; }
 .tcard, .cause, .tile, .link-tile, .icard, .reward, .wk-card, .read { will-change: transform; }
 
 @media (max-width: 980px) { .hero-grid { padding-bottom: 40px; } .page-hero .wrap { padding-block: 44px 76px; } }
-@media (max-width: 640px) { }
 
 /* The Altruism card goes pale yellow so no dark block sits on the light page */
 
@@ -722,19 +716,10 @@ button[disabled] { opacity: .6; cursor: progress; }
 /* "kindness" in the home hero: glows brighter on hover; a click sends a ripple and hearts */
 .kind { position: relative; cursor: pointer; border-radius: 6px; outline-offset: 4px; transition: text-shadow .25s ease; }
 .kind .kl { display: inline-block; }
-.kind:hover, .kind:focus-visible { text-shadow: 0 0 8px rgba(255, 218, 31, 1), 0 0 22px rgba(255, 218, 31, .95), 0 0 48px rgba(255, 218, 31, .75); }
+.kind:hover, .kind:focus-visible { text-shadow: 0 0 8px rgba(255, 218, 31, .8), 0 0 22px rgba(255, 218, 31, .72), 0 0 48px rgba(255, 218, 31, .55); }
 .kind.hug .kl { animation: kind-hug .45s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes kind-hug { 0% { transform: scale(1); } 35% { transform: scale(1.25, .8); } 100% { transform: scale(1); } }
-.kind-ring { position: absolute; left: 50%; top: 50%; width: 1.4em; height: 1.4em; margin: -0.7em 0 0 -0.7em; border: 2px solid var(--sun); border-radius: 50%; box-shadow: 0 0 14px rgba(255, 218, 31, .8); pointer-events: none; animation: kind-ring .8s ease-out forwards; }
-@keyframes kind-ring { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(4.2); } }
-.kind-heart { position: absolute; left: 50%; top: 50%; width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; pointer-events: none; animation: kind-heart .55s linear both; }
-.kind-heart svg { display: block; width: 100%; height: 100%; }
-/* 8 Dec: quick, and always moving: a steady flight outward that fades before it can settle */
-@keyframes kind-heart {
-  0% { opacity: 1; transform: translate(0, 0) scale(.4); }
-  35% { opacity: 1; }
-  100% { opacity: 0; transform: translate(calc(var(--tx) * 1.25), calc(var(--ty) * 1.25)) scale(1) rotate(var(--r)); }
-}
+.kind-heart { position: absolute; display: block; max-width: none; pointer-events: none; z-index: 5; overflow: visible; }   /* a plain yellow heart, a slightly different hand-drawn attempt each time (site.js) */
 @media (prefers-reduced-motion: reduce) { .kind.hug .kl { animation: none; } }
 /* "Effective" card: pale blue, to pair with Altruism's pale yellow */
 
@@ -875,9 +860,6 @@ b.sunny { text-shadow: 0 0 6px rgba(255, 218, 31, .5), 0 0 16px rgba(255, 218, 3
 
 /* Dark mode fixes found by the contrast check */
 :root[data-theme="dark"] .skip { color: #111111; }
-:root[data-theme="dark"] .strip li.is-now, :root[data-theme="dark"] .strip li.is-now:hover { background: var(--sun); border-color: var(--sun); }
-:root[data-theme="dark"] .strip li.is-now a { color: #111111; }
-:root[data-theme="dark"] .strip li.is-now .dot { border-color: #111111; }
 
 :root[data-theme="dark"] .strip-bar { background: rgba(18, 18, 18, .94); }
 
@@ -897,6 +879,17 @@ b.sunny { text-shadow: 0 0 6px rgba(255, 218, 31, .5), 0 0 16px rgba(255, 218, 3
 /* The navbar's own colour transitions would make it lag behind the page during the fade, so they are off while it runs */
 :root.theme-swap .site-head, :root.theme-swap .site-head *, :root.theme-swap .site-head *::before, :root.theme-swap .site-head *::after { transition: none !important; }
 :root.theme-swap::view-transition-group(site-head) { animation-duration: .45s; }
+/* 18 Dec 2026: during a theme switch the navbar is NOT its own layer (it still is for page changes). Its picture as a layer
+   lost the blurred, see-through background, so it faded towards the wrong colour and snapped at the end. */
+:root.theme-swap .site-head { view-transition-name: none; }
+/* The footer badge keeps turning during the fade. Blending its frozen old picture with the moving new one made the ring of
+   text look like it faded out and back in, so it is its own layer that only ever shows the live badge; the disc eases its colour. */
+:root.theme-swap .join .badge { view-transition-name: badge; overflow: hidden; }
+:root.theme-swap .join .badge svg { overflow: hidden; }   /* without this Chrome counts the turning ring as bigger than the badge and shrinks the layer */
+:root.theme-swap::view-transition-group(badge) { animation: none; }
+:root.theme-swap::view-transition-old(badge) { display: none; }
+:root.theme-swap::view-transition-new(badge) { animation: none; opacity: 1; mix-blend-mode: normal; }
+:root.theme-swap .join .badge > svg > circle:first-child { transition: fill .45s ease; }
 :root.theme-fade, :root.theme-fade *, :root.theme-fade *::before, :root.theme-fade *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease, box-shadow .45s ease !important; }
 /* dark mode highlighter: a dimmer yellow so the light text on top stays readable */
 :root[data-theme="dark"] .hl { background: linear-gradient(transparent 56%, rgba(255, 218, 31, .34) 56% 92%, transparent 92%); }
@@ -1211,10 +1204,6 @@ a.ev-box:hover, a.ev-box:focus-visible { transform: translate(-3px, -3px); box-s
 #tip.white { background: #f6eedb; color: #111111; }
 
 /* Week strip: the week you're looking at widens to O-Week's width (flex, so the change can ease) */
-.strip { display: flex; }
-.strip li { flex: 1 1 0; transition: transform .16s ease, border-color .16s ease, background-color .16s ease, flex-grow .35s cubic-bezier(.2, .8, .2, 1); }
-.strip li.is-now { flex-grow: 1.6; }
-@media (max-width: 640px) { .strip li.is-now { flex-grow: 1.5; } }
 /* site.js sets the page's scroll-padding to the bottom of the stuck week strip, so a week lands just under it */
 .wk { scroll-margin-top: 0; }
 .wk.reveal { transform: none; } /* weeks fade in without moving, so clicking a week lands it exactly under the strip */
@@ -1232,8 +1221,6 @@ a.ev-box:hover, a.ev-box:focus-visible { transform: translate(-3px, -3px); box-s
 }
 :root[data-theme="dark"] .site-head.light, :root[data-theme="dark"] .strip-bar { background: rgba(8, 30, 35, .94); }
 :root[data-theme="dark"] .try:nth-child(even) { background: #0f2c33; }
-:root[data-theme="dark"] .ea-band { background: #0d262c; }
-:root[data-theme="dark"] .hero .edge path { fill: #0d262c; }
 
 /* 18 Nov: event boxes look like Rubric's event cards (thin light outline, 16px corners, Montserrat title,
    Roboto date, round club logo over the image). No indoor/outdoor label. */
@@ -1251,10 +1238,6 @@ a.ev-box:hover, a.ev-box:focus-visible { transform: translateY(-2px); box-shadow
 
 :root[data-theme="dark"] a.ev-box:hover, :root[data-theme="dark"] a.ev-box:focus-visible { box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
 
-/* 18 Nov: the section just above "Come say hi" is tinted a little yellow, on every page */
-main > section:has(+ section.join) { background-color: color-mix(in srgb, var(--paper) 86%, var(--sun)); }
-/* in dark, yellow mixed into the blue-teal turns olive-green, so the dark tint starts from a neutral dark instead */
-:root[data-theme="dark"] main > section:has(+ section.join) { background-color: color-mix(in srgb, #121414 91%, var(--sun)); }
 
 /* 18 Nov: fellowship call-out on home and events: the A4 poster, one line, two buttons */
 .fellow-cta { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -1276,11 +1259,8 @@ main > section:has(+ section.join) { background-color: color-mix(in srgb, var(--
 .wk-rest .rest-line { margin: 0; }
 
 /* O-Week's strip box is as narrow as the others now, so phones show "OW" (like W1, W2) */
-.strip .wk-s { display: none; }
-@media (max-width: 640px) { .strip .wk-l { display: none; } .strip .wk-s { display: inline; } }
 
 /* 18 Nov: strip dots keep fixed slots (indoor, outdoor, fellowship); a missing event leaves the slot blank */
-.strip .dot.gap { visibility: hidden; cursor: default; }
 
 /* 18 Nov: on phones each week's events sit three to a row, as A4 portrait posters */
 .ev-media picture { display: block; }
@@ -1533,17 +1513,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 .person-pop { border-radius: 10px; }
 
 /* 23 Nov: week strip dots just count the week's events (no indoor/outdoor/fellowship colours, no hover tooltips) */
-.strip .dots { gap: 4px; min-height: 10px; }
-.strip .dot { width: 10px; height: 10px; border-width: 1.5px; background: var(--sun); cursor: inherit; transition: none; }
-.strip .dot:not(.none):hover, .strip .dot:not(.none):focus-visible { transform: none; }
 /* no hover effect on the week cells either (no lift, no yellow fill) */
-.strip li:hover { transform: none; }
-.strip li.on:not(.is-now):hover, :root[data-theme="dark"] .strip li.on:not(.is-now):hover { background: var(--card); }
-@media (max-width: 640px) {
-  .strip .dots { flex-direction: row; gap: 2px; min-height: 6px; }
-  .strip .dot { width: 6px; height: 6px; border-width: 1px; flex: none; }
-}
-@media (max-width: 360px) { .strip .dots { gap: 1px; } .strip .dot { width: 5px; height: 5px; } }
 
 /* 24 Nov: "What is Effective Altruism?" title above the home EA photo, same style as "Upcoming Events" */
 .ea-head h2 { margin: 0 0 28px; }
@@ -1559,10 +1529,6 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
   .intro-grid { grid-template-columns: 1fr; }
   .intro-photo { order: -1; }
 }
-/* light mode colours, top to bottom: teal (What is EA?) -> white (intro) -> grey (events) -> yellow */
-:root:not([data-theme="dark"]) .ea-band { background: #e3f3f5; }
-:root:not([data-theme="dark"]) .hero .edge path { fill: #e3f3f5; }
-:root:not([data-theme="dark"]) .intro-band { background-color: var(--paper); }
 .intro-photo img { aspect-ratio: auto 1000 / 850; }  /* keep the stall photo at the user's own crop shape, with its space reserved before it loads */
 /* 24 Nov: events hero trivia photo is zoomed in (16:9 crop) and wider than the usual hero photo */
 .page-hero-art.hero-photo.trivia-photo { width: min(100%, 600px); }
@@ -1633,12 +1599,9 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 /* 5 Dec: P.S. about FredSoc */
 .ps-note { margin: 30px auto 0; font-size: 1.05rem; font-style: italic; }
 
-/* 8 Dec: What is EA: the hero's wave takes the example band's colour, so the two join with no pale line between */
-.page-hero:has(+ .ea-band) .edge path { fill: #e3f3f5; }
-:root[data-theme="dark"] .page-hero:has(+ .ea-band) .edge path { fill: #0d262c; }
 /* 8 Dec: the example's intro sits on one line (it wraps on narrower screens, where one line would be unreadably small) */
 .ex-band .together.ex-lead { max-width: none; }
-@media (min-width: 900px) { .ex-band .together.ex-lead { white-space: nowrap; font-size: min(2.25vw, 26px); } }
+@media (min-width: 900px) { .ex-band .together.ex-lead { text-wrap: balance; font-size: min(2.25vw, 26px); } }   /* one line where it fits, else two even lines */
 /* 8 Dec: on phones the "Bringing Effective Altruism to UNSW" heading is centred */
 @media (max-width: 760px) { .intro-copy h2 { text-align: center; text-wrap: balance; } }
 /* 8 Dec: What is EA: the two prices are centred under their charity */
@@ -1663,7 +1626,8 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 /* 8 Dec: What is EA: link under the cause areas */
 
 /* 8 Dec: What is EA: the "pressing problems" title sits on one line (it wraps on narrow screens) */
-@media (min-width: 761px) { #causes .upcoming-head h2 { max-width: none; white-space: nowrap; font-size: clamp(32px, 4.2vw, 50px); } }
+@media (min-width: 761px) { #causes .upcoming-head h2 { max-width: none; white-space: nowrap; } }
+@media (max-width: 760px) { #causes .upcoming-head h2.one-line { font-size: 32px; } }
 /* the italic "are" must flow as ordinary text, not as a separate flex item */
 #causes .upcoming-head h2 { display: block; }
 /* 8 Dec: What is EA: "Three questions" set as a subtitle */
@@ -1748,22 +1712,6 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 /* 8 Dec: principles intro larger, so it fills its three lines */
 @media (min-width: 981px) { .pr-lead { font-size: 19.6px; } }
 /* 8 Dec: cause areas as three coloured cards (video, tag, statement, one link), after effectivealtruism.org and EA Australia */
-.area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.area { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); color: #fff; }
-.area-health { background: #8f1d2c; }
-.area-animals { background: #1f3fae; }
-.area-risks { background: #a94a06; }
-.area .yt { border: 0; border-radius: 0; }
-.area .yt .play { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: #111; }
-.area .yt .play::after { border-left: 18px solid #111; border-top-width: 11px; border-bottom-width: 11px; }
-.area-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 24px; }
-.area .area-tag { align-self: flex-start; margin: 0; padding: 4px 12px; border: 1.5px solid rgba(255,255,255,.75); border-radius: 999px; font-size: 13.5px; color: #fff; }
-.area h3 { margin: 0; color: #fff; font-size: clamp(22px, 2.1vw, 26px); line-height: 1.25; text-wrap: balance; }
-.area .area-body p { color: #fff; }
-.area p:not(.area-tag) { margin: 0; opacity: .88; font-size: 16px; line-height: 1.55; }
-.area a { margin-top: auto; padding-top: 8px; align-self: flex-start; color: #fff; font-weight: 700; text-underline-offset: 4px; }
-.area a:hover, .area a:focus-visible { color: #fff; }
-@media (max-width: 900px) { .area-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
 /* 8 Dec: cause areas intro centred, narrowed to two lines */
 #causes .choose-text { max-width: 820px; text-align: center; text-wrap: balance; }
 /* 8 Dec: note under the cause area cards */
@@ -1776,8 +1724,6 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 
 @media (max-width: 700px) { .more-card { flex-direction: column; text-align: center; padding: 24px 20px; } }
 /* 8 Dec: What is EA, light mode: blue only at the top, yellow only at the bottom; between them, shades of white and graph paper */
-:root:not([data-theme="dark"]) #prioritise, :root:not([data-theme="dark"]) #more { background: var(--paper); }
-:root:not([data-theme="dark"]) #principles, :root:not([data-theme="dark"]) #causes { background-color: #f0efe9; background-image: linear-gradient(rgba(17, 17, 17, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, .055) 1px, transparent 1px); background-size: 40px 40px; }
 /* 8 Dec: banner card with a picture; button on the same line as the title */
 .more-card { display: grid; grid-template-columns: 230px minmax(0, 1fr) auto; grid-template-areas: "img title btn" "img text text"; align-content: center; align-items: center; column-gap: 28px; row-gap: 10px; max-width: 940px; padding: 0 30px 0 0; overflow: hidden; }
 .more-card img { grid-area: img; display: block; width: 100%; height: 100%; min-height: 160px; object-fit: cover; }
@@ -1804,8 +1750,6 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 /* 8 Dec: closing sentence always on one line on wide screens (the column was only just wide enough) */
 @media (min-width: 981px) { .more-card { max-width: 960px; } .more-card p { white-space: nowrap; } }
 /* 8 Dec: cause card links stay on one line */
-.area a { white-space: nowrap; font-size: clamp(14px, 1.25vw, 16.5px); }
-@media (max-width: 900px) { .area a { font-size: 16px; } }
 /* 8 Dec: photo credit printed inside the closing picture */
 .more-pic { grid-area: img; position: relative; margin: 0; width: 100%; }
 .more-card .more-pic img { position: static; width: 100%; height: 100%; }
@@ -1937,10 +1881,6 @@ p.coc-callout.wrap { text-align: center; position: relative; top: 2px; }
 @media (max-width: 960px) { .past-grid li { flex-basis: calc((100% - 16px) / 2); } }
 @media (max-width: 520px) { .past-grid li { flex-basis: 100%; } }
 .foot-legal a[href="code-of-conduct.html"] { white-space: nowrap; }
-.kind-heart { animation: none; }   /* 8 Dec: moved by site.js, with gravity */
-/* 8 Dec: a much fainter, smaller click ring */
-.kind-ring { border-width: 1px; border-color: rgba(255, 218, 31, .45); box-shadow: none; }
-@keyframes kind-ring { from { opacity: .5; transform: scale(.4); } to { opacity: 0; transform: scale(2.2); } }
 /* 8 Dec: repeated clicks should not select the word */
 .kind { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 /* 8 Dec: head and heart sentence on two lines */
@@ -2173,7 +2113,7 @@ a.lens-ex:hover, a.lens-ex:focus-visible { transform: translateY(-3px); box-shad
 a.lens-ex .lens-body b { grid-area: name; display: block; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #222; font: 800 clamp(24px, 2.6vw, 32px)/1.15 var(--display); letter-spacing: -0.02em; color: #151515; }
 .lens-art { grid-area: art; align-self: start; display: grid; place-items: center; width: 92px; height: 92px; padding: 10px; background: #fff; border: 1px solid #222; }
 .lens-art-img { width: 100%; height: 100%; object-fit: contain; }
-a.lens-ex[data-key="101"] .lens-art-img { transform: scale(1.33); }   /* the elephants are drawn small */
+a.lens-ex[data-key="101"] .lens-art { padding: 0; }   /* a photo, so it fills the tile */
 a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--serif); color: #2a2a2a; }
 @media (max-width: 760px) {
   a.lens-ex { grid-template-columns: 64px minmax(0, 1fr); padding: 16px 18px; }
@@ -2261,12 +2201,12 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
 /* 11 Dec 2026: the example icons under "How do we know what problems to work on?" sit on a softer tile, pure white was too bright */
 .lens-art { background: #e8dcb0; }
 /* 11 Dec 2026: dark mode, the example card uses the same dark olive-yellow as the "Does this interest you?" band below it */
-:root[data-theme="dark"] a.lens-ex { background: #272615; color: #efeadb; }
-:root[data-theme="dark"] a.lens-ex .lens-body b { color: #f6f2e2; border-bottom-color: rgba(246, 242, 226, .35); }
-:root[data-theme="dark"] a.lens-ex .lens-text { color: #cfcab4; }
+:root[data-theme="dark"] a.lens-ex { background: #14363f; color: #e4f1f0; }
+:root[data-theme="dark"] a.lens-ex .lens-body b { color: #f2f8f7; border-bottom-color: rgba(228, 241, 240, .35); }
+:root[data-theme="dark"] a.lens-ex .lens-text { color: #bfd5d6; }
 :root[data-theme="dark"] .lens-art { background: #3a3920; border-color: rgba(246, 242, 226, .3); }
 /* 11 Dec 2026: dark mode for the "Read more about the ITN framework" box: dark card, and the white formula diagram is inverted (hue kept) to match */
-:root[data-theme="dark"] .itn-more { background: #272615; color: #efeadb; border-color: rgba(246, 242, 226, .45); }
+:root[data-theme="dark"] .itn-more { background: #10303a; color: #e4f1f0; border-color: rgba(228, 241, 240, .45); }
 :root[data-theme="dark"] .itn-more img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }
 /* 11 Dec 2026: the "adapted from" credit now sits with the intro text at the top of the fellowship page */
 .fs-about-text .fs-credit { text-align: left; margin: 18px 0 0; max-width: none; }
@@ -2361,7 +2301,6 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
   .page-hero h1 { font-size: 34px; }
   .team { --per: 1; }
   main a { overflow-wrap: anywhere; }
-  .area-body a { white-space: normal; }
   .site-head .brand-text { font-size: 11.5px; }
   .site-head .menu-toggle { padding-inline: 7px; font-size: 13px; }
   .site-head .theme-toggle { width: 34px; height: 34px; }
@@ -2390,11 +2329,11 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 /* 17 Dec: home page photos fade at the edges with rounded corners. --m is a blurred rounded rectangle used as the mask: it
    has no viewBox, so it follows the photo's size and the corners never stretch. The black stroke insets it
    (calc() on the rect's size would be simpler, but Chromium draws nothing). Fade width = 4 x stdDeviation = --f. */
-.ea-photo { --f: 24px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='40' fill='%23fff' stroke='%23000' stroke-width='24'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E"); border: 0; border-radius: 0; background: none; }
-@media (max-width: 640px) { .ea-photo { --f: 12px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='26' fill='%23fff' stroke='%23000' stroke-width='12'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E"); } }
+.ea-photo { --f: 8px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='32' fill='%23fff' stroke='%23000' stroke-width='8'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E"); border: 0; border-radius: 0; background: none; }
+@media (max-width: 640px) { .ea-photo { --f: 8px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='24' fill='%23fff' stroke='%23000' stroke-width='8'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E"); } }
 .ea-photo picture, .ea-photo::after { -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }   /* ::after = its dark tint */
 /* Photos without an outline: the same, over 4px, with no shadow. Left alone: photos with
-   an outline (white in dark mode: .hero-photo, .charity-photo, .about-photo, team photos), all event and Intro Program posters, the cause card videos, and drawings, logos and diagrams. A new kind of photo: add its selector to this list. */
+   an outline (white in dark mode: .hero-photo, .charity-photo, .about-photo, team photos; the charity and about ones are pen-drawn, see .pen), all event and Intro Program posters, the cause card videos, and drawings, logos and diagrams. A new kind of photo: add its selector to this list. */
 .intro-photo img, .more-card .more-pic img {
   --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='1'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='18' fill='%23fff' stroke='%23000' stroke-width='4'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E");
   border: 0; border-radius: 0; box-shadow: none; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
@@ -2422,11 +2361,8 @@ html { -webkit-hyphens: none; hyphens: none; }
 /* 16 Dec: phones: body text is justified on What is EA, the Intro Program, About us, the Code of Conduct and the home intro */
 @media (max-width: 640px) {
   .intro-copy > p:not(.ev-note), .charity-col p:not(.price), .choose-text, .pr-lead, .pr-grid p, #prioritise .itn-say,
-  .area p:not(.area-tag), .areas-after, .more-card p,
   .fs-prose p, .wrap.fs-prose p.fs-credit, .fs-part-p, .fs-ap4 p, .fs-keep-grid p,
   .role-intro p, .aim-item p, .subcomm-inner > p, .coc p { text-align: justify; text-wrap: wrap; -webkit-hyphens: manual; hyphens: manual; }
-  .area-body { padding-inline: 18px; }
-  .area h3 { font-size: clamp(16px, (100vw - 68px) * .059, 22px); }   /* 68px = page + card padding: "Millions die every year..." takes two lines from 340px up */
   .fs-ap-coc { text-wrap: balance; }
   .coc-own { display: block; }   /* "Code of Conduct." on its own line, centred */
   .coc h1 { font-size: min((100vw - 32px) * .08, 40px); }   /* "Effective Altruism UNSW" on one line, "Code of Conduct" on the next */
@@ -2446,43 +2382,46 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
 .nf-hero .edge path { fill: var(--sun); }
 :root[data-theme="dark"] .nf-hero .edge path { fill: #c9a619; }
 
-/* 17 Dec 2026: home "Supported by" (src/sponsors.py): two big logos, then four small ones, no boxes. Both rows span the
-   full content width: every size is a multiple of --u, which is 1px on a full-width screen and shrinks with the page. */
-.sp-home { --u: min(1px, (100vw - 84px) / 1096); }
-.sp-home .upcoming-head { margin-bottom: 52px; }
-.sp-big, .sp-small { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
-.sp-small { margin-top: calc(var(--u) * 72); }
-.sp-logo { display: flex; align-items: center; gap: calc(var(--u) * 14); color: var(--ink); text-decoration: none; transition: transform .16s ease; }
+/* 17 Dec 2026: home "Supported by" (src/sponsors.py): the big logos, a new line, then the small ones, no boxes. Not lined up
+   with the page column on purpose: each logo has the size that suits it, the rows are centred, as wide as they come out and
+   may run past the column (like the events row). A row too wide for the screen wraps, so more can be added in sponsors.py. */
+.sp-home { --u: clamp(.86px, 100vw / 1440, 1.2px); }
+.sp-home .upcoming-head { margin-bottom: 56px; }
+.sp-rows { padding-inline: var(--gutter); }
+.sp-big, .sp-small { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.sp-big { gap: calc(var(--u) * 48) calc(var(--u) * 84); }
+.sp-small { gap: calc(var(--u) * 44) calc(var(--u) * 68); margin-top: calc(var(--u) * 76); }
+.sp-logo { display: flex; align-items: center; gap: calc(var(--u) * 16); color: var(--ink); text-decoration: none; transition: transform .16s ease; }
 .sp-logo:hover { transform: translateY(-3px); }
 :root .sp-home .sp-logo.sp-logo span { color: var(--ink); }   /* no link hover colour: half of the logos are pictures and couldn't match */
-.sp-logo img { display: block; width: auto; height: calc(var(--u) * 60); max-width: none; }
-.sp-logo span { font: 700 calc(var(--u) * 23)/1.2 var(--body); white-space: nowrap; }
-.sp-logo.sp-eaa img { width: calc(var(--u) * 520); height: auto; }
-.sp-logo.sp-cea img { width: calc(var(--u) * 480); height: auto; }
-.sp-logo.sp-pathfinder img { height: calc(var(--u) * 52); }
-.sp-logo.sp-pathfinder span { font: 400 calc(var(--u) * 34)/1 var(--display); }
+.sp-logo img { display: block; width: auto; height: calc(var(--u) * 76); max-width: none; }
+.sp-logo span { font: 700 calc(var(--u) * 27)/1.2 var(--body); white-space: nowrap; }
+.sp-logo.sp-eaa img { width: calc(var(--u) * 570); height: auto; }
+.sp-logo.sp-cea img { width: calc(var(--u) * 500); height: auto; }
+.sp-logo.sp-pathfinder img { height: calc(var(--u) * 62); }
+.sp-logo.sp-pathfinder span { font: 400 calc(var(--u) * 42)/1 var(--display); }
 .sp-logo.sp-gigascale img { border-radius: 20%; }
 .sp-logo:is(.sp-gigascale, .sp-sydney-ai-safety-space) span { width: min-content; white-space: normal; }
-.sp-logo.sp-sydney-ai-safety-space span { width: 6.6em; }
-.sp-logo.sp-aisanz img { height: calc(var(--u) * 52); }
+.sp-logo.sp-sydney-ai-safety-space span { width: 6.2em; }
+.sp-logo.sp-aisanz img { height: calc(var(--u) * 62); }
 .sp-logo .on-dark-bg, :root[data-theme="dark"] .sp-logo .on-light { display: none; }
 :root[data-theme="dark"] .sp-logo .on-dark-bg { display: block; }
 :root[data-theme="dark"] .sp-logo.sp-cea img { filter: invert(1); }   /* all black; EAA has its own dark file, so its bulb is the same in both modes */
-@media (max-width: 640px) {   /* phones: big logos stacked, small ones in pairs; --u is 1px on a 390px phone */
+@media (max-width: 640px) {   /* phones: --u is 1px on a 390px phone */
   .sp-home { --u: min(1.4px, (100vw - 32px) / 358); }
   .sp-home .upcoming-head { margin-bottom: 38px; }
-  .sp-big { flex-direction: column; gap: calc(var(--u) * 34); }
-  .sp-logo.sp-eaa img, .sp-logo.sp-cea img { width: calc(var(--u) * 350); }
-  .sp-small { display: grid; grid-template-columns: repeat(2, max-content); gap: calc(var(--u) * 32) 0; width: calc(var(--u) * 350); margin: calc(var(--u) * 48) auto 0; }
+  .sp-rows { padding-inline: 12px; }
+  .sp-big { gap: calc(var(--u) * 34); }
+  .sp-logo.sp-eaa img { width: calc(var(--u) * 350); }
+  .sp-logo.sp-cea img { width: calc(var(--u) * 310); }
+  .sp-small { gap: calc(var(--u) * 32) calc(var(--u) * 28); margin-top: calc(var(--u) * 46); }
   .sp-logo { gap: calc(var(--u) * 9); }
-  .sp-logo img { height: calc(var(--u) * 42); }
+  .sp-logo img { height: calc(var(--u) * 46); }
   .sp-logo span { font-size: calc(var(--u) * 17); }
-  .sp-logo.sp-pathfinder img, .sp-logo.sp-aisanz img { height: calc(var(--u) * 38); }
-  .sp-logo.sp-pathfinder span { font-size: calc(var(--u) * 25); }
+  .sp-logo.sp-pathfinder img, .sp-logo.sp-aisanz img { height: calc(var(--u) * 40); }
+  .sp-logo.sp-pathfinder span { font-size: calc(var(--u) * 27); }
 }
 /* home, light mode only: the Intro Program band is the paler cream and the sponsors band the yellower one */
-:root:not([data-theme="dark"]) main > section:has(> .fellow-cta):has(+ .sp-home) { background-color: color-mix(in srgb, var(--paper) 86%, var(--sun)); }
-:root:not([data-theme="dark"]) main > section.sp-home { background-color: var(--soft); }
 /* 17 Dec 2026: "Put together, ..." (home) and "Suppose you want to donate ..." (What is EA) are body text: body font, not the serif */
 .together.two-line, .ex-band .together.ex-lead { font: 400 clamp(19px, 2vw, 23px)/1.5 var(--body); }
 @media (min-width: 900px) { .together.two-line { max-width: 42em; } }
@@ -2521,3 +2460,376 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
 /* END TRIAL */
 /* 17 Dec 2026: unticking "Is it big?" slides its circle left: "Click on the buttons!" sits further up and left, clear of it */
 @media (min-width: 1180px) { #prioritise .toggle-row .lens-tap { top: -66px; left: -62px; } }
+
+/* 17 Dec 2026: each page has its own title card (.ti), light and dark: events = poster board, Intro Program = seven books, About us = our photo */
+.ti { position: relative; overflow: hidden; }
+.ti h1 { margin: 0; color: var(--ink); text-wrap: balance; }
+.ti ul { margin: 0; padding: 0; list-style: none; }
+.ti-link { color: inherit; font-weight: 700; font-size: 17px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ti-link:hover { color: inherit; text-decoration-thickness: 4px; }
+/* events: a blue felt noticeboard (tools/make_pinboard.py) with an aluminium frame. The posters only react to the cursor, they are
+   not links. Each hangs from its pin: the tilt and the hover zoom turn around the pin, and the pin itself never moves. */
+.ti-board { --dim: 1; height: 49.6vw; overflow-x: clip; overflow-y: visible; z-index: 1; background: #5482a4 url(events/pinboard-light.webp) 50% 50% / cover; }
+.ti-board::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 11px solid; border-color: #dfe3e5 #b4babd #a6adb1 #cdd3d6; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), inset 4px 7px 12px rgba(0, 0, 0, .38), 0 1px 0 rgba(0, 0, 0, .3); }
+:root[data-theme="dark"] .ti-board { --dim: .84; background: #184250 url(events/pinboard-dark.webp) 50% 50% / cover; }
+:root[data-theme="dark"] .ti-board::after { border-color: #67767b #46545a #3b484d #586970; }
+.board-posters li { position: absolute; left: calc(var(--x) - var(--w) / 2); top: var(--y); width: var(--w); }
+.board-posters li:nth-child(odd) { z-index: 1; }
+.board-posters img { display: block; width: 100%; height: auto; rotate: var(--r); transform-origin: 50% 1vw; filter: brightness(var(--dim)); box-shadow: 0 1px 1px rgba(0, 0, 0, .3), 2px 6px 9px rgba(0, 0, 0, .36); transition: rotate .22s ease, scale .22s ease, filter .22s ease, box-shadow .22s ease; }
+/* drawing pins: round plastic heads lit from the upper left, like the board */
+.board-posters li::after, .board-note::before, .board-note::after { content: ""; position: absolute; left: 50%; top: 1vw; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .85) 0 9%, transparent 24%), radial-gradient(circle at 46% 44%, transparent 34%, rgba(0, 0, 0, .28) 37%, transparent 50%), var(--pin, #cf3a32); box-shadow: inset -2px -2px 3px rgba(0, 0, 0, .28), 3px 5px 4px rgba(0, 0, 0, .42); pointer-events: none; }
+.board-posters li:nth-child(3n+1) { --pin: #f4f1e8; }
+.board-posters li:nth-child(4n+2) { --pin: #f2c81b; }
+.board-posters li:nth-child(5n+3) { --pin: #2f9a58; }
+.board-posters li:hover { z-index: 20; --dim: 1; }
+.board-posters li:hover img { rotate: 0deg; scale: 1.28; box-shadow: 0 2px 3px rgba(0, 0, 0, .3), 6px 16px 26px rgba(0, 0, 0, .5); }
+.board-posters li.r3:hover img { scale: 1.16; }
+/* the title: a sheet of paper held by two pins */
+.board-note { position: absolute; left: 50%; top: 24.8vw; translate: -50% -50%; rotate: -1.2deg; z-index: 10; padding: 3.1vw 3.6vw 3.3vw; background: linear-gradient(100deg, rgba(0, 0, 0, .035), transparent 30% 49.7%, rgba(0, 0, 0, .05) 50%, transparent 53%), #fdfcf7; box-shadow: 0 1px 1px rgba(0, 0, 0, .3), 3px 9px 14px rgba(0, 0, 0, .4); }
+.board-note::before { left: 4%; top: 15px; --pin: #cf3a32; }
+.board-note::after { left: 96%; top: 15px; --pin: #f2c81b; }
+:root[data-theme="dark"] .board-note { background-color: #d9d6cb; --ink: #14191a; }
+.board-note h1 { font-size: 4.9vw; white-space: nowrap; }
+.coc-top { padding-top: 22px; }
+/* Intro Program: the seven session covers */
+.ti-books { --table: var(--paper); height: 634px; padding: 48px 20px 0; background: var(--table); color: var(--ink); text-align: center; }
+.ti-books h1 { font-size: clamp(44px, 6vw, 86px); line-height: 1.05; }
+.ti-books .actions { margin: 22px 0 0 !important; display: flex; align-items: center; justify-content: center; gap: 24px; margin: 0; }
+.fan { position: relative; height: 420px; margin-top: 44px !important; --w: min(19vw, 270px); --step: min(12.4vw, 178px); --drop: 9px; }
+.fan li { position: absolute; left: 50%; top: calc(var(--a) * var(--a) * var(--drop)); width: var(--w); margin-left: calc(var(--w) / -2); translate: calc(var(--i) * var(--step)) 0; rotate: calc(var(--i) * 4.5deg); }
+/* the book you point at comes out in front of the others (only the cover moves, so the cursor never loses it) */
+.fan li:hover { z-index: 5; }
+.fan img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: -4px 6px 16px rgba(0, 0, 0, .35); transition: translate .2s ease, box-shadow .2s ease; }
+.fan li:hover img { translate: 0 -26px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+:root[data-theme="dark"] .fan img { filter: brightness(.9); }
+/* About us: the whole width of our park photo (IMG_7969, the bag on the grass removed); it melts into the page colour under the title */
+.ti-us { --page: var(--paper); height: clamp(400px, 46vw, max(560px, 100svh - 40px)); background: var(--page); overflow: hidden; }
+/* always the full width; only the top is cut, leaving a little over 7% of the width above the tallest head (17 Dec) */
+.ti-us img { display: block; position: absolute; left: 0; top: -24vw; width: 100%; height: auto; }
+.ti-us::after { content: ""; position: absolute; inset: auto 0 -1px; height: 40%; background: linear-gradient(to top, var(--page) 0, var(--page) 20%, color-mix(in srgb, var(--page) 80%, transparent) 48%, transparent); }
+:root[data-theme="dark"] .ti-us img { filter: brightness(.78); }
+.ti-us h1 { position: absolute; z-index: 1; inset: auto 16px 30px; text-align: center; font-size: min(5.2vw, 80px); line-height: 1.1; }
+@media (max-width: 800px) {
+  .ti-board { height: 136vw; }
+  .board-posters li { display: none; width: 30.5vw; left: calc(50% + (var(--x) - 50%) * .72 - 15.25vw); }
+  .board-posters li.ph { display: block; }
+  .board-posters .r1 { top: calc(var(--y) + 2vw); } .board-posters .r2 { top: calc(var(--y) + 28vw); } .board-posters .r3 { top: calc(var(--y) + 56.5vw); }
+  .board-note { top: 67vw; padding: 24px 26px 26px; }
+  .board-note h1 { font-size: min(9.2vw, 62px); }
+  .ti-books { height: auto; padding: 36px 16px 0; }
+  .fan { height: 250px; margin-top: 30px !important; --w: 34vw; --step: 12.5vw; --drop: 5px; }
+  .ti-us { height: 405px; }
+  .ti-us img { top: -75px; height: 430px; object-fit: cover; }
+  .ti-us::after { height: 100%; background: linear-gradient(to top, var(--page) 88px, transparent 210px); }
+  .ti-us h1 { font-size: min(8.7vw, 44px); white-space: nowrap; inset: auto 10px 26px; }
+}
+/* title cards fade in, one thing after another */
+@media (prefers-reduced-motion: no-preference) {
+  .ti :is(h1, p, .actions), .board-note, .board-posters li, .fan li { animation: ti-in .6s cubic-bezier(.2, .8, .2, 1) var(--d, 0s) backwards; }
+  .board-posters li { --d: calc(var(--n) * .045s); }
+  .board-note { --d: .5s; }
+  .board-note h1 { animation: none; }
+  .ti-books .actions { --d: .2s; }
+  .fan li { --d: calc(.3s + (var(--i) + 3) * .07s); }
+}
+@keyframes ti-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes ti-fade { from { opacity: 0; } }
+
+/* 17 Dec: "How do we know what problems to work on?": circles drawn with a pen, coloured in with crayon, and a
+   handwritten-looking checklist instead of pill buttons. Labels in EB Garamond (effectivealtruism.org's heading font). */
+#prioritise .lens-c, #prioritise .lens-c.off { fill: none; stroke: none; }
+#prioritise .lens-c.off { opacity: .3; }
+.lens-hit { fill: transparent; transition: fill .2s ease; }
+.lens-c:hover .lens-hit { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
+.lens-pen { fill: var(--ink); }
+#prioritise .lens-t { font: 700 23.5px/1 "EB Garamond", var(--serif); letter-spacing: 0; text-transform: none; }
+/* big and solvable side by side, overlooked centred underneath */
+#prioritise .toggles { display: grid; grid-template-columns: auto auto; gap: 8px 30px; justify-content: center; }
+#prioritise #t-overlooked { grid-column: 1 / -1; justify-self: center; }
+#prioritise .toggle:is([aria-pressed="true"], [aria-pressed="false"]), #prioritise .toggle:is([aria-pressed="true"], [aria-pressed="false"]):hover { display: flex; align-items: center; gap: 14px; padding: 4px 6px; border: 0; border-radius: 4px; background: none; box-shadow: none; transform: none; color: inherit; font: 700 27px/1.2 "EB Garamond", var(--serif); }
+#prioritise .toggle::before { content: none; }
+#prioritise .toggle svg { flex: none; width: 34px; height: 32px; overflow: visible; }
+#prioritise .toggle path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#prioritise .toggle:hover .tb { fill: rgba(255, 217, 31, .45); }
+#prioritise .toggle .tk { stroke: #d99a00; stroke-width: 4.6; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .25s ease; }
+:root[data-theme="dark"] #prioritise .toggle .tk { stroke: #ffd91f; }
+#prioritise .toggle[aria-pressed="false"] .tk { stroke-dashoffset: 1.01; opacity: 0; }
+@media (min-width: 1180px) { #prioritise .toggle-row { gap: 26px; justify-content: center; } #prioritise .toggle-row .lens-tap { width: auto; margin: 0 -60px 0 0; } }
+.ti-us + .band { padding-top: 24px; }   /* the title in the photo belongs to this text */
+
+/* 17 Dec: the week bar is a plain line of text, with a pen circle round the week you are on (was boxes with dots) */
+.strip { display: flex; justify-content: space-between; align-items: center; list-style: none; margin: 0; padding: 0; font: 700 25px/1 var(--display); }
+.strip li { position: relative; }
+.strip a { display: block; padding: 9px 13px; color: var(--ink); text-decoration: none; }
+.strip li[data-wk="ow"] a { padding-left: 0; }
+.strip a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.strip .wk-s { display: none; }
+.strip .loop { position: absolute; inset: -2px -7px; width: calc(100% + 14px); height: calc(100% + 4px); max-width: none; overflow: visible; pointer-events: none; }
+.strip li[data-wk="ow"] .loop { left: -16px; width: calc(100% + 20px); }
+.strip .loop path { fill: none; stroke: #e5a700; stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity .15s ease; }
+:root[data-theme="dark"] .strip .loop path { stroke: #ffd91f; }
+.strip li.is-now .loop path { opacity: 1; }
+@media (max-width: 900px) { .strip { font-size: 21px; } .strip a { padding: 8px 9px; } }
+@media (max-width: 640px) {
+  .strip { font-size: 17px; }
+  .strip a { padding: 9px 0; min-width: 25px; text-align: center; }
+  .strip .wk-l { display: none; }
+  .strip .wk-s { display: inline; }
+  .strip .loop, .strip li[data-wk="ow"] .loop { inset: 1px -3px; width: calc(100% + 6px); height: calc(100% - 2px); }
+  .strip .loop path { stroke-width: 2.8; }
+}
+
+/* 17 Dec: these photos have an outline drawn with a pen (was a thin rounded border). .pen wraps the <img>. */
+.pen { display: flow-root; position: relative; }   /* flow-root: the photo's negative margins (pen clip, below) must not collapse through it */
+.pen::after { content: ""; position: absolute; inset: -9px; pointer-events: none; background: var(--pen1) 0 0 / 100% 100% no-repeat; }
+.charity-col:nth-child(2) .pen::after { background-image: var(--pen2); }
+:root { --pen1: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.0%206.2Q75.2%205.8%20112.4%204.7Q149.5%203.6%20186.6%204.6Q223.7%205.6%20260.9%204.3L298.0%203.1M295.5%20-0.0Q295.6%2049.5%20295.5%2074.2Q295.4%2099.0%20295.7%20123.8Q296.0%20148.5%20296.0%20173.3L296.1%20198.0M300.0%20192.6Q225.5%20194.8%20188.3%20194.1Q151.0%20193.5%20113.8%20194.5Q76.5%20195.4%2039.3%20196.3L2.0%20197.2M6.7%20200.0Q5.4%20150.5%205.4%20125.8Q5.3%20101.0%205.9%2076.3Q6.5%2051.5%205.1%2026.7L3.8%202.0%27%20fill%3D%27none%27%20stroke%3D%27%23111%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E"); --pen2: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.0%207.5Q75.2%206.2%20112.4%205.2Q149.5%204.2%20186.6%203.9Q223.8%203.6%20260.9%203.7L298.0%203.8M293.8%200.0Q293.5%2049.5%20293.6%2074.3Q293.7%2099.0%20293.8%20123.7Q294.0%20148.5%20294.9%20173.3L295.7%20198.0M300.0%20192.7Q225.5%20196.1%20188.2%20195.7Q151.0%20195.4%20113.7%20195.7Q76.5%20196.0%2039.2%20196.3L2.0%20196.6M6.0%20200.0Q7.0%20150.5%205.7%20125.7Q4.4%20101.0%205.5%2076.2Q6.7%2051.5%205.3%2026.8L4.0%202.0%27%20fill%3D%27none%27%20stroke%3D%27%23111%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] { --pen1: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.0%206.2Q75.2%205.8%20112.4%204.7Q149.5%203.6%20186.6%204.6Q223.7%205.6%20260.9%204.3L298.0%203.1M295.5%20-0.0Q295.6%2049.5%20295.5%2074.2Q295.4%2099.0%20295.7%20123.8Q296.0%20148.5%20296.0%20173.3L296.1%20198.0M300.0%20192.6Q225.5%20194.8%20188.3%20194.1Q151.0%20193.5%20113.8%20194.5Q76.5%20195.4%2039.3%20196.3L2.0%20197.2M6.7%20200.0Q5.4%20150.5%205.4%20125.8Q5.3%20101.0%205.9%2076.3Q6.5%2051.5%205.1%2026.7L3.8%202.0%27%20fill%3D%27none%27%20stroke%3D%27%23e4f1f0%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E"); --pen2: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.0%207.5Q75.2%206.2%20112.4%205.2Q149.5%204.2%20186.6%203.9Q223.8%203.6%20260.9%203.7L298.0%203.8M293.8%200.0Q293.5%2049.5%20293.6%2074.3Q293.7%2099.0%20293.8%20123.7Q294.0%20148.5%20294.9%20173.3L295.7%20198.0M300.0%20192.7Q225.5%20196.1%20188.2%20195.7Q151.0%20195.4%20113.7%20195.7Q76.5%20196.0%2039.2%20196.3L2.0%20196.6M6.0%20200.0Q7.0%20150.5%205.7%20125.7Q4.4%20101.0%205.5%2076.2Q6.7%2051.5%205.3%2026.8L4.0%202.0%27%20fill%3D%27none%27%20stroke%3D%27%23e4f1f0%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E"); }
+.charity-photo .pen img, .about-photo .pen img { border: 0; border-radius: 0; }
+@media (max-width: 340px) { .strip { font-size: 14px; } .strip a { min-width: 19px; } }
+
+/* What is EA: a board crammed with EA ideas, white in light mode and black in dark mode. On computers it is always shown
+   whole: as wide as the window, or narrower if the window is too short to fit it. Phones show the middle of it. */
+.ti-wie { background: var(--paper); }
+.wie-board { position: relative; box-sizing: border-box; width: max(min(100%, (100svh - 74px) * 2.227), min(100%, 800px)); aspect-ratio: 2450 / 1100; margin: 0 auto; overflow: hidden; border: 10px solid #c3c9cd; container-type: inline-size; background: #f6f8f8; }
+.wie-board img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.wie-board .wie-black { display: none; }
+:root[data-theme="dark"] .wie-board { border-color: #5a3d25; background: #24352f; }
+:root[data-theme="dark"] .wie-board .wie-black { display: block; }
+:root[data-theme="dark"] .wie-board .wie-white { display: none; }
+.wie-board h1 { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; margin: 0; white-space: nowrap; text-align: center; font-size: 4.95cqw; line-height: 1.1; }
+@media (max-width: 800px) { .wie-board { width: 100%; aspect-ratio: auto; height: 560px; } .wie-board h1 { font-size: min(9.8cqw, 60px); } }
+/* board and title appear as one, when site.js says the picture is ready (.on); on their own after 4 s if it never does */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .wie-board, .ti-us { animation: ti-fade .7s ease 4s backwards; }
+  .wie-board.on, .ti-us.on { animation: ti-fade-on .7s ease backwards; }
+  .wie-board.on { animation-duration: .3s; }
+}
+.ti .wie-board h1, .ti.ti-us h1 { animation: none; }
+/* while the board writes itself (site.js): the empty board behind, the writing on a canvas, the finished picture hidden */
+.wie-board.writing { background: url(wie/whiteboard-blank.webp) 50% / cover; }
+:root[data-theme="dark"] .wie-board.writing { background: url(wie/blackboard-blank.webp) 50% / cover; }
+.wie-board.writing img { opacity: 0; }
+.wie-board canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wie-board h1 { z-index: 1; }
+@keyframes ti-fade-on { from { opacity: 0; } }
+
+@media (max-width: 480px) { #prioritise .toggles { gap: 8px 10px; } #prioritise .toggle:is([aria-pressed="true"], [aria-pressed="false"]), #prioritise .toggle:is([aria-pressed="true"], [aria-pressed="false"]):hover { gap: 9px; padding: 4px 2px; font-size: min(5.9vw, 24px); } #prioritise .toggle svg { width: 27px; height: 26px; } }
+
+/* 17 Dec 2026: background colours, the same rule on every page. Two tones that take turns down the page:
+   .ta plain (white paper; deep teal in dark mode) and .tb tinted (pale yellow; lighter teal) with the faint grid.
+   The title card starts the page and the yellow "Come say hi" ends it. No blue or grey sections in light mode. */
+:root { --tone-b: #fcf5d9; --grid: rgba(70, 55, 0, .055); }
+:root[data-theme="dark"] { --tone-b: #0e2b33; --grid: rgba(169, 223, 230, .05); }
+html { background: var(--paper); }
+:root[data-theme="dark"] { background: #0a1e22; }
+html main > section.ta { background: var(--paper); }
+html main > section.tb { background: linear-gradient(var(--grid) 1px, transparent 1px) 50% 0 / 40px 40px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 40px 40px, var(--tone-b); }
+html :is(.hero, .page-hero):not(.nf-hero) .edge path { fill: var(--tone-b); }
+:root[data-theme="dark"] :is(.hero, .page-hero):not(.nf-hero) .edge path { fill: var(--tone-b); }
+
+/* light mode: the home, event and 404 title sections are light too (they were dark teal); dark mode keeps the teal */
+:root:not([data-theme="dark"]) :is(.hero, .page-hero) {
+  --ink: #111111; --ink-soft: #4b4b4b; --line: #d9d9d6; --night: #fafaf8; --night-shadow: #111111; --wash: #efefec; --mist: #6b6b64; --gold: #c48a00;
+  background-color: var(--paper); color: var(--ink);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 40px 40px;
+}
+:root:not([data-theme="dark"]) :is(.hero, .page-hero)::after { background: radial-gradient(var(--spot-r, 170px) circle at var(--mx, -999px) var(--my, -999px), rgba(255, 218, 31, .2), transparent 100%); }
+:root:not([data-theme="dark"]) :is(.hero, .page-hero, .page-hero.band-night) h1 { color: var(--ink); }
+:root:not([data-theme="dark"]) :is(.hero, .page-hero) :is(.lede, .hero-note) { color: #333; }
+:root:not([data-theme="dark"]) .hero-note b { color: var(--ink); }
+:root:not([data-theme="dark"]) .page-hero.band-night a:is(.evp-back, :not(.btn)) { color: var(--ink); }
+:root:not([data-theme="dark"]) .on-dark .btn-ghost { color: var(--ink); border-color: var(--ink); }
+:root:not([data-theme="dark"]) .on-dark .btn-ghost:hover { background: var(--ink); color: #fff; }
+:root:not([data-theme="dark"]) .hero h1 .mg { color: var(--gold); }
+:root:not([data-theme="dark"]) .hero h1 .was path { stroke: #f0b000; }
+:root:not([data-theme="dark"]) .hero .kind { color: #a87700; }
+
+/* the three tick boxes sit centred under "Three questions"; on wide screens the note stands to the right of that heading */
+#prioritise .toggle-row { position: relative; flex-direction: column-reverse; gap: 0; }
+#prioritise .toggle-row .lens-tap { position: static; width: auto; margin: 0 0 14px; }
+#prioritise .lens-tap svg { display: none; }
+@media (min-width: 1180px) {
+  #prioritise .toggle-row .lens-tap { position: absolute; top: -46px; left: calc(50% + 138px); margin: 0; white-space: nowrap; }
+  #prioritise .lens-tap svg { display: block; }
+}
+
+/* 17 Dec 2026: every page is on cream paper (body class "paper"). On the home page the title section is smooth and plain; a thick pen line
+   right across the screen, and the change to grainy cream paper, set it apart from everything below. Thinner pen lines,
+   also right across, between the other sections. Files: assets/paper/. */
+.paper { --sheet: #f8f3e8; }
+:root[data-theme="dark"] .paper { --sheet: #0d252b; }
+.paper main { background: url(paper/grain.webp) 50% 0 / 560px, var(--sheet); }
+:root[data-theme="dark"] .paper main { background: url(paper/grain-d.webp) 50% 0 / 560px, var(--sheet); }
+html .paper main > section.band:not(.band-sun) { background: none; position: relative; }
+:root:not([data-theme="dark"]) .home .hero { background: #fff; }
+:root[data-theme="dark"] .home .hero { background: #04161a; }
+html .home .hero .pen-edge { height: 40px; overflow: visible; }
+/* the paper, grain and all, comes right up to that line */
+.home .hero + section::before { content: ""; position: absolute; top: -39px; left: 0; right: 0; height: 40px; background: url(paper/grain.webp) 50% 0 / 560px, var(--sheet); -webkit-mask: url(paper/edge.svg) 0 0 / 100% 100% no-repeat; mask: url(paper/edge.svg) 0 0 / 100% 100% no-repeat; }
+:root[data-theme="dark"] .home .hero + section::before { background-image: url(paper/grain-d.webp); }
+html .home .hero .pen-edge .ln { fill: none; stroke: #111; stroke-width: 5; vector-effect: non-scaling-stroke; }
+:root[data-theme="dark"] .home .hero .pen-edge .ln { stroke: #e6f1ef; }
+/* Between sections (17 Dec 2026): no longer the same line everywhere. Each section's class says what comes before it:
+   nothing = just space, the same topic carries on; sep-line = a pen line, a new topic (about one a page);
+   sheet = the page's main thing, on its own torn sheet of whiter paper laid on top (edges: tools/torn_paper.py). */
+.paper main > :is(.ti-books, .evp-hero) + section.band::before, .paper main > section.sep-line::before { content: ""; position: absolute; top: -9px; left: 0; right: 0; height: 18px; background: url(paper/line.svg) 50% 0 / 2400px 18px repeat-x; }
+:root[data-theme="dark"] .paper main > :is(.ti-books, .evp-hero) + section.band::before, :root[data-theme="dark"] .paper main > section.sep-line::before { background-image: url(paper/line-dark.svg); }
+.paper main > section.sheet { z-index: 0; --white: #fffdf8; }
+:root[data-theme="dark"] .paper main > section.sheet { --white: #17373e; }
+.paper main > section.sheet::before, .paper main > section.sheet::after { content: ""; position: absolute; inset: -24px 0; z-index: -1; pointer-events: none; }
+.paper main > section.sheet::before { background: url(paper/torn-top-rim.svg) 50% 0 / 2400px 44px repeat-x, url(paper/torn-bottom-rim.svg) 50% 100% / 2400px 44px repeat-x; }
+:root[data-theme="dark"] .paper main > section.sheet::before { background-image: url(paper/torn-top-rim-dark.svg), url(paper/torn-bottom-rim-dark.svg); }
+.paper main > section.sheet::after { background: url(paper/grain.webp) 50% 0 / 560px, var(--white);
+  -webkit-mask: url(paper/torn-top.svg) 50% 0 / 2400px 44px repeat-x, url(paper/torn-bottom.svg) 50% 100% / 2400px 44px repeat-x, linear-gradient(#000, #000) 0 43px / 100% calc(100% - 86px) no-repeat;
+  mask: url(paper/torn-top.svg) 50% 0 / 2400px 44px repeat-x, url(paper/torn-bottom.svg) 50% 100% / 2400px 44px repeat-x, linear-gradient(#000, #000) 0 43px / 100% calc(100% - 86px) no-repeat; }
+:root[data-theme="dark"] .paper main > section.sheet::after { background-image: url(paper/grain-d.webp); }
+/* a sheet right above the yellow band runs under it */
+.paper main > section.sheet:has(+ .band-sun)::before, .paper main > section.sheet:has(+ .band-sun)::after { bottom: 0; }
+.paper main > section.sheet:has(+ .band-sun)::after { -webkit-mask-position: 50% 0, 50% 200px, 0 43px; mask-position: 50% 0, 50% 200px, 0 43px; -webkit-mask-size: 2400px 44px, 2400px 44px, 100% 100%; mask-size: 2400px 44px, 2400px 44px, 100% 100%; }
+html .paper .ti-wie { background: none; }
+.paper .vid-band { padding-bottom: clamp(48px, 5vw, 72px); }
+.sum-row { display: flex; justify-content: center; margin-top: 18px; }   /* home: Learn more, centred */
+.sum-row .more { margin: 0; }
+
+/* Venn diagram: watercolour (site.js); paler until all three are ticked */
+#lens-region { pointer-events: none; }
+#lens-region .paint { opacity: .5; }
+#lens-region .paint.full { opacity: 1; }
+
+
+/* the empty tooltip used to wait below the footer and made every page 22px too tall, leaving a strip under the yellow (site.js places it when shown) */
+#tip { top: 0; left: 0; }
+.foot { overflow: clip; }
+
+/* the rest of the site on the same paper (17 Dec 2026). The title card is each page's one special thing. */
+html .paper main > .ti:is(.ti-books, .ti-us) { background: none; }
+html .paper main > .page-hero.page-hero.page-hero { background: none; overflow: visible; }
+html .paper main > .page-hero.page-hero.page-hero::after { display: none; }
+html .paper .evp-hero .wrap { padding-bottom: 52px; }
+/* About us: the photo melts into the paper itself (same grain, same position as the page's) */
+.paper .ti-us::after { inset: 0; height: 100%; background: url(paper/grain.webp) 50% 0 / 560px, var(--sheet); -webkit-mask: linear-gradient(to top, #000 8%, rgba(0, 0, 0, .8) 19.2%, transparent 40%); mask: linear-gradient(to top, #000 8%, rgba(0, 0, 0, .8) 19.2%, transparent 40%); }
+:root[data-theme="dark"] .paper .ti-us::after { background: url(paper/grain-d.webp) 50% 0 / 560px, var(--sheet); }
+@media (max-width: 800px) { .paper .ti-us::after { -webkit-mask: linear-gradient(to top, #000 88px, transparent 210px); mask: linear-gradient(to top, #000 88px, transparent 210px); } }
+/* Events: the week bar is a strip of the same paper with a pen line under it */
+html .paper .strip-bar { background: url(paper/grain.webp) 50% 0 / 560px, var(--sheet); -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; }
+:root[data-theme="dark"] .paper .strip-bar { background: url(paper/grain-d.webp) 50% 0 / 560px, var(--sheet); }
+.paper .strip-bar::after { content: ""; position: absolute; bottom: -9px; left: 0; right: 0; height: 18px; background: url(paper/line.svg) 50% 0 / 2400px 18px repeat-x; pointer-events: none; }
+:root[data-theme="dark"] .paper .strip-bar::after { background-image: url(paper/line-dark.svg); }
+.paper .ti-books + .fs-about { padding-top: clamp(56px, 6.2vw, 88px); }
+
+/* What is EA, the three problems (17 Dec 2026): rows like a magazine's contents page, no boxes */
+.area { display: grid; grid-template-columns: 46% minmax(0, 1fr); gap: 44px; align-items: center; padding: 34px 0; border-top: 1.5px solid var(--ink); }
+.area:last-child { border-bottom: 1.5px solid var(--ink); }
+.area .yt { border: 0; border-radius: 0; }
+.area .yt .play { left: 14px; top: auto; bottom: 12px; width: 36px; height: 36px; margin: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.area .yt .play::after { display: none; }
+.area .yt .play svg { display: block; width: 36px; height: 36px; fill: #fff; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .8)); }
+.area .area-tag { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+.area h3 { margin: 6px 0 10px; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.28; text-wrap: balance; }
+.area p:not(.area-tag) { margin: 0 0 16px; max-width: 34em; font-size: 17px; line-height: 1.55; }
+.area a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+@media (max-width: 760px) { .area { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 0; } }
+
+/* About us: names written on the photo, each opens that person's pop-up (17 Dec 2026). .us-pic is exactly the photo, so cqw = 1% of the photo's width */
+.ti-us .us-pic { position: absolute; left: 0; top: 0; width: 100%; margin-top: -24%; container-type: inline-size; --up: 240; }
+.ti-us .us-pic img { position: static; width: 100%; height: auto; }
+.ti-us::after { pointer-events: none; }
+.who { position: absolute; z-index: 2; left: calc(var(--x) * .1cqw); top: calc((var(--y) + var(--up)) * .1cqw); translate: -50% -100%; margin: 0; padding: 4px 8px; border: 0; background: none; cursor: pointer; text-align: center; white-space: nowrap; color: #fff; font-family: "Shantell Sans", cursive; line-height: 1.1; text-shadow: 0 0 3px rgba(8, 22, 8, .75), 0 1px 8px rgba(8, 22, 8, .55); transition: color .15s, scale .15s; }
+.who b { display: block; font-size: clamp(15.5px, 2cqw, 42px); font-weight: 700; }
+.who span { display: block; font-size: clamp(11px, 1.2cqw, 25px); font-weight: 500; }
+.who:hover, .who:has(+ .who-face:hover), .who:focus-visible { color: var(--sun); scale: 1.07; }
+.who:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.who-face { position: absolute; left: calc(var(--x) * .1cqw); top: calc((var(--y) + var(--up)) * .1cqw); width: 7cqw; height: 10cqw; translate: -50% -50%; border-radius: 50%; cursor: pointer; }
+.who-arrows { position: absolute; inset: 0; width: 100%; height: auto; pointer-events: none; overflow: visible; }
+.who-arrows g { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; transform: translateY(240px); filter: drop-shadow(0 0 2px rgba(8, 22, 8, .6)); }
+.who-arrows .p { display: none; }
+.who-arrows path { marker-end: url(#who-tip); }
+.who-arrows marker path { marker-end: none; }
+@media (max-width: 800px) {
+  .ti-us { --pw: max(100vw, 620px); height: max(420px, 62vw); }
+  .ti-us .us-pic { width: var(--pw); left: calc(50% - var(--pw) / 2); margin-top: calc(var(--pw) * -.15); --up: 150; }
+  .who { left: calc(var(--px) * .1cqw); top: calc((var(--py) + var(--up)) * .1cqw); padding: 2px 4px; }
+  .who-face { margin-top: 9cqw; }
+  .who b { font-size: 2.5cqw; }
+  .who span { display: none; }
+  .who-arrows .d { display: none; }
+  .who-arrows .p { display: block; stroke-width: 2.6; transform: translateY(150px); }
+}
+/* the subcommittee part has its own section now */
+.sheet > .wrap > .subcomm-panel:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* "Come say hi." a touch smaller now it is all bold (17 Dec 2026) */
+.join h2 { font-size: clamp(37px, 5.8vw, 76px); }
+@media (max-width: 800px) { .join h2 { font-size: min((100vw - 152px) * .158, 44px); } }
+
+/* 18 Dec 2026: the same topic carrying on (no sep-line or sheet on the second section): a short pen stroke, about the width of
+   the text, centred in a smaller gap. The user picked it from three mock-ups (just space / short stroke / full line).
+   Both sections get the same padding so the stroke sits halfway; :not(#x) only lifts these over the id rules (#more, #example). */
+.paper main > section.band:not(.band-sun, .sheet):not(#x):has(+ section.band:not(.band-sun, .sheet, .sep-line, .past-band)) { padding-bottom: clamp(36px, 4.4vw, 56px); }
+.paper main > section.band:not(.band-sun, .sheet) + section.band:not(.band-sun, .sheet, .sep-line, .past-band):not(#x) { padding-top: clamp(36px, 4.4vw, 56px); }
+.paper main > section.band:not(.band-sun, .sheet) + section.band:not(.band-sun, .sheet, .sep-line, .past-band)::before { content: ""; position: absolute; top: -9px; left: 50%; translate: -50% 0; width: min(568px, 72%); height: 18px; background: url(paper/stroke.svg) 50% 0 / 100% 18px no-repeat; }
+:root[data-theme="dark"] .paper main > section.band:not(.band-sun, .sheet) + section.band:not(.band-sun, .sheet, .sep-line, .past-band)::before { background-image: url(paper/stroke-dark.svg); }
+
+/* pen clip: made by tools/pen_clip.py from --pen1 / --pen2; the photo stops at the middle of its drawn lines */
+.pen img { width: calc(100% + 16px); max-width: none; margin: -8px; clip-path: polygon(calc(1.34% + -0.97px) calc(3.09% + -0.94px), calc(6.32% + -0.87px) calc(3.04% + -0.94px), calc(11.93% + -0.76px) calc(2.98% + -0.94px), calc(17.15% + -0.66px) calc(2.90% + -0.94px), calc(21.98% + -0.56px) calc(2.81% + -0.94px), calc(26.43% + -0.47px) calc(2.71% + -0.95px), calc(30.50% + -0.39px) calc(2.60% + -0.95px), calc(34.17% + -0.32px) calc(2.48% + -0.95px), calc(37.47% + -0.25px) calc(2.35% + -0.95px), calc(40.56% + -0.19px) calc(2.23% + -0.96px), calc(43.65% + -0.13px) calc(2.14% + -0.96px), calc(46.74% + -0.07px) calc(2.09% + -0.96px), calc(49.83% + -0.00px) calc(2.06% + -0.96px), calc(52.92% + 0.06px) calc(2.07% + -0.96px), calc(56.02% + 0.12px) calc(2.12% + -0.96px), calc(59.11% + 0.18px) calc(2.19% + -0.96px), calc(62.20% + 0.24px) calc(2.30% + -0.95px), calc(65.29% + 0.31px) calc(2.41% + -0.95px), calc(68.39% + 0.37px) calc(2.48% + -0.95px), calc(71.48% + 0.43px) calc(2.51% + -0.95px), calc(74.58% + 0.49px) calc(2.51% + -0.95px), calc(77.67% + 0.55px) calc(2.48% + -0.95px), calc(80.77% + 0.62px) calc(2.40% + -0.95px), calc(83.87% + 0.68px) calc(2.29% + -0.95px), calc(86.97% + 0.74px) calc(2.15% + -0.96px), calc(98.50% + 0.97px) calc(1.59% + -0.97px), calc(98.51% + 0.97px) calc(5.99% + -0.88px), calc(98.51% + 0.97px) calc(11.60% + -0.77px), calc(98.52% + 0.97px) calc(16.82% + -0.66px), calc(98.52% + 0.97px) calc(21.65% + -0.57px), calc(98.52% + 0.97px) calc(26.09% + -0.48px), calc(98.51% + 0.97px) calc(30.15% + -0.40px), calc(98.51% + 0.97px) calc(33.82% + -0.32px), calc(98.50% + 0.97px) calc(37.10% + -0.26px), calc(98.49% + 0.97px) calc(40.20% + -0.20px), calc(98.49% + 0.97px) calc(43.30% + -0.13px), calc(98.49% + 0.97px) calc(46.40% + -0.07px), calc(98.50% + 0.97px) calc(49.50% + -0.01px), calc(98.51% + 0.97px) calc(52.60% + 0.05px), calc(98.52% + 0.97px) calc(55.70% + 0.11px), calc(98.54% + 0.97px) calc(58.80% + 0.18px), calc(98.57% + 0.97px) calc(61.90% + 0.24px), calc(98.59% + 0.97px) calc(64.99% + 0.30px), calc(98.61% + 0.97px) calc(68.08% + 0.36px), calc(98.63% + 0.97px) calc(71.17% + 0.42px), calc(98.64% + 0.97px) calc(74.26% + 0.49px), calc(98.65% + 0.97px) calc(77.36% + 0.55px), calc(98.66% + 0.97px) calc(80.45% + 0.61px), calc(98.67% + 0.97px) calc(83.55% + 0.67px), calc(98.67% + 0.97px) calc(86.65% + 0.73px), calc(98.69% + 0.97px) calc(96.35% + 0.93px), calc(93.99% + 0.88px) calc(96.55% + 0.93px), calc(88.36% + 0.77px) calc(96.76% + 0.94px), calc(83.12% + 0.66px) calc(96.92% + 0.94px), calc(78.27% + 0.57px) calc(97.04% + 0.94px), calc(73.82% + 0.48px) calc(97.11% + 0.94px), calc(69.74% + 0.39px) calc(97.13% + 0.94px), calc(66.06% + 0.32px) calc(97.11% + 0.94px), calc(62.77% + 0.26px) calc(97.05% + 0.94px), calc(59.66% + 0.19px) calc(96.99% + 0.94px), calc(56.55% + 0.13px) calc(96.95% + 0.94px), calc(53.45% + 0.07px) calc(96.94% + 0.94px), calc(50.34% + 0.01px) calc(96.95% + 0.94px), calc(47.24% + -0.06px) calc(96.99% + 0.94px), calc(44.14% + -0.12px) calc(97.05% + 0.94px), calc(41.03% + -0.18px) calc(97.14% + 0.94px), calc(37.93% + -0.24px) calc(97.25% + 0.95px), calc(34.83% + -0.30px) calc(97.36% + 0.95px), calc(31.72% + -0.37px) calc(97.48% + 0.95px), calc(28.61% + -0.43px) calc(97.59% + 0.95px), calc(25.51% + -0.49px) calc(97.70% + 0.95px), calc(22.40% + -0.55px) calc(97.81% + 0.96px), calc(19.30% + -0.61px) calc(97.93% + 0.96px), calc(16.20% + -0.68px) calc(98.04% + 0.96px), calc(13.10% + -0.74px) calc(98.15% + 0.96px), calc(2.21% + -0.96px) calc(98.54% + 0.97px), calc(2.13% + -0.96px) calc(94.01% + 0.88px), calc(2.04% + -0.96px) calc(88.40% + 0.77px), calc(1.97% + -0.96px) calc(83.18% + 0.66px), calc(1.91% + -0.96px) calc(78.35% + 0.57px), calc(1.86% + -0.96px) calc(73.91% + 0.48px), calc(1.83% + -0.96px) calc(69.85% + 0.40px), calc(1.81% + -0.96px) calc(66.18% + 0.32px), calc(1.80% + -0.96px) calc(62.90% + 0.26px), calc(1.80% + -0.96px) calc(59.80% + 0.20px), calc(1.80% + -0.96px) calc(56.70% + 0.13px), calc(1.81% + -0.96px) calc(53.61% + 0.07px), calc(1.82% + -0.96px) calc(50.51% + 0.01px), calc(1.85% + -0.96px) calc(47.42% + -0.05px), calc(1.88% + -0.96px) calc(44.33% + -0.11px), calc(1.92% + -0.96px) calc(41.24% + -0.18px), calc(1.97% + -0.96px) calc(38.15% + -0.24px), calc(2.01% + -0.96px) calc(35.05% + -0.30px), calc(2.02% + -0.96px) calc(31.95% + -0.36px), calc(2.02% + -0.96px) calc(28.85% + -0.42px), calc(2.00% + -0.96px) calc(25.75% + -0.48px), calc(1.96% + -0.96px) calc(22.65% + -0.55px), calc(1.89% + -0.96px) calc(19.55% + -0.61px), calc(1.81% + -0.96px) calc(16.45% + -0.67px), calc(1.70% + -0.97px) calc(13.35% + -0.73px)); }
+.charity-col:nth-child(2) .pen img { clip-path: polygon(calc(1.43% + -0.97px) calc(3.72% + -0.93px), calc(6.32% + -0.87px) calc(3.59% + -0.93px), calc(11.93% + -0.76px) calc(3.43% + -0.93px), calc(17.15% + -0.66px) calc(3.28% + -0.93px), calc(21.98% + -0.56px) calc(3.14% + -0.94px), calc(26.43% + -0.47px) calc(3.00% + -0.94px), calc(30.50% + -0.39px) calc(2.86% + -0.94px), calc(34.17% + -0.32px) calc(2.73% + -0.95px), calc(37.47% + -0.25px) calc(2.60% + -0.95px), calc(40.56% + -0.19px) calc(2.48% + -0.95px), calc(43.65% + -0.13px) calc(2.37% + -0.95px), calc(46.74% + -0.07px) calc(2.27% + -0.95px), calc(49.83% + -0.00px) calc(2.19% + -0.96px), calc(52.92% + 0.06px) calc(2.11% + -0.96px), calc(56.02% + 0.12px) calc(2.05% + -0.96px), calc(59.11% + 0.18px) calc(1.99% + -0.96px), calc(62.20% + 0.24px) calc(1.95% + -0.96px), calc(65.30% + 0.31px) calc(1.92% + -0.96px), calc(68.40% + 0.37px) calc(1.89% + -0.96px), calc(71.50% + 0.43px) calc(1.87% + -0.96px), calc(74.59% + 0.49px) calc(1.85% + -0.96px), calc(77.69% + 0.55px) calc(1.84% + -0.96px), calc(80.78% + 0.62px) calc(1.84% + -0.96px), calc(83.87% + 0.68px) calc(1.84% + -0.96px), calc(86.97% + 0.74px) calc(1.85% + -0.96px), calc(97.93% + 0.96px) calc(1.89% + -0.96px), calc(97.91% + 0.96px) calc(5.99% + -0.88px), calc(97.89% + 0.96px) calc(11.60% + -0.77px), calc(97.88% + 0.96px) calc(16.83% + -0.66px), calc(97.87% + 0.96px) calc(21.66% + -0.57px), calc(97.86% + 0.96px) calc(26.11% + -0.48px), calc(97.86% + 0.96px) calc(30.18% + -0.40px), calc(97.86% + 0.96px) calc(33.86% + -0.32px), calc(97.87% + 0.96px) calc(37.15% + -0.26px), calc(97.88% + 0.96px) calc(40.24% + -0.20px), calc(97.88% + 0.96px) calc(43.32% + -0.13px), calc(97.89% + 0.96px) calc(46.41% + -0.07px), calc(97.90% + 0.96px) calc(49.50% + -0.01px), calc(97.91% + 0.96px) calc(52.59% + 0.05px), calc(97.92% + 0.96px) calc(55.67% + 0.11px), calc(97.93% + 0.96px) calc(58.76% + 0.18px), calc(97.93% + 0.96px) calc(61.85% + 0.24px), calc(97.95% + 0.96px) calc(64.95% + 0.30px), calc(97.98% + 0.96px) calc(68.05% + 0.36px), calc(98.02% + 0.96px) calc(71.15% + 0.42px), calc(98.06% + 0.96px) calc(74.25% + 0.49px), calc(98.11% + 0.96px) calc(77.35% + 0.55px), calc(98.16% + 0.96px) calc(80.45% + 0.61px), calc(98.23% + 0.96px) calc(83.55% + 0.67px), calc(98.30% + 0.97px) calc(86.65% + 0.73px), calc(98.51% + 0.97px) calc(96.45% + 0.93px), calc(93.99% + 0.88px) calc(96.75% + 0.93px), calc(88.36% + 0.77px) calc(97.08% + 0.94px), calc(83.12% + 0.66px) calc(97.36% + 0.95px), calc(78.27% + 0.57px) calc(97.57% + 0.95px), calc(73.80% + 0.48px) calc(97.73% + 0.95px), calc(69.73% + 0.39px) calc(97.83% + 0.96px), calc(66.04% + 0.32px) calc(97.87% + 0.96px), calc(62.73% + 0.25px) calc(97.85% + 0.96px), calc(59.63% + 0.19px) calc(97.82% + 0.96px), calc(56.53% + 0.13px) calc(97.79% + 0.96px), calc(53.43% + 0.07px) calc(97.78% + 0.96px), calc(50.32% + 0.01px) calc(97.78% + 0.96px), calc(47.22% + -0.06px) calc(97.78% + 0.96px), calc(44.11% + -0.12px) calc(97.79% + 0.96px), calc(41.01% + -0.18px) calc(97.82% + 0.96px), calc(37.90% + -0.24px) calc(97.85% + 0.96px), calc(34.80% + -0.30px) calc(97.89% + 0.96px), calc(31.70% + -0.37px) calc(97.93% + 0.96px), calc(28.60% + -0.43px) calc(97.96% + 0.96px), calc(25.49% + -0.49px) calc(98.00% + 0.96px), calc(22.39% + -0.55px) calc(98.04% + 0.96px), calc(19.28% + -0.61px) calc(98.08% + 0.96px), calc(16.17% + -0.68px) calc(98.11% + 0.96px), calc(13.07% + -0.74px) calc(98.15% + 0.96px), calc(2.02% + -0.96px) calc(98.28% + 0.97px), calc(2.07% + -0.96px) calc(94.01% + 0.88px), calc(2.12% + -0.96px) calc(88.40% + 0.77px), calc(2.14% + -0.96px) calc(83.17% + 0.66px), calc(2.14% + -0.96px) calc(78.34% + 0.57px), calc(2.12% + -0.96px) calc(73.89% + 0.48px), calc(2.07% + -0.96px) calc(69.82% + 0.40px), calc(2.00% + -0.96px) calc(66.14% + 0.32px), calc(1.90% + -0.96px) calc(62.85% + 0.26px), calc(1.80% + -0.96px) calc(59.76% + 0.20px), calc(1.73% + -0.97px) calc(56.67% + 0.13px), calc(1.69% + -0.97px) calc(53.58% + 0.07px), calc(1.67% + -0.97px) calc(50.49% + 0.01px), calc(1.67% + -0.97px) calc(47.39% + -0.05px), calc(1.70% + -0.97px) calc(44.30% + -0.11px), calc(1.75% + -0.96px) calc(41.20% + -0.18px), calc(1.83% + -0.96px) calc(38.10% + -0.24px), calc(1.92% + -0.96px) calc(35.01% + -0.30px), calc(1.98% + -0.96px) calc(31.93% + -0.36px), calc(2.01% + -0.96px) calc(28.84% + -0.42px), calc(2.02% + -0.96px) calc(25.75% + -0.48px), calc(1.99% + -0.96px) calc(22.66% + -0.55px), calc(1.95% + -0.96px) calc(19.57% + -0.61px), calc(1.87% + -0.96px) calc(16.49% + -0.67px), calc(1.77% + -0.96px) calc(13.40% + -0.73px)); }
+
+
+/* 18 Dec 2026: events page: each week's name sits above its events, not beside them (the user's pick after the mock-ups) */
+.timeline.pg-list .wk.pg-wk { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+/* ...and three events fit across (no week has more), so on computers nothing hides behind the arrows */
+@media (min-width: 900px) { .pg-body .ev-car .ev-box { flex-basis: calc((100% - 36px) / 3); } }
+
+/* 18 Dec 2026: name pop-up on About us = "interview" (picked from 4 mock-ups): paper card, photo in a pen frame on the left,
+   name, degree, "why I joined" as the big quote, then interests and the problem side by side. No role line (the photo labels
+   already say it), and the labels are plain Merriweather, not spaced capitals. */
+.person-pop { width: min(900px, calc(100vw - 32px)); border: 0; border-radius: 0; background: url(paper/grain.webp) 0 0 / 560px, #fffdf8; box-shadow: 0 30px 60px -20px #000c; }
+:root[data-theme="dark"] .person-pop { background: url(paper/grain-d.webp) 0 0 / 560px, #17373e; }
+.person-pop:focus, .person-pop:focus-visible { outline: none; }
+.person-pop .pp-grid { grid-template-columns: 270px minmax(0, 1fr); gap: 46px; padding: 46px 50px 48px; align-items: start; text-align: left; }
+.person-pop .pen .pp-photo { width: calc(100% + 16px); max-width: none; margin: -8px; height: auto; aspect-ratio: 3 / 4; border: 0; border-radius: 0; background: none; }
+.person-pop .pp-text { justify-items: start; gap: 4px; }
+.person-pop .pp-text .role { display: none; }
+.person-pop .pp-text h3 { font: 800 42px/1.05 var(--display); letter-spacing: -.015em; }
+.person-pop .pp-text .study { margin-top: 4px; font-size: 15px; }
+.person-pop .pp-more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 28px; width: 100%; margin-top: 22px; padding-top: 0; border-top: 0; justify-items: start; }
+.person-pop .pp-more > :nth-child(5) { display: none; }
+.person-pop .pp-more > p:nth-child(6):not(.hand) { order: -1; grid-column: 1 / -1; position: relative; margin: 0 0 22px; padding: 20px 0 20px 44px; border-block: 1.5px solid var(--ink); font: 700 21px/1.45 var(--display); font-style: normal; color: var(--ink); }
+.person-pop .pp-more > :nth-child(6)::before { content: "\201C"; position: absolute; left: -2px; top: 4px; font: 800 64px/1 var(--display); color: #e0b400; }
+.person-pop .pp-more > :nth-child(1) { grid-area: 2 / 1; } .person-pop .pp-more > :nth-child(2) { grid-area: 3 / 1; }
+.person-pop .pp-more > :nth-child(3) { grid-area: 2 / 2; } .person-pop .pp-more > :nth-child(4) { grid-area: 3 / 2; }
+.person-pop .pp-more .hand { margin: 0; font: 700 15px/1.35 var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); white-space: nowrap; }
+.person-pop .pp-more p:not(.hand) { font: 16.5px/1.5 var(--body); color: var(--ink-soft); }
+@media (max-width: 700px) {
+  .person-pop .pp-grid { grid-template-columns: 1fr; justify-items: start; gap: 24px; padding: 34px 24px 30px; }
+  .person-pop .pp-pen { width: 170px; }
+  .person-pop .pp-text h3 { font-size: 32px; }
+  .person-pop .pp-more { grid-template-columns: 1fr; }
+  .person-pop .pp-more > * { grid-area: auto !important; }
+  .person-pop .pp-more > :nth-child(3) { margin-top: 12px; }
+  .person-pop .pp-more > p:nth-child(6):not(.hand) { font-size: 18.5px; padding-left: 36px; }
+  .person-pop .pp-more > :nth-child(6)::before { font-size: 52px; }
+}
+
+/* 18 Dec 2026: About us, "Want to join?": the three subcommittee teams in columns (picked from 3 mock-ups) */
+.subcomm-inner > .sub-teams { grid-column: 1 / -1; margin-top: 0; }
+.subcomm-panel .sub-teams p { grid-column: auto; text-align: left; }
+.subcomm-panel .sub-teams p.sub-lead { margin: 0 0 20px; font-size: 17px; color: var(--ink); }
+.sub-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.sub-team { }
+.sub-team h3 { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 2.6px solid var(--ink); font: 800 24px/1.15 var(--display); }   /* the name sits above its line */
+.subcomm-panel .sub-team p { margin: 0 0 10px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+@media (max-width: 800px) { .sub-cols { grid-template-columns: 1fr; gap: 26px; } }
+
+/* 18 Dec 2026: the noticeboard is UNSW yellow felt (the blue one recoloured: pinboard-yellow-*.webp; the blue files stay for going back).
+   Dark mode uses a muted gold, the same family as the dark "Come say hi" band, so it sits on the teal page instead of glaring. */
+.ti-board { background: #eacb22 url(events/pinboard-yellow-light.webp) 50% 50% / cover; }
+:root[data-theme="dark"] .ti-board { background: #b08f18 url(events/pinboard-yellow-dark.webp) 50% 50% / cover; }
+/* 18 Dec 2026: the strike through "good" in the home title, centred on the word: its box is narrower than the drawn letters,
+   so the line is sized in em (follows the font size) rather than as a share of that box */
+.hero h1 .was svg { left: 0; width: calc(100% + .3em); }
+/* 18 Dec 2026: "So, what are some of the problems we work on?" stays on one line: it shrinks with the space it has
+   (the line is about 21.9 times its font size wide) */
+.upcoming-head:has(> h2.one-line) { container-type: inline-size; }
+@media (min-width: 761px) { #causes .upcoming-head h2.one-line { font-size: min(50px, 100cqw / 23.2); white-space: nowrap; } }   /* phones: it wraps, at the usual heading size */

@@ -10,7 +10,7 @@ meta keys (all strings; values are inserted as-is, so write them already HTML-es
   og_title     optional, defaults to title (home uses its own)
   fonts        key of FONTS below (the pages load different Google Fonts sets)
   nav          which navbar item is current: what-is-ea.html, events.html, fellowship.html, team.html or "" for none
-  body_class   optional class on <body>
+  body_class   optional extra class on <body> (every page has "paper": cream paper and pen lines, end of site.css)
   join_btn     optional extra class on the navbar "Join us!" button (home: " join-late")
   join         "no" to leave out the shared "Come say hi" band (home has its own in its body)
   legal        "short" for the footer line without the Code of Conduct link (unused since 14 Dec 2026)
@@ -28,8 +28,8 @@ NAV = [('what-is-ea.html', 'What is EA?'), ('events.html', 'Events'), ('fellowsh
 
 FONTS = {
     'base': 'family=Merriweather:opsz,wght@18..144,400..900&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Montserrat:wght@600&amp;family=Roboto:wght@400&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@1,8..60,500&amp;display=swap',
-    'italic': 'family=Merriweather:ital,opsz,wght@0,18..144,400..900;1,18..144,400..900&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&amp;display=swap',
-    'home': 'family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Merriweather:opsz,wght@18..144,400..900&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Montserrat:wght@600&amp;family=Roboto:wght@400&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&amp;display=swap',
+    'italic': 'family=EB+Garamond:wght@700&amp;family=Merriweather:ital,opsz,wght@0,18..144,400..900;1,18..144,400..900&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&amp;display=swap',
+    'home': 'family=EB+Garamond:wght@800&amp;family=Merriweather:opsz,wght@18..144,400..900&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Montserrat:wght@600&amp;family=Roboto:wght@400&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&amp;display=swap',
     'team': 'family=Merriweather:opsz,wght@18..144,400..900&amp;family=Inter:wght@400;600&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@1,6..72,400&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@1,8..60,500&amp;display=swap',
 }
 
@@ -68,7 +68,7 @@ def render(meta, body):
         'url': m['url'],
         'schema': SCHEMA if m['url'] == '' else '',
         'fonts': FONTS[m.get('fonts', 'base')],
-        'body_attr': f' class="{m["body_class"]}"' if m.get('body_class') else '',
+        'body_attr': ' class="' + ('paper ' + m.get('body_class', '')).strip() + '"',
         'nav': nav(m.get('nav', '')),
         'join_btn_class': m.get('join_btn', ''),
         'pre_main': m.get('pre_main', '\n\n'),

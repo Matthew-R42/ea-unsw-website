@@ -25,6 +25,7 @@ user asks; otherwise work on a branch and show them first.
 | `assets/fellowship/` | Session item images 960x540 WebP + Twemoji `i-*.svg`. Credits are in an HTML comment on each session page. |
 | `functions/api/`, `lib/mail.js` | Cloudflare Pages Functions for the sign-up / cancel emails. `mail-relay/Code.gs` = the Google Apps Script relay (not served; set-up in README). |
 | `tools/` | `serve.py` (preview), `shot.sh` (headless screenshot), `css_dead.py` (find/delete CSS that can't match), `tests/` (below). |
+| `assets/paper/` | The cream paper: grain, pen lines, torn sheet edges (`tools/torn_paper.py` draws those). What separates two sections is a class on the second: none = a short pen stroke in a smaller gap (same topic carrying on; `paper/stroke.svg`), `sep-line` = pen line (new topic, about one a page), `sheet` = the page's main thing on a torn white sheet. |
 | `bimi.svg` | Logo for email BIMI (referenced from DNS, not from pages). Keep. |
 | `deploy-pages.sh` | Manual wrangler deploy fallback; normally unused (git push deploys). |
 
@@ -42,7 +43,7 @@ user asks; otherwise work on a branch and show them first.
 - Preview: `python3 tools/serve.py` → http://127.0.0.1:4173/ (no-store caching). `?still` freezes animations, `?theme=dark|light` forces a theme.
 - Screenshot: `tools/shot.sh 'index.html?still' /tmp/x.png 1200 800` (LibreWolf flatpak, headless). Then look at the PNG.
 - `tools/tests/errors.html` — every page, light + dark: script errors and sideways scroll. `?only=a.html,b.html` to limit. Takes ~4 min for all: `tools/shot.sh tools/tests/errors.html /tmp/e.png 1200 1700 300`.
-- `tools/tests/layout.html` — every main page at 22 widths (280 to 3440px): sideways scroll, squashed team cards, header wrapping. Run it in Chromium AND LibreWolf (command in the file's header): on 15 Dec 2026 the team cards were broken in Chrome only. Known: what-is-ea at 280px is 7px over (clipped, harmless).
+- `tools/tests/layout.html` — every main page at 22 widths (280 to 3440px): sideways scroll, names on the About us photo, header wrapping. Run it in Chromium AND LibreWolf (command in the file's header): on 15 Dec 2026 the team cards were broken in Chrome only. Known: what-is-ea at 280px is 7px over (clipped, harmless).
 - `tools/tests/styles.html` + `compare_styles.py` — computed-style snapshot of every element; proves CSS refactors change nothing (see the file's header).
 - `tools/tests/functions.html` — 21 tests of the sign-up/cancel functions (mocked relay).
 - `tools/tests/contrast.html` — text below 3:1 contrast in dark mode that is fine in light mode.

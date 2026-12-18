@@ -5,27 +5,35 @@ url: team
 fonts: team
 nav: team.html
 -->
-<section class="page-hero band-night grid-paper on-dark">
-  <canvas class="dots" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div>
-      <h1 class="rise" style="margin-top:0">Who are we, and why do we exist?</h1>
-    </div>
-    <figure class="page-hero-art hero-photo team-photo"><img src="assets/team/exec-2026-1000.webp" width="1000" height="750" decoding="async" alt="Darshan, Matthew, Maadi, Nicole and Eric smiling on the grass in a park, with big trees behind them"></figure>
+<section class="ti ti-us">
+  <!-- Names on the photo (17 Dec 2026). --x/--y: where each name sits, in thousandths of the photo's width from its left and the section's top;
+       --px/--py: the same on phones. The arrows use the same units. A new photo needs all of these redone. -->
+  <div class="us-pic">
+    <img src="assets/team/exec-2026-centred-2880.webp" srcset="assets/team/exec-2026-centred-1600.webp 1600w, assets/team/exec-2026-centred-2880.webp 2880w, assets/team/exec-2026-centred-3398.webp 3398w" sizes="(max-width: 800px) 640px, 100vw" width="2880" height="2441" decoding="sync" alt="Darshan, Matthew, Maadi, Nicole and Eric smiling on the grass in a park, with big trees behind them">
+    <svg class="who-arrows" viewBox="0 0 1000 847" aria-hidden="true" focusable="false"><defs><marker id="who-tip" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1 L10 6 L2 11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="d"><path d="M268 106 C278 115 286 118 297 119"/><path d="M411 97 C413 102 415 107 417 114"/><path d="M503 70 L502 85"/><path d="M589 109 C591 115 589 121 587 130"/><path d="M733 106 C724 113 717 116 706 117"/></g><g class="p"><path d="M337 139 C336 146 334 152 331 160"/><path d="M416 182 L418 198"/><path d="M505 139 C505 152 504 164 503 176"/><path d="M587 190 C589 198 592 205 595 214"/><path d="M680 139 C677 149 673 158 669 168"/></g></svg>
+    <button class="who" type="button" aria-haspopup="dialog" data-more="more-darshan" data-full="Darshan Venkatesan" data-photo="assets/team/darshan-lg.webp" data-role="Vice President" data-study="Bachelor of Mathematics / Computer Science" style="--x:245;--y:100;--px:338;--py:135"><b>Darshan</b><span>Vice President</span></button>
+    <i class="who-face" data-more="more-darshan" style="--x:330;--y:122"></i>
+    <button class="who" type="button" aria-haspopup="dialog" data-more="more-matthew" data-full="Matthew Shing" data-photo="assets/team/matthew-lg.webp" data-role="President" data-study="Bachelor of Data Science" style="--x:393;--y:92;--px:416;--py:178"><b>Matthew</b><span>President</span></button>
+    <i class="who-face" data-more="more-matthew" style="--x:419;--y:178"></i>
+    <button class="who" type="button" aria-haspopup="dialog" data-more="more-maadi" data-full="Maadi Prasad" data-photo="assets/team/maadi-lg.webp" data-role="Welfare Officer" data-study="Bachelor of Mathematics / Engineering" style="--x:505;--y:66;--px:505;--py:135"><b>Maadi</b><span>Welfare Officer</span></button>
+    <i class="who-face" data-more="more-maadi" style="--x:501;--y:150"></i>
+    <button class="who" type="button" aria-haspopup="dialog" data-more="more-nicole" data-full="Nicole Bayona" data-photo="assets/team/nicole-lg.webp" data-role="Treasurer" data-study="Bachelor of Life Science" style="--x:588;--y:104;--px:585;--py:185"><b>Nicole</b><span>Treasurer</span></button>
+    <i class="who-face" data-more="more-nicole" style="--x:596;--y:194"></i>
+    <button class="who" type="button" aria-haspopup="dialog" data-more="more-eric" data-full="Eric Yang" data-photo="assets/team/eric-lg.webp" data-role="Secretary" data-study="Bachelor of Computer Science / Commerce" style="--x:762;--y:106;--px:684;--py:135"><b>Eric</b><span>Secretary</span></button>
+    <i class="who-face" data-more="more-eric" style="--x:666;--y:132"></i>
   </div>
-  <svg class="edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 V22 C240 2 480 40 720 24 C960 8 1200 40 1440 16 V48 Z"/></svg>
+  <h1>What EA UNSW is for</h1>
 </section>
 
-<section class="band" id="our-role">
+<section class="band ta" id="our-role">
   <div class="wrap">
     <div class="role-top">
       <div class="role-intro" data-reveal>
-        <h2>What EA UNSW is for</h2>
         <p>A lot of people working on the world&rsquo;s biggest problems first heard about EA at university. Additionally, while it&rsquo;s big in the US, Effective Altruism has a comparatively lower presence in Australia. As such, we introduce UNSW students to ideas in Effective Altruism through discussion groups and our EA Intro Program, as well as through more light-hearted weekly stalls.</p>
       </div>
     </div>
     <div class="role-body">
-      <figure class="about-photo" data-reveal><img src="assets/ea-melbourne-2015.webp" width="353" height="353" loading="lazy" decoding="async" alt="A full lecture theatre watching a panel on stage at an effective altruism conference in Melbourne, with the EA lightbulb banner beside the stage"><figcaption>An effective altruism conference in Melbourne, 2015. Photo: HDR Trilobite (<a href="https://www.flickr.com/photos/62278213@N08/20612461602">CC0</a>)</figcaption></figure>
+      <figure class="about-photo" data-reveal><span class="pen"><img src="assets/ea-melbourne-2015.webp" width="353" height="353" loading="lazy" decoding="async" alt="A full lecture theatre watching a panel on stage at an effective altruism conference in Melbourne, with the EA lightbulb banner beside the stage"></span><figcaption>An effective altruism conference in Melbourne, 2015. Photo: HDR Trilobite (<a href="https://www.flickr.com/photos/62278213@N08/20612461602">CC0</a>)</figcaption></figure>
       <div data-reveal style="--i:1">
         <h3 class="role-sub">Our Aims</h3>
         <ol class="aim-list">
@@ -39,102 +47,12 @@ nav: team.html
   </div>
 </section>
 
-<section class="band band-soft grid-paper" id="team">
+<section class="band tb sheet" id="subcom" aria-labelledby="subcom-h">
   <div class="wrap">
-    <div class="sec-head sec-head-center" data-reveal>
-      <h2>Meet the Team</h2>
-    </div>
-    <div class="team"><article class="person flip" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Matthew, President. Press to read more." data-photo="assets/team/matthew-lg.webp" data-full="Matthew Shing" data-reveal style="--i:0">
-        <div class="flip-in">
-          <div class="face front">
-            <div class="avatar" aria-hidden="true"><img src="assets/team/matthew.webp" width="336" height="336" alt="" decoding="async"></div>
-            <h3>Matthew</h3><p class="role">President</p><p class="study">Bachelor of Data Science</p>
-          </div>
-        </div>
-        <div class="person-more" hidden>
-          <p class="hand">Interests</p>
-          <p>Music, anime, reading</p>
-          <p class="hand">One problem I care deeply about</p>
-          <p>Model welfare</p>
-          <p class="hand">Why I joined EA UNSW</p>
-          <p>I want more people to care.</p>
-        </div>
-      </article><article class="person flip" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Darshan, Vice President. Press to read more." data-photo="assets/team/darshan-lg.webp" data-full="Darshan Venkatesan" data-reveal style="--i:1">
-        <div class="flip-in">
-          <div class="face front">
-            <div class="avatar" aria-hidden="true"><img src="assets/team/darshan.webp" width="336" height="336" alt="" decoding="async"></div>
-            <h3>Darshan</h3><p class="role">Vice President</p><p class="study">Bachelor of Mathematics / Computer Science</p>
-          </div>
-        </div>
-        <div class="person-more" hidden>
-          <p class="hand">Interests</p>
-          <p>Puzzle games, hard sci-fi</p>
-          <p class="hand">One problem I care deeply about</p>
-          <p>Farmed &amp; wild animal suffering</p>
-          <p class="hand">Why I joined EA UNSW</p>
-          <p>I think anyone&rsquo;s impact on the world is the most important part of their life, so I want to encourage people to think very deeply about what exactly they value in the world.</p>
-        </div>
-      </article><article class="person flip" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Maadi, Welfare Officer. Press to read more." data-photo="assets/team/maadi-lg.webp" data-full="Maadi Prasad" data-reveal style="--i:2">
-        <div class="flip-in">
-          <div class="face front">
-            <div class="avatar" aria-hidden="true"><img src="assets/team/maadi.webp" width="336" height="336" alt="" decoding="async"></div>
-            <h3>Maadi</h3><p class="role">Welfare Officer</p><p class="study">Bachelor of Mathematics / Engineering</p>
-          </div>
-        </div>
-        <div class="person-more" hidden>
-          <p class="hand">Interests</p>
-          <p>Moral philosophy, tennis</p>
-          <p class="hand">One problem I care deeply about</p>
-          <p>Farmed &amp; wild animal suffering</p>
-          <p class="hand">Why I joined EA UNSW</p>
-          <p>Learning how cheaply we can reduce large scale suffering and other major problems has changed how I live my life, and I want to share and discuss these issues with others.</p>
-        </div>
-      </article><article class="person flip" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Nicole, Treasurer. Press to read more." data-photo="assets/team/nicole-lg.webp" data-full="Nicole Bayona" data-reveal style="--i:3">
-        <div class="flip-in">
-          <div class="face front">
-            <div class="avatar" aria-hidden="true"><img src="assets/team/nicole.webp" width="336" height="336" alt="" decoding="async"></div>
-            <h3>Nicole</h3><p class="role">Treasurer</p><p class="study">Bachelor of Life Science</p>
-          </div>
-        </div>
-        <div class="person-more" hidden>
-          <p class="hand">Interests</p>
-          <p>Music, science, philosophy</p>
-          <p class="hand">One problem I care deeply about</p>
-          <p>Expanding the circle of moral consideration</p>
-          <p class="hand">Why I joined EA UNSW</p>
-          <p>I wanted a good direction to point my soul in.</p>
-        </div>
-      </article><article class="person flip" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Eric, Secretary. Press to read more." data-photo="assets/team/eric-lg.webp" data-full="Eric Yang" data-reveal style="--i:4">
-        <div class="flip-in">
-          <div class="face front">
-            <div class="avatar" aria-hidden="true"><img src="assets/team/eric.webp" width="336" height="336" alt="" decoding="async"></div>
-            <h3>Eric</h3><p class="role">Secretary</p><p class="study">Bachelor of Computer Science / Commerce</p>
-          </div>
-        </div>
-        <div class="person-more" hidden>
-          <p class="hand">Interests</p>
-          <p>Painting, anthropology</p>
-          <p class="hand">One problem I care deeply about</p>
-          <p>Global health</p>
-          <p class="hand">Why I joined EA UNSW</p>
-          <p>I want to encourage others to pursue impactful careers and discuss EA ideas with others.</p>
-        </div>
-      </article></div>
-        <dialog class="person-pop" id="person-pop" aria-labelledby="pp-name">
-      <div class="pp-grid">
-        <img class="pp-photo" src="" width="504" height="672" alt="">
-        <div class="pp-text">
-          <h3 id="pp-name"></h3>
-          <p class="role pp-role"></p>
-          <p class="study pp-study"></p>
-          <div class="pp-more"></div>
-        </div>
-      </div>
-    </dialog>
     <!-- LATER: once the 2027 subcommittee is chosen, list subcom members here under a "Subcommittee" subheading, names only, no photos. -->
-    <div class="subcomm-panel" id="subcom" data-reveal>
+    <div class="subcomm-panel" data-reveal>
       <div class="subcomm-inner">
-      <h2>Want to join?</h2>
+      <h2 id="subcom-h">Want to join?</h2>
       <!-- Until there is a form the button opens this note. -->
       <button type="button" class="btn btn-sun" popovertarget="sub-later">Apply for subcommittee <span class="arrow">&rarr;</span></button>
       <div class="sub-later" id="sub-later" popover>
@@ -142,8 +60,69 @@ nav: team.html
         <button type="button" class="btn" popovertarget="sub-later" popovertargetaction="hide">Close</button>
       </div>
       <p><span class="first-sentence">Our subcomm applications are open! It&rsquo;s a great way to meet people who care about doing good, and to help shape what EA UNSW does next.</span> <br>If you&rsquo;re unsure about whether to apply, please err on the side of applying. We&rsquo;d always love for you to help us, no matter your experience level :)</p>
+      <div class="sub-teams">
+        <p class="sub-lead">The roles we currently have available are:</p>
+        <div class="sub-cols">
+          <div class="sub-team"><h3>Operations Team</h3><p>Organising our events, from booking rooms to buying snacks, and running them: facilitating Intro Program groups, welcoming newcomers and staffing stalls.</p></div>
+          <div class="sub-team"><h3>Communications Team</h3><p>Designing our posters and putting them up around campus, running our Instagram, Facebook and Discord, taking photos at events and spreading the word in other ways.</p></div>
+          <div class="sub-team"><h3>Technical Team</h3><p>Looking after our website and sign-up forms, writing the syllabus for our Intro Program and AI safety program, and fact-checking all of our claims.</p></div>
+        </div>
+      </div>
       </div>
     </div>
   </div>
+<!-- What each person's pop-up says -->
+<div hidden>
+    <div id="more-matthew" hidden>
+      <p class="hand">Interests</p>
+      <p>Music, anime, reading</p>
+      <p class="hand">One problem I care deeply about</p>
+      <p>Model welfare</p>
+      <p class="hand">Why I joined EA UNSW</p>
+      <p>I want more people to care.</p>
+    </div>
+    <div id="more-darshan" hidden>
+      <p class="hand">Interests</p>
+      <p>Puzzle games, hard sci-fi</p>
+      <p class="hand">One problem I care deeply about</p>
+      <p>Farmed &amp; wild animal suffering</p>
+      <p class="hand">Why I joined EA UNSW</p>
+      <p>I think anyone&rsquo;s impact on the world is the most important part of their life, so I want to encourage people to think very deeply about what exactly they value in the world.</p>
+    </div>
+    <div id="more-maadi" hidden>
+      <p class="hand">Interests</p>
+      <p>Moral philosophy, tennis</p>
+      <p class="hand">One problem I care deeply about</p>
+      <p>Farmed &amp; wild animal suffering</p>
+      <p class="hand">Why I joined EA UNSW</p>
+      <p>Learning how cheaply we can reduce large scale suffering and other major problems has changed how I live my life, and I want to share and discuss these issues with others.</p>
+    </div>
+    <div id="more-nicole" hidden>
+      <p class="hand">Interests</p>
+      <p>Music, science, philosophy</p>
+      <p class="hand">One problem I care deeply about</p>
+      <p>Expanding the circle of moral consideration</p>
+      <p class="hand">Why I joined EA UNSW</p>
+      <p>I wanted a good direction to point my soul in.</p>
+    </div>
+    <div id="more-eric" hidden>
+      <p class="hand">Interests</p>
+      <p>Painting, anthropology</p>
+      <p class="hand">One problem I care deeply about</p>
+      <p>Global health</p>
+      <p class="hand">Why I joined EA UNSW</p>
+      <p>I want to encourage others to pursue impactful careers and discuss EA ideas with others.</p>
+    </div>
+</div>
+<dialog class="person-pop" id="person-pop" aria-labelledby="pp-name">
+  <div class="pp-grid">
+    <span class="pen pp-pen"><img class="pp-photo" src="" width="504" height="672" alt=""></span>
+    <div class="pp-text">
+      <h3 id="pp-name"></h3>
+      <p class="role pp-role"></p>
+      <p class="study pp-study"></p>
+      <div class="pp-more"></div>
+    </div>
+  </div>
+</dialog>
 </section>
-
