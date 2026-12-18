@@ -11,10 +11,7 @@ E = lambda s: html.escape(s, quote=True)
 
 EDGE = '<svg class="edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 V22 C240 2 480 40 720 24 C960 8 1200 40 1440 16 V48 Z"/></svg>'
 
-POP = '''<div class="sub-later" id="fellow-later" popover>
-        <p>We&rsquo;ll add a sign-up form later. For now, just DM one of us on <a href="https://discord.gg/EmkWTpc3vR">Discord</a>.</p>
-        <button type="button" class="btn" popovertarget="fellow-later" popovertargetaction="hide">Close</button>
-      </div>'''
+SIGNUP = 'https://docs.google.com/forms/d/e/1FAIpQLSdXzEKws6q34eyGvMjvIV_Ndcjrjx1RTW7HIpdQZmcIATs04Q/viewform'  # EA Intro Program Google Form (18 Dec 2026)
 
 ICON = {
     'read': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5v13c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="2"/></svg>',
@@ -129,9 +126,8 @@ def session_page(s):
         <li><span aria-hidden="true">&#128218;</span> {counts(s)}</li>
       </ul>
       <div class="actions rise" style="--i:4">
-        <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up for the EA Intro Program</button>
+        <a class="btn btn-sun form-link" href="{SIGNUP}" target="_blank" rel="noopener">Sign up for the EA Intro Program</a>
       </div>
-      {POP}
     </div>
     <div class="page-hero-art hero-poster"><img src="assets/events/a4/{s['poster']}.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: {E(s['title'])}, book {s['n']} of {N} of the EA Intro Program."></div>
   </div>
@@ -243,10 +239,9 @@ def fellowship_page():
     out.append(f'''<section class="ti ti-books">
   <h1>The Intro Program.</h1>
   <div class="actions">
-    <button type="button" class="btn btn-sun" popovertarget="fellow-later">Sign up</button>
+    <a class="btn btn-sun form-link" href="{SIGNUP}" target="_blank" rel="noopener">Sign up</a>
     <a class="ti-link" href="#syllabus">See the syllabus</a>
   </div>
-  {POP}
   <ul class="fan">{fan}</ul>
 </section>''')
     # 14 Dec page flow (user): what it is and what's expected -> Part 1 and Part 2 (with their sessions) -> approach -> keep exploring
