@@ -426,7 +426,7 @@
 
     /* The dots move in steps of 1/60 s, whatever the screen: a slow phone does up to 3 steps per drawn frame (so the bulb never forms in slow motion),
        and a 120 or 144 Hz screen draws the in-between positions (it used to run everything at 2x speed and 2x work). Phones draw at most 60. */
-    var last = 0, acc = 0, pace = 16.7, STEP = 1000 / 60;
+    var last = 0, acc = 0, pace = 16.7, STEP = 1000 / 60, TRIP = 560;   /* TRIP: ms after a dot sets off that it counts towards writing the words; smaller = sooner */
     function tick(now) {
       if (!running) return;
       raf = requestAnimationFrame(tick);
@@ -439,13 +439,14 @@
       /* never below 0: rounding can leave acc under 0, and on screens faster than 60 Hz the loop below then never ended and froze the tab (20 Dec) */
       acc -= n * STEP;
       if (!n && !quick) return;
-      while (n-- > 0) { var res = step(now - n * STEP); settle(res.settled, res.bound); }
+      while (n-- > 0) { var res = step(now - n * STEP); settle(res.settled, res.bound, res.due); }
       draw(quick ? Math.max(0, acc / STEP) : 1);
     }
     function step(now) {
-      var el = now - t0, settled = 0, bound = 0, fastest = 0;
+      var el = now - t0, settled = 0, bound = 0, fastest = 0, due = 0;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
+        if (!p.free && el > p.delay + TRIP) due++;
         var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
         if (d2 < 4000 && d2 > 0.01) { var f = (1 - d2 / 4000) * 1.6, d = Math.sqrt(d2); p.vx += dx / d * f; p.vy += dy / d * f; }
         var flung = p.scat && now < p.scat, x0 = p.x, y0 = p.y;
@@ -476,14 +477,15 @@
         if (!p.free) fastest = Math.max(fastest, p.vx * p.vx + p.vy * p.vy);
       }
       speed = fastest;
-      return { settled: settled, bound: bound };
+      return { settled: settled, bound: bound, due: due };
     }
-    function settle(settled, bound) {
+    function settle(settled, bound, due) {
       if (bound && !gone) { gone = true; hero.classList.add('go'); }   /* starts the headline's crossing-out (17 Dec) */
       if (now2 && wrote < 1) {
-        /* share of the bulb's dots in place (the last few stragglers don't count); never goes back if the cursor pushes dots away */
+        /* share of the bulb's dots that are due in place by now (the last few stragglers don't count). It goes by the clock, not by where the dots
+           are, so clicking the bulb and flinging them about doesn't hold the words up (20 Dec) */
         if (!bulbN) parts.forEach(function (q) { if (!q.free) bulbN++; });
-        wrote = Math.max(wrote, wrote + (clamp(settled / (bulbN * .96), 0, 1) - wrote) * .3);
+        wrote = Math.max(wrote, wrote + (clamp(due / (bulbN * .96), 0, 1) - wrote) * .3);
         if (wrote > .985) wrote = 1;
         now2.style.clipPath = wrote < 1 ? 'inset(-20% ' + (100 - 103 * wrote).toFixed(1) + '% -30% -3%)' : '';
         if (wrote === 1) hero.classList.add('written');
