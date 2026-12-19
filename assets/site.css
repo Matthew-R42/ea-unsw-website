@@ -1249,7 +1249,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 .btn-sun::after { border-width: 2px; animation: ring-soft 3.8s ease-in-out infinite; }
 @keyframes ring-soft { 0% { opacity: .2; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.04, 1.14); } }
 .home .btn-sun[href*="hellorubric"]:not(.join-late)::after { inset: 0; border: 0; border-radius: inherit; transform: none; animation: glow-soft 3.8s ease-in-out infinite; }
-@keyframes glow-soft { 0%, 100% { opacity: 0; box-shadow: 0 0 0 0 rgba(255, 210, 31, 0); } 50% { opacity: 1; box-shadow: 0 0 12px 2px rgba(255, 210, 31, .32); } }
+@keyframes glow-soft { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }   /* only its opacity moves: an animated shadow is repainted every frame, forever */
 .btn-sun:hover::after { animation: none; }
 /* 19 Nov: no hover effect at all on the yellow Join us / Sign up buttons or the navbar Join us: hovering keeps the resting look */
 .btn.btn-sun:hover, .btn.join-late:hover { transform: none; box-shadow: 3px 3px 0 var(--ink); }
@@ -1258,7 +1258,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 /* navbar "Join us!" while it is see-through (over the dark navbar): its original hover is back, it fills white */
 /* the only pulse/glow left is the hero "Join us on Rubric" on the home page; Sign up and the navbar Join us never pulse */
 .btn-sun::after, .btn-sun:hover::after { animation: none; opacity: 0; }
-.home .btn-sun[href*="hellorubric"]:not(.join-late)::after { animation: glow-soft 3.8s ease-in-out infinite; opacity: 1; }
+.home .btn-sun[href*="hellorubric"]:not(.join-late)::after { animation: glow-soft 3.8s ease-in-out infinite; opacity: 1; box-shadow: 0 0 12px 2px rgba(255, 210, 31, .32); }
 .home .btn-sun[href*="hellorubric"]:not(.join-late):hover::after { animation: none; opacity: 0; }
 /* the navbar "Join us!" tooltip is plain white over the dark navbar */
 #tip.snow, :root[data-theme="dark"] #tip.snow { background: #ffffff; color: #111111; }
@@ -2447,7 +2447,7 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
 /* while the board writes itself (site.js): the empty board behind, the writing on a canvas, the finished picture hidden */
 .wie-board.writing { background: url(wie/whiteboard-blank.webp) 50% / cover; }
 :root[data-theme="dark"] .wie-board.writing { background: url(wie/blackboard-blank.webp) 50% / cover; }
-.wie-board.writing img { opacity: 0; }
+.wie-board.writing img { visibility: hidden; }   /* not opacity: 0, or the browser unpacks the whole picture for nothing */
 .wie-board canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .wie-board h1 { z-index: 1; }
 @keyframes ti-fade-on { from { opacity: 0; } }

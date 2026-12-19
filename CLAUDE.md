@@ -55,3 +55,6 @@ user asks; otherwise work on a branch and show them first.
 - "Creative Writing Session", never "contest".
 - Logo/lightbulb: always CEA's standard EA lightbulb (the `#bulb` symbol in `src/layout.html`); never a redrawn one.
 - No member personal data, credentials or API keys in this repo (it is public).
+
+## Animation speed
+One version for every device (the user doesn't want a separate "simple" mode). The home bulb's dots are drawn with WebGL, or on ordinary canvases where WebGL is missing (LibreWolf): keep the two looking the same. They step at 1/60 s on every screen. Don't animate shadows or redraw hero-sized canvases every frame.

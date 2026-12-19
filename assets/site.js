@@ -232,8 +232,9 @@
       dpr = sharpness(W, H);
       layFloor(hr);
       var cw = Math.round(W * dpr), ch = Math.round(H * dpr);
-      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      idle = 0;
+      if (gl) { glc.width = cw; glc.height = ch; }
+      else { loose.width = cw; loose.height = ch; lx.setTransform(dpr, 0, 0, dpr, 0, 0); look(0, 0, W, H); }
       var bw = ar.width, bh = ar.height, bx = ar.left - hr.left, by = ar.top - hr.top;
       /* 8 Dec: bulb 1.25x bigger (may spill past the art box into the hero, which the canvas covers) */
       var scale = Math.min(bw / 17, bh / 26.5) * 0.9 * (W < 700 ? 1.15 : 1.32);   /* phones: no room for more */
@@ -293,12 +294,87 @@
       lamp.addColorStop(0, 'rgba(255,236,120,1)'); lamp.addColorStop(.22, 'rgba(255,214,30,.95)'); lamp.addColorStop(.5, 'rgba(255,196,0,.5)');
       lamp.addColorStop(.78, 'rgba(255,186,0,.13)'); lamp.addColorStop(1, 'rgba(255,186,0,0)');
       paintGlow();
-      if (calm) { glow.a = 1; draw(0); }
+      if (calm) { glow.a = 1; draw(1); }
     }
 
     /* the glow sits on its own canvas behind the dots and is painted once per theme; each frame only changes how strongly it shows,
        which costs a phone almost nothing (it used to be repainted with the dots, every frame) */
     var glowEl = doc.createElement('canvas'); glowEl.setAttribute('aria-hidden', 'true'); glowEl.style.opacity = 0; hero.insertBefore(glowEl, canvas);
+    /* The loose dots have their own canvas, and the bulb's canvas shrinks around its dots as they gather (and grows back when a click flings them).
+       The browser handles a canvas as one whole picture every frame, so a hero-sized one cost phones far more than the dots in it (20 Dec). */
+    var loose = doc.createElement('canvas'), lx = loose.getContext('2d'), view = { x: 0, y: 0, w: 0, h: 0 }, frames = 0, speed = 1, idle = 0;
+    loose.setAttribute('aria-hidden', 'true'); hero.insertBefore(loose, canvas);
+    function look(x, y, w, h) {
+      view = { x: x, y: y, w: w, h: h };
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      var st = canvas.style; st.left = x + 'px'; st.top = y + 'px'; st.width = canvas.width / dpr + 'px'; st.height = canvas.height / dpr + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, -x * dpr, -y * dpr);
+      idle = 0;   /* a resized canvas is empty: draw it now */
+    }
+    /* Where the browser offers it, the graphics chip draws the dots (WebGL): they all go over in one piece, so the processor hardly works, however many
+       there are. It draws the same circles with the same soft 1px edge. No graphics chip, or WebGL switched off (LibreWolf): gl stays null and the two
+       canvases above do it. */
+    var gl = null, glc = null, glN = 0, glPos = null, glBuf = null, glLook = null, glSize = null, glFor = null;
+    (function () {
+      if (calm) return;
+      glc = doc.createElement('canvas'); glc.setAttribute('aria-hidden', 'true');
+      var g = null;
+      try { g = glc.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: true }); } catch (e) {}
+      if (!g) return;
+      function sh(type, src) { var x = g.createShader(type); g.shaderSource(x, src); g.compileShader(x); return x; }
+      var pr = g.createProgram();
+      g.attachShader(pr, sh(g.VERTEX_SHADER, 'attribute vec2 p;attribute float r;attribute vec4 c;uniform vec3 s;varying vec4 v;varying float q;void main(){q=r*s.z;v=c;gl_Position=vec4(p.x/s.x*2.-1.,1.-p.y/s.y*2.,0.,1.);gl_PointSize=ceil(q*2.+2.);}'));
+      g.attachShader(pr, sh(g.FRAGMENT_SHADER, 'precision mediump float;varying vec4 v;varying float q;void main(){float d=length(gl_PointCoord-.5)*ceil(q*2.+2.);float a=clamp(q-d+.5,0.,1.)*v.a;gl_FragColor=vec4(v.rgb*a,a);}'));
+      g.bindAttribLocation(pr, 0, 'p'); g.bindAttribLocation(pr, 1, 'r'); g.bindAttribLocation(pr, 2, 'c');
+      g.linkProgram(pr);
+      if (!g.getProgramParameter(pr, g.LINK_STATUS)) return;
+      g.useProgram(pr); glSize = g.getUniformLocation(pr, 's');
+      g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+      [0, 1, 2].forEach(function (i) { g.enableVertexAttribArray(i); });
+      glBuf = g.createBuffer(); glLook = g.createBuffer();
+      hero.insertBefore(glc, canvas); canvas.style.visibility = loose.style.visibility = 'hidden';
+      gl = g;
+      /* the chip can take it back (a phone short of memory does): carry on with the ordinary canvases */
+      glc.addEventListener('webglcontextlost', function () { gl = null; glc.remove(); canvas.style.visibility = loose.style.visibility = ''; builtFor = ''; build(); draw(1); });
+    })();
+    function rgb(c) { var m = c.charAt(0) === '#' ? c.slice(1).match(/../g).map(function (h) { return parseInt(h, 16); }) : c.match(/[\d.]+/g).map(Number); return m; }
+    function drawGl(k, lit) {
+      var i, p, c;
+      if (glFor !== parts || glN !== parts.length || glLook.lit !== lit) {
+        /* sizes and colours only change with the theme or a new layout */
+        glFor = parts; glN = parts.length; glLook.lit = lit; glPos = new Float32Array(glN * 2);
+        var look = new Float32Array(glN * 5);
+        for (i = 0; i < glN; i++) {
+          p = parts[i]; c = rgb(p.free ? (lit ? '#a8a598' : '#a9dfe6') : lit ? p.colL : p.col);
+          look.set([p.r, c[0] / 255, c[1] / 255, c[2] / 255, p.free ? p.a : .95], i * 5);
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, glLook); gl.bufferData(gl.ARRAY_BUFFER, look, gl.STATIC_DRAW);
+        gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 20, 4);
+      }
+      for (i = 0; i < glN; i++) {
+        p = parts[i];
+        if (k < 1 && p.ox !== undefined && Math.abs(p.x - p.ox) < 100 && Math.abs(p.y - p.oy) < 100) { glPos[i * 2] = p.ox + (p.x - p.ox) * k; glPos[i * 2 + 1] = p.oy + (p.y - p.oy) * k; }
+        else { glPos[i * 2] = p.x; glPos[i * 2 + 1] = p.y; }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, glBuf); gl.bufferData(gl.ARRAY_BUFFER, glPos, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.viewport(0, 0, glc.width, glc.height); gl.uniform3f(glSize, W, H, dpr);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, glN);
+    }
+    function frameDots(k) {
+      var l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.sx = p.x; p.sy = p.y;
+        /* between two steps on fast screens (see tick) */
+        if (k < 1 && p.ox !== undefined && Math.abs(p.x - p.ox) < 100 && Math.abs(p.y - p.oy) < 100) { p.sx = p.ox + (p.x - p.ox) * k; p.sy = p.oy + (p.y - p.oy) * k; }
+        if (p.free) continue;
+        if (p.sx < l) l = p.sx; if (p.sx > r) r = p.sx; if (p.sy < t) t = p.sy; if (p.sy > b) b = p.sy;
+      }
+      l = Math.max(0, l - 4); t = Math.max(0, t - 4); r = Math.min(W, r + 4); b = Math.min(H, b + 4);
+      if (l < view.x || t < view.y || r > view.x + view.w || b > view.y + view.h) look(0, 0, W, H);
+      l = Math.floor(Math.max(0, l - 24)); t = Math.floor(Math.max(0, t - 24)); r = Math.ceil(Math.min(W, r + 24)); b = Math.ceil(Math.min(H, b + 24));
+      if (r > l && b > t && (r - l) * (b - t) < .7 * view.w * view.h) look(l, t, r - l, b - t);
+    }
     function paintGlow() {
       var g = glowEl.getContext('2d'), gd = glow.spr.width / W;
       glow.lit = isLit();
@@ -306,41 +382,73 @@
       if (!glow.lit) { g.drawImage(glow.spr, 0, 0); return; }
       g.setTransform(gd, 0, 0, gd, 0, 0); g.fillStyle = lamp; g.fillRect(0, 0, W, H);
     }
-    function draw(now) {
-      var lit = isLit();
+    function draw(k) {
+      var lit = isLit(), i, p, c, was = '';
       if (!glow.spr) return;
-      if (glow.lit !== lit) paintGlow();
-      var ga = (glow.a > 0.01 ? glow.a * (lit ? 1 : 0.54) : 0).toFixed(3);
+      var fresh = glow.lit !== lit;
+      if (fresh) paintGlow();
+      var ga = (glow.a > 0.01 ? glow.a * (lit ? 1 : 0.54) : 0).toFixed(2);
       if (ga !== glow.shown) { glow.shown = ga; glowEl.style.opacity = ga; }
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        ctx.globalAlpha = p.free ? p.a : 0.95;
-        ctx.fillStyle = p.free ? (lit ? '#a8a598' : '#a9dfe6') : (lit ? p.colL : p.col);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-        ctx.fill();
+      if (gl) {
+        if (fresh || !running || speed >= .0025 || W >= 700 || !(idle++ % 3)) drawGl(k, lit);   /* phones at rest: every 3rd time, see below */
+        return;
       }
-      ctx.globalAlpha = 1;
+      frameDots(k);
+      /* At rest every bulb dot moves less than 3 px a second, so drawing the bulb every 3rd time looks exactly the same and leaves the device nearly idle.
+         Any push, click or flight home makes a dot faster than that, and it is back to every frame. */
+      var rest = !fresh && running && speed < .0025 && idle++ % 3;
+      /* while the bulb's canvas still covers the whole hero, the loose dots go on it too: a second canvas that size would cost as much again */
+      var one = view.w === W && view.h === H, on = one ? ctx : lx;
+      if (one !== glow.one) { glow.one = one; loose.style.display = one ? 'none' : ''; frames = 0; }
+      if (!rest) {
+        ctx.clearRect(view.x, view.y, view.w, view.h);
+        ctx.globalAlpha = 0.95;
+        for (i = 0; i < parts.length; i++) {
+          p = parts[i];
+          if (p.free) continue;
+          c = lit ? p.colL : p.col;
+          if (c !== was) ctx.fillStyle = was = c;
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, p.r, 0, 6.2832); ctx.fill();
+        }
+      }
+      if (one) { if (rest) return; }
+      else {
+        if (!fresh && running && frames++ % (W < 700 ? 3 : 1)) return;   /* they drift about 10 px a second: phones redraw them every 3rd frame */
+        lx.clearRect(0, 0, W, H);
+      }
+      on.fillStyle = lit ? '#a8a598' : '#a9dfe6';
+      for (i = 0; i < parts.length; i++) {
+        p = parts[i];
+        if (!p.free) continue;
+        on.globalAlpha = p.a; on.beginPath(); on.arc(p.sx, p.sy, p.r, 0, 6.2832); on.fill();
+      }
     }
 
-    /* on a slow phone each drawn frame covers the time that really passed (up to 3 steps), so the bulb forms in the same time everywhere instead of in slow motion */
-    var last = 0;
+    /* The dots move in steps of 1/60 s, whatever the screen: a slow phone does up to 3 steps per drawn frame (so the bulb never forms in slow motion),
+       and a 120 or 144 Hz screen draws the in-between positions (it used to run everything at 2x speed and 2x work). Phones draw at most 60. */
+    var last = 0, acc = 0, pace = 16.7, STEP = 1000 / 60;
     function tick(now) {
       if (!running) return;
+      raf = requestAnimationFrame(tick);
       if (!t0) t0 = now;
-      var steps = last ? clamp(Math.round((now - last) / 16.7), 1, 3) : 1, res;
+      var dt = last ? now - last : STEP;
       last = now;
-      while (steps--) res = step(now);
-      finish(now, res.settled, res.bound);
+      pace += (Math.min(dt, 50) - pace) * .1;
+      acc = Math.min(acc + dt, 3 * STEP);
+      var quick = pace < 13 && W >= 700, n = quick ? Math.floor(acc / STEP) : Math.round(acc / STEP);
+      acc -= n * STEP;
+      if (!n && !quick) return;
+      while (n--) { var res = step(now - n * STEP); settle(res.settled, res.bound); }
+      draw(quick ? acc / STEP : 1);
     }
     function step(now) {
-      var el = now - t0, settled = 0, bound = 0;
+      var el = now - t0, settled = 0, bound = 0, fastest = 0;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
         if (d2 < 4000 && d2 > 0.01) { var f = (1 - d2 / 4000) * 1.6, d = Math.sqrt(d2); p.vx += dx / d * f; p.vy += dy / d * f; }
         var flung = p.scat && now < p.scat, x0 = p.x, y0 = p.y;
+        p.ox = x0; p.oy = y0;
         if (p.free || el < p.delay || flung) {
           p.vx += Math.cos(now / 2300 + p.seed) * 0.004; p.vy += Math.sin(now / 2700 + p.seed) * 0.004;
           var drag = flung ? 0.985 : 0.985; p.vx *= drag; p.vy *= drag;   /* 14 Dec: flung dots glide (was 0.95) */
@@ -364,10 +472,12 @@
           if (Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) < 6) settled++;
         }
         bounce(p, x0, y0);
+        if (!p.free) fastest = Math.max(fastest, p.vx * p.vx + p.vy * p.vy);
       }
+      speed = fastest;
       return { settled: settled, bound: bound };
     }
-    function finish(now, settled, bound) {
+    function settle(settled, bound) {
       if (bound && !gone) { gone = true; hero.classList.add('go'); }   /* starts the headline's crossing-out (17 Dec) */
       if (now2 && wrote < 1) {
         /* share of the bulb's dots in place (the last few stragglers don't count); never goes back if the cursor pushes dots away */
@@ -379,21 +489,19 @@
       }
       var want = bound ? clamp((settled / (parts.length * 0.8)), 0, 1) : 0;
       glow.a += (want - glow.a) * 0.03;
-      draw(now);
-      raf = requestAnimationFrame(tick);
     }
-    function start() { if (calm || running || !visible || doc.hidden) return; running = true; last = 0; raf = requestAnimationFrame(tick); }
+    function start() { if (calm || running || !visible || doc.hidden) return; running = true; last = acc = 0; raf = requestAnimationFrame(tick); }
     function stop() { running = false; cancelAnimationFrame(raf); }
 
     if (calm) hero.classList.add('go', 'written');
     window.addEventListener('themechange', function () {
-      draw(0);   /* at once, even while running, so the theme's cross-fade shows the same dots in their new colour */
+      draw(1);   /* at once, even while running, so the theme's cross-fade shows the same dots in their new colour */
     });
     build();
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(build);
     /* rebuild once per frame while resizing or zooming (not 150 ms later), and redraw straight away so the canvas is never shown stretched */
     var rq = false;
-    function resized() { if (rq) return; rq = true; requestAnimationFrame(function () { rq = false; build(); if (!running) draw(0); }); }
+    function resized() { if (rq) return; rq = true; requestAnimationFrame(function () { rq = false; build(); draw(1); }); }
     window.addEventListener('resize', resized);
     if (window.ResizeObserver) new ResizeObserver(resized).observe(hero);
     hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
@@ -492,11 +600,11 @@
     function update() {
       ticking = false;
       var r = tl.getBoundingClientRect(), line = (bar ? bar.getBoundingClientRect().bottom : 80) + 60;
-      if (fill) fill.style.height = clamp((line - r.top) / r.height, 0, 1) * (r.height - 16) + 'px';
-      var best = weeks[0];
+      var best = weeks[0], seenIt = r.top < window.innerHeight && r.bottom > 0;
       weeks.forEach(function (w) { if (w.getBoundingClientRect().top <= line) best = w; });
+      if (fill) fill.style.height = clamp((line - r.top) / r.height, 0, 1) * (r.height - 16) + 'px';   /* after all the measuring, so the page is laid out once per frame */
       weeks.forEach(function (w) {
-        var on = w === best && r.top < window.innerHeight && r.bottom > 0;
+        var on = w === best && seenIt;
         w.classList.toggle('is-now', on && !w.classList.contains('wk-rest'));  /* no-event weeks (W6): no highlighter, node doesn't grow */
         var c = cells[w.id];
         if (c) c.classList.toggle('is-now', on);
@@ -729,22 +837,38 @@
     window.addEventListener('themechange', end);
     load('assets/wie/' + (dark ? 'black' : 'white') + 'board-blank.webp').then(show, show);
     var late = setTimeout(end, 6000);   /* slow connection: give up on the writing and show whatever has loaded */
+    /* How the board sits: the canvas is only as big as the part of the board that shows (phones show the middle third), at 2x at most on phones */
+    var cw, ch, fit, dpr, offX, offY;
+    function place() {
+      cw = b.clientWidth; ch = b.clientHeight; fit = Math.max(cw / 2450, ch / 1100);
+      dpr = Math.min(window.devicePixelRatio || 1, cw < 800 ? 2 : 6, 2880 / (2450 * fit));
+      offX = (cw / fit - 2450) / 2; offY = (ch / fit - 1100) / 2;
+    }
+    /* Only the part that shows is unpacked, and away from the main thread, so the page doesn't stall just as the writing starts.
+       Gives back the picture, its scale, and where its corner is on the board. */
+    function cut(i) {
+      place();
+      var q = i.naturalWidth / 2450, whole = { pic: i, q: q, x: 0, y: 0 };
+      if (!window.createImageBitmap) return whole;
+      var x0 = Math.max(0, Math.floor(-offX * q) - 40), y0 = Math.max(0, Math.floor(-offY * q) - 40);
+      var w = Math.min(i.naturalWidth, Math.ceil((cw / fit - offX) * q) + 40) - x0, h = Math.min(i.naturalHeight, Math.ceil((ch / fit - offY) * q) + 40) - y0;
+      return fetch(i.src).then(function (f) { return f.blob(); }).then(function (f) { return createImageBitmap(f, x0, y0, w, h); })
+        .then(function (m) { return { pic: m, q: q, x: x0 / q, y: y0 / q }; }, function () { return whole; });
+    }
     Promise.all([
-      loaded(im).then(function () { return load(im.currentSrc || im.src); }),   /* the same file without srcset, so its size is in real pixels */
-      fetch('assets/wie/board-strokes.json?v=3').then(function (r) { return r.json(); })
+      loaded(im).then(function () { return load(im.currentSrc || im.src); }).then(cut),   /* the same file without srcset, so its size is in real pixels */
+      fetch('assets/wie/board-strokes.json?v=4').then(function (r) { return r.json(); })
     ]).then(function (got) {
       clearTimeout(late);
       if (ended) return;
       show();
-      var pic = got[0], cw = b.clientWidth, ch = b.clientHeight;
-      /* the canvas is only as big as the part of the board that shows (phones show the middle third), at 2x at most on phones */
-      var fit = Math.max(cw / 2450, ch / 1100), dpr = Math.min(window.devicePixelRatio || 1, cw < 800 ? 2 : 6, 2880 / (2450 * fit));
-      var offX = (cw / fit - 2450) / 2, offY = (ch / fit - 1100) / 2, seenL = -offX - 30, seenR = 2450 + offX + 30;
+      place();
+      var got0 = got[0], seenL = -offX - 30, seenR = 2450 + offX + 30;
       c = doc.createElement('canvas'); c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); c.setAttribute('aria-hidden', 'true');
       b.insertBefore(c, $('h1', b));
-      var x = c.getContext('2d'), pat = x.createPattern(pic, 'no-repeat');
+      var x = c.getContext('2d'), pat = x.createPattern(got0.pic, 'no-repeat');
       x.scale(fit * dpr, fit * dpr); x.translate(offX, offY);
-      pat.setTransform(new DOMMatrix().scale(2450 / pic.naturalWidth));
+      pat.setTransform(new DOMMatrix().translate(got0.x, got0.y).scale(1 / got0.q));
       x.strokeStyle = x.fillStyle = pat; x.lineWidth = 15; x.lineCap = x.lineJoin = 'round';
       var list = [], total = 0, done = 0;
       got[1].forEach(function (it) {
@@ -761,23 +885,25 @@
       requestAnimationFrame(function frame(now) {
         if (ended) return;
         t0 = t0 || now;
-        var t = (now - t0) / 1000 - .1, left = 0;   /* a short beat with the empty board */
+        /* everything the two dozen pens did since the last frame goes over as two shapes, one of boxes and one of lines, not hundreds of small ones */
+        var boxes = new Path2D(), lines = new Path2D(), some = 0, t = (now - t0) / 1000 - .1, left = 0;   /* a short beat with the empty board */
         list.forEach(function (u) {
           if (u.g >= 1) return;
           left++;
           if (t < u.at) return;
           var g = clamp((t - u.at) / u.d, 0, 1), q = u.q;
-          if (q) { var from = q[0] - 6 + (q[2] + 10) * u.g; x.fillRect(from, q[1] - 3, q[0] - 5 + (q[2] + 10) * g - from, q[3] + 6); }
+          if (q) { var from = q[0] - 6 + (q[2] + 10) * u.g; boxes.rect(from, q[1] - 3, q[0] - 5 + (q[2] + 10) * g - from, q[3] + 6); some = 1; }
           else {
             var upto = Math.floor(g * u.k);
             if (upto > u.i) {
-              x.beginPath();
-              for (var i = u.i; i <= upto; i++) x.lineTo(u.p[i * 2] + u.ox, u.p[i * 2 + 1] + u.oy);
-              x.stroke(); u.i = upto;
+              lines.moveTo(u.p[u.i * 2] + u.ox, u.p[u.i * 2 + 1] + u.oy);
+              for (var i = u.i + 1; i <= upto; i++) lines.lineTo(u.p[i * 2] + u.ox, u.p[i * 2 + 1] + u.oy);
+              u.i = upto; some = 1;
             }
           }
           u.g = g;
         });
+        if (some) { x.fill(boxes); x.stroke(lines); }
         if (left) { requestAnimationFrame(frame); return; }
         x.fillRect(0, 0, 2450, 1100);   /* any speck the pens missed */
         window.addEventListener('resize', end);
@@ -865,7 +991,15 @@
   /* A faint light follows the cursor in the top section of each page (not the bands below) */
   if (fine) $$('.hero.grid-paper, .page-hero.grid-paper').forEach(function (b) {
     /* tracked across the window, so the light slides in from the edge when the cursor comes up from below */
-    window.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+    var ev = null;
+    window.addEventListener('pointermove', function (e) {
+      if (!ev) requestAnimationFrame(function () {
+        var r = b.getBoundingClientRect(), x = ev.clientX, y = ev.clientY; ev = null;
+        if (r.bottom < -300) return;
+        b.style.setProperty('--mx', (x - r.left) + 'px'); b.style.setProperty('--my', (y - r.top) + 'px');
+      });
+      ev = e;
+    }, { passive: true });
     doc.addEventListener('pointerleave', function () { b.style.setProperty('--mx', '-999px'); });
   });
 
