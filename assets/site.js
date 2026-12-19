@@ -116,11 +116,11 @@
     /* the heart filament: all of shape 3, plus the right half of the heart inside shape 4 */
     function isHeart(k, x, y) { return k === 3 || (k === 4 && x > 6.3 && y > 6.3 && y < 16.8 && x < (y > 11 ? 12.05 - (y - 11) * 0.55 : 12.1)); }
     /* how yellow a dot is, 0 to 1. The blue line runs along the bottom of the bulb and becomes the heart at x = 6.3. The colour changes gradually
-       (in 10 steps) along FADE, the middle of that line, from a little before that point to some way up the heart. It goes by how far along the
+       (in 10 steps) along FADE, the middle of that line, from the bulb's bottom left bend to just after it turns up into the heart. It goes by how far along the
        line a dot is, so the bands of colour cut straight across the line as it bends (20 Dec) */
-    var FADE = [[5.2, 15.86], [5.5, 15.88], [6.09, 15.88], [6.69, 15.88], [7.34, 15.65], [7.9, 15.1], [8.44, 14.45], [8.91, 13.83], [9.2, 13.41]];
+    var FADE = [[4.08, 15.38], [4.37, 15.58], [4.93, 15.82], [5.5, 15.88], [6.09, 15.88], [6.69, 15.88], [7.34, 15.65], [7.9, 15.1], [8.22, 14.72]];
     function warmth(k, x, y) {
-      if (k !== 4 || y < 11.5 || y > 16.8 || x < 4.4 || x > 10.5) return isHeart(k, x, y) ? 1 : 0;
+      if (k !== 4 || y < 11.5 || y > 16.8 || x < 3.7 || x > 10.5) return isHeart(k, x, y) ? 1 : 0;
       var best = 1e9, far = 0, len = 0;
       for (var i = 0; i < FADE.length - 1; i++) {
         var a = FADE[i], vx = FADE[i + 1][0] - a[0], vy = FADE[i + 1][1] - a[1], l = Math.sqrt(vx * vx + vy * vy);
