@@ -464,7 +464,7 @@ p, li, dd { text-wrap: pretty; }
 .rest-line b { color: var(--ink); font-weight: 700; }
 
 /* 16 Nov feedback */
-.kind { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.25em; color: var(--sun); text-shadow: 0 0 6px rgba(255, 218, 31, .66), 0 0 16px rgba(255, 218, 31, .58), 0 0 34px rgba(255, 218, 31, .42); padding: 0 .06em; line-height: 0; }
+.kind { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--sun); text-shadow: 0 0 6px rgba(255, 218, 31, .66), 0 0 16px rgba(255, 218, 31, .58), 0 0 34px rgba(255, 218, 31, .42); padding: 0 .06em; line-height: 0; }
 .btn .mark { margin: 0 -2px 0 2px; }
 #tip { max-width: 290px; }
 
