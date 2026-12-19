@@ -1466,7 +1466,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 .charity-col .price { justify-content: center; }
 /* 8 Dec: What is EA: the example's intro line is upright, not italic */
 .ex-band .together.ex-lead { font-style: normal; }
-/* 8 Dec: What is EA: the paragraph under "Which one would you choose?" is ordinary body text, justified, as wide as the two charity columns */
+/* 8 Dec: What is EA: the paragraph under "Which one would you choose?" is ordinary body text, as wide as the two charity columns */
 .choose-text { max-width: 1080px; margin: 0 auto 24px; text-align: left; text-wrap: pretty; }
 
 /* 8 Dec: What is EA: intro paragraph inside the cause areas section */
@@ -2196,13 +2196,11 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
   #prioritise .lens-sub, #prioritise .toggle-row { align-self: center; }
   #prioritise .toggles { justify-content: center; }
 }
-/* 16 Dec: the pages carry invisible soft hyphens (src/hyphen.py); only the justified phone text below uses them */
-html { -webkit-hyphens: none; hyphens: none; }
-/* 16 Dec: phones: body text is justified on What is EA, the Intro Program, About us, the Code of Conduct and the home intro */
+/* phones: body text is plain left-aligned (it was justified 16-19 Dec 2026; the user had that undone) */
 @media (max-width: 640px) {
   .intro-copy > p:not(.ev-note), .charity-col p:not(.price), .choose-text, .pr-lead, .pr-grid p, #prioritise .itn-say,
   .fs-prose p, .wrap.fs-prose p.fs-credit, .fs-part-p, .fs-ap4 p, .fs-keep-grid p,
-  .role-intro p, .aim-item p, .subcomm-inner > p, .coc p { text-align: justify; text-wrap: wrap; -webkit-hyphens: manual; hyphens: manual; }
+  .role-intro p, .aim-item p, .subcomm-inner > p, .coc p { text-align: left; }
   .fs-ap-coc { text-wrap: balance; }
   .coc-own { display: block; }   /* "Code of Conduct." on its own line, centred */
   .coc h1 { font-size: min((100vw - 32px) * .08, 40px); }   /* "Effective Altruism UNSW" on one line, "Code of Conduct" on the next */
@@ -2700,7 +2698,20 @@ html .paper .strip-bar { background: url(paper/grain.webp) 50% 0 / 560px, var(--
 .site-foot :focus-visible { outline-color: #111111; }
 @media (max-width: 820px) {
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
-  .foot-small { margin-top: 32px; }
+  /* title | Arc flag, then the two small lines underneath, each kept on one line (27.6 = the longer one's width in ems) */
+  .foot-grid > div { display: grid; grid-template-columns: auto 1fr; gap: 26px 36px; align-items: center; }
+  .foot-small { display: contents; }
+  .foot-small p { grid-column: 1 / -1; white-space: nowrap; font-size: min(14.5px, (100vw - 32px) / 27.6); }
   .foot-links a { grid-template-columns: 24px 88px 1fr; }
   .foot-links span { font-size: 14px; }
+}
+@media (max-width: 640px) { .foot-grid > div { column-gap: 12px; } .foot-arc { justify-self: end; } }
+
+/* 19 Dec 2026: phones and small tablets (stacked layout): "Click the circles!" by the Venn diagram instead of "Tick the boxes!" */
+.lens-hint { display: none; pointer-events: none; }
+.lens-hint text { font: 600 18.5px/1 var(--hand); fill: var(--ink); text-anchor: middle; }
+.lens-hint path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 980px) {
+  #prioritise .toggle-row .lens-tap { display: none; }
+  .lens-hint { display: block; }
 }
