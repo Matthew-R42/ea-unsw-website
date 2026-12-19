@@ -16,6 +16,7 @@
      The whole canvas is also kept under about 4 million pixels (every frame redraws all of it). */
   function sharpness(w, h) {
     var est = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ? 1 : 1920 / Math.max(window.innerWidth, 320);
+    if (w < 700 && est === 1) return clamp(window.devicePixelRatio || 1, 1, 2);   /* phones: 2 is sharp enough, and 3 means over twice the pixels to redraw every frame */
     return Math.max(1, Math.min(Math.max(window.devicePixelRatio || 1, est), 6, Math.sqrt(4e6 / Math.max(w * h, 1))));
   }
 
@@ -135,7 +136,7 @@
       var n = parseInt(hex.slice(1), 16), f = 1 - d;
       return 'rgb(' + Math.round((n >> 16) * f) + ',' + Math.round((n >> 8 & 255) * f) + ',' + Math.round((n & 255) * f) + ')';
     }
-    var AREA = (function () { var c = 0; for (var y = 0.05; y < 24; y += 0.1) for (var x = 0.05; x < 15.3; x += 0.1) if (inBulb(x, y)) c++; return c * 0.01; })();
+    var AREA = 144.44;   /* the filled bulb's area in logo units; counted once on a 0.1 grid (counting it on every visit held phones up) */
     /* dots spread evenly through the filled bulb (jittered grid), n of them */
     function samples(n) {
       var g = Math.sqrt(AREA / n), out = [];
@@ -170,8 +171,16 @@
     var edge = $('.pen-edge', hero), curve = null, floor = null, floorTop = 0, HALF = 2.5;   /* half the line's 5px width */
     function layFloor(hr) {
       var ln = edge && $('.ln', edge);
-      if (!ln || !ln.getTotalLength) return;
-      if (!curve) { curve = []; for (var s = 0, len = ln.getTotalLength(); s < len + 2; s += 2) { var q = ln.getPointAtLength(Math.min(s, len)); curve.push([q.x, q.y]); } }
+      if (!ln) return;
+      if (!curve) {
+        /* the line is a chain of even Q curves (M x y Q cx cy x y ...), so its points are worked out directly: asking the browser to measure it took a phone over 0.1 s */
+        var v = ln.getAttribute('d').match(/-?[\d.]+/g).map(Number);
+        curve = [[v[0], v[1]]];
+        for (var s = 2; s + 3 < v.length; s += 4) for (var k = 1; k <= 15; k++) {
+          var t = k / 15, o = 1 - t;
+          curve.push([o * o * v[s - 2] + 2 * o * t * v[s] + t * t * v[s + 2], o * o * v[s - 1] + 2 * o * t * v[s + 1] + t * t * v[s + 3]]);
+        }
+      }
       var er = edge.getBoundingClientRect(), vb = edge.viewBox.baseVal;
       floorTop = 1e9;
       floor = curve.map(function (c) {
@@ -209,11 +218,16 @@
       lift(p, need);
     }
 
+    var builtFor = '';
     function build() {
       var hr = hero.getBoundingClientRect(), ar = art.getBoundingClientRect();
       var oldW = W, oldH = H, oldGeo = geo;
+      if (!hr.width || !hr.height) return;
+      /* nothing moved (the page's font arrived, or a phone's address bar slid away while scrolling): keep everything as it is */
+      var key = [hr.width, hr.height, ar.left - hr.left, ar.top - hr.top, ar.width, ar.height, sharpness(hr.width, hr.height)].map(function (v) { return Math.round(v * 10); }).join();
+      if (key === builtFor) return;
+      builtFor = key;
       W = hr.width; H = hr.height;
-      if (!W || !H) return;
       /* 10 Dec: was capped at 2 (and trusted devicePixelRatio), so zooming in made the dots blocky; see sharpness() */
       dpr = sharpness(W, H);
       layFloor(hr);
@@ -254,7 +268,7 @@
          Drawn off to the left with its shadow shifted back into place, so only the soft shadow shows (works in every browser). */
       /* the glow is soft, so it is drawn at no more than 1x (it is stretched up when drawn): at high zoom a full-size glow image made every frame very slow */
       var gd = Math.min(dpr, 1);
-      glow.spr = doc.createElement('canvas'); glow.spr.width = Math.round(W * gd); glow.spr.height = Math.round(H * gd);
+      glow.spr = doc.createElement('canvas'); glow.lit = null; glow.spr.width = Math.round(W * gd); glow.spr.height = Math.round(H * gd);
       var gc = glow.spr.getContext('2d'), L = glow.spr.width + 200;
       gc.setTransform(gd * scale, 0, 0, gd * scale, ox * gd - L, oy * gd);
       var heart = new Path2D('M7.6 7.9 C6.4 6.1 3.5 6.5 3.55 9.3 C3.6 11.5 5.4 13.6 6.7 14.9 C8.4 13.8 11.7 11.3 11.75 9.2 C11.8 6.4 8.9 6.1 7.6 7.9 Z');
@@ -275,21 +289,30 @@
         gc.lineWidth = pass[0]; gc.shadowBlur = pass[1] * scale * gd; gc.shadowColor = pass[2]; gc.stroke(heart);
       });
       /* light mode's glow: pale in the middle, golden, then gone */
-      lamp = ctx.createRadialGradient(ox + 7.64 * scale, oy + 10 * scale, 0, ox + 7.64 * scale, oy + 10 * scale, 13.5 * scale);
+      lamp = gc.createRadialGradient(ox + 7.64 * scale, oy + 10 * scale, 0, ox + 7.64 * scale, oy + 10 * scale, 13.5 * scale);
       lamp.addColorStop(0, 'rgba(255,236,120,1)'); lamp.addColorStop(.22, 'rgba(255,214,30,.95)'); lamp.addColorStop(.5, 'rgba(255,196,0,.5)');
       lamp.addColorStop(.78, 'rgba(255,186,0,.13)'); lamp.addColorStop(1, 'rgba(255,186,0,0)');
+      paintGlow();
       if (calm) { glow.a = 1; draw(0); }
     }
 
+    /* the glow sits on its own canvas behind the dots and is painted once per theme; each frame only changes how strongly it shows,
+       which costs a phone almost nothing (it used to be repainted with the dots, every frame) */
+    var glowEl = doc.createElement('canvas'); glowEl.setAttribute('aria-hidden', 'true'); glowEl.style.opacity = 0; hero.insertBefore(glowEl, canvas);
+    function paintGlow() {
+      var g = glowEl.getContext('2d'), gd = glow.spr.width / W;
+      glow.lit = isLit();
+      glowEl.width = glow.spr.width; glowEl.height = glow.spr.height;
+      if (!glow.lit) { g.drawImage(glow.spr, 0, 0); return; }
+      g.setTransform(gd, 0, 0, gd, 0, 0); g.fillStyle = lamp; g.fillRect(0, 0, W, H);
+    }
     function draw(now) {
       var lit = isLit();
+      if (!glow.spr) return;
+      if (glow.lit !== lit) paintGlow();
+      var ga = (glow.a > 0.01 ? glow.a * (lit ? 1 : 0.54) : 0).toFixed(3);
+      if (ga !== glow.shown) { glow.shown = ga; glowEl.style.opacity = ga; }
       ctx.clearRect(0, 0, W, H);
-      if (glow.spr && glow.a > 0.01) {
-        /* the heart-shaped glow fades in as the dots settle into the bulb */
-        if (lit) { ctx.globalAlpha = glow.a; ctx.fillStyle = lamp; ctx.fillRect(0, 0, W, H); }
-        else { ctx.globalAlpha = 0.54 * glow.a; ctx.drawImage(glow.spr, 0, 0, W, H); }
-        ctx.globalAlpha = 1;
-      }
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         ctx.globalAlpha = p.free ? p.a : 0.95;
@@ -301,9 +324,17 @@
       ctx.globalAlpha = 1;
     }
 
+    /* on a slow phone each drawn frame covers the time that really passed (up to 3 steps), so the bulb forms in the same time everywhere instead of in slow motion */
+    var last = 0;
     function tick(now) {
       if (!running) return;
       if (!t0) t0 = now;
+      var steps = last ? clamp(Math.round((now - last) / 16.7), 1, 3) : 1, res;
+      last = now;
+      while (steps--) res = step(now);
+      finish(now, res.settled, res.bound);
+    }
+    function step(now) {
       var el = now - t0, settled = 0, bound = 0;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
@@ -334,6 +365,9 @@
         }
         bounce(p, x0, y0);
       }
+      return { settled: settled, bound: bound };
+    }
+    function finish(now, settled, bound) {
       if (bound && !gone) { gone = true; hero.classList.add('go'); }   /* starts the headline's crossing-out (17 Dec) */
       if (now2 && wrote < 1) {
         /* share of the bulb's dots in place (the last few stragglers don't count); never goes back if the cursor pushes dots away */
@@ -348,7 +382,7 @@
       draw(now);
       raf = requestAnimationFrame(tick);
     }
-    function start() { if (calm || running || !visible || doc.hidden) return; running = true; raf = requestAnimationFrame(tick); }
+    function start() { if (calm || running || !visible || doc.hidden) return; running = true; last = 0; raf = requestAnimationFrame(tick); }
     function stop() { running = false; cancelAnimationFrame(raf); }
 
     if (calm) hero.classList.add('go', 'written');
@@ -675,7 +709,7 @@
   }
 
   /* What is EA: the empty board and its title appear together, then everything on the board writes itself (17 Dec).
-     assets/wie/board-strokes.json lists every letter (a box) and drawn line (a path) in the order they were drawn, in the
+     assets/wie/board-strokes.json lists every letter (a box) and drawn line (its length, offset and points) in the order they were drawn, in the
      board's own 2450 x 1100 units (made by tools/board.html). Two dozen pens share the list, each starting further along
      it. Every stroke uncovers that bit of the finished picture on a canvas. When the last one is done nothing else moves: the canvas
      simply stays, until the window is resized or the theme changes (then the picture itself takes over). */
@@ -697,23 +731,28 @@
     var late = setTimeout(end, 6000);   /* slow connection: give up on the writing and show whatever has loaded */
     Promise.all([
       loaded(im).then(function () { return load(im.currentSrc || im.src); }),   /* the same file without srcset, so its size is in real pixels */
-      fetch('assets/wie/board-strokes.json').then(function (r) { return r.json(); })
+      fetch('assets/wie/board-strokes.json?v=3').then(function (r) { return r.json(); })
     ]).then(function (got) {
       clearTimeout(late);
       if (ended) return;
       show();
-      var pic = got[0], w = Math.min(2880, Math.round(Math.max(b.clientWidth, b.clientHeight * 2450 / 1100) * (window.devicePixelRatio || 1)));
-      c = doc.createElement('canvas'); c.width = w; c.height = Math.round(w * 1100 / 2450); c.setAttribute('aria-hidden', 'true');
+      var pic = got[0], cw = b.clientWidth, ch = b.clientHeight;
+      /* the canvas is only as big as the part of the board that shows (phones show the middle third), at 2x at most on phones */
+      var fit = Math.max(cw / 2450, ch / 1100), dpr = Math.min(window.devicePixelRatio || 1, cw < 800 ? 2 : 6, 2880 / (2450 * fit));
+      var offX = (cw / fit - 2450) / 2, offY = (ch / fit - 1100) / 2, seenL = -offX - 30, seenR = 2450 + offX + 30;
+      c = doc.createElement('canvas'); c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); c.setAttribute('aria-hidden', 'true');
       b.insertBefore(c, $('h1', b));
       var x = c.getContext('2d'), pat = x.createPattern(pic, 'no-repeat');
-      x.scale(w / 2450, w / 2450);
+      x.scale(fit * dpr, fit * dpr); x.translate(offX, offY);
       pat.setTransform(new DOMMatrix().scale(2450 / pic.naturalWidth));
-      x.strokeStyle = x.fillStyle = pat; x.lineWidth = 19; x.lineCap = x.lineJoin = 'round';
+      x.strokeStyle = x.fillStyle = pat; x.lineWidth = 15; x.lineCap = x.lineJoin = 'round';
       var list = [], total = 0, done = 0;
       got[1].forEach(function (it) {
-        if (it.b) { it.b.forEach(function (q) { list.push({ q: q, w: Math.max(8, q[2]) + 6 }); }); return; }
-        var p = doc.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', it.p[0]);
-        var n = p.getTotalLength(); list.push({ p: p, n: n, ox: it.p[1] || 0, oy: it.p[2] || 0, w: Math.max(20, n * .55) });
+        if (it.b) { it.b.forEach(function (q) { if (q[0] + q[2] > seenL && q[0] < seenR) list.push({ q: q, w: Math.max(8, q[2]) + 6 }); }); return; }
+        /* a line: its length, where it sits, and the points along it, 7 apart (measured beforehand: doing it here made phones stutter) */
+        var n = it.p[0], ox = it.p[1] || 0, pts = it.p[3], lo = 1e9, hi = -1e9;
+        for (var i = 0; i < pts.length; i += 2) { lo = Math.min(lo, pts[i] + ox); hi = Math.max(hi, pts[i] + ox); }
+        if (hi > seenL && lo < seenR) list.push({ p: pts, k: pts.length / 2 - 1, i: 0, ox: ox, oy: it.p[2] || 0, w: Math.max(20, n * .55) });
       });
       list.forEach(function (u) { total += u.w; });
       var each = total / PENS, run = SECS - .12;
@@ -730,9 +769,12 @@
           var g = clamp((t - u.at) / u.d, 0, 1), q = u.q;
           if (q) { var from = q[0] - 6 + (q[2] + 10) * u.g; x.fillRect(from, q[1] - 3, q[0] - 5 + (q[2] + 10) * g - from, q[3] + 6); }
           else {
-            x.beginPath();
-            for (var i = 0, m = Math.max(1, Math.ceil((g - u.g) * u.n / 7)); i <= m; i++) { var pt = u.p.getPointAtLength((u.g + (g - u.g) * i / m) * u.n); x.lineTo(pt.x + u.ox, pt.y + u.oy); }
-            x.stroke();
+            var upto = Math.floor(g * u.k);
+            if (upto > u.i) {
+              x.beginPath();
+              for (var i = u.i; i <= upto; i++) x.lineTo(u.p[i * 2] + u.ox, u.p[i * 2 + 1] + u.oy);
+              x.stroke(); u.i = upto;
+            }
           }
           u.g = g;
         });
@@ -747,7 +789,32 @@
   $$('.ti-us').forEach(function (u) {
     function show() { u.classList.add('on'); }
     var im = $('img', u);
-    if (im && window.Promise) loaded(im).then(show, show); else show();
+    if (im && window.Promise) loaded(im).then(function () { return im.decode ? im.decode() : 0; }).then(show, show); else show();   /* unpacked first, so the fade doesn't stutter */
+  });
+
+  /* Events noticeboard and Intro Program books: they come in once their pictures are unpacked (1.5 s at most), so phones don't
+     unpack them mid-animation. A cursor lifts the one it is over; a tap lifts one, and a second tap puts it back (19 Dec).
+     Done here and not with :hover, because phones leave :hover stuck on whatever was tapped last. */
+  $$('.ti-board, .ti-books').forEach(function (t) {
+    var items = $$('.board-posters li, .fan li', t), ptr = 'mouse';
+    function go() { t.classList.add('on'); }
+    if (window.Promise) Promise.all(items.map(function (li) {
+      var im = $('img', li);
+      return li.offsetWidth && im.decode ? loaded(im).then(function () { return im.decode(); }).catch(function () {}) : 0;
+    })).then(go, go);
+    else go();
+    setTimeout(go, 1500);
+    function up(li) { items.forEach(function (o) { o.classList.toggle('up', o === li); }); }
+    items.forEach(function (li) {
+      li.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') up(li); });
+      li.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') up(null); });
+    });
+    doc.addEventListener('pointerdown', function (e) { ptr = e.pointerType; }, { passive: true });
+    doc.addEventListener('click', function (e) {
+      if (ptr !== 'touch') return;
+      var li = e.target.closest && e.target.closest('.board-posters li, .fan li');
+      up(li && !li.classList.contains('up') ? li : null);
+    });
   });
 
   /* Inner-page heroes: drifting dots that link up with the cursor */

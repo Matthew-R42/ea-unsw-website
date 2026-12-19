@@ -9,7 +9,8 @@ body{margin:0;background:#000}
 #shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 130% at 35% 20%,#fff1,#0000 45%,#0005)}
 .wb .sm{opacity:.0}
 .wb #shade{background:radial-gradient(60% 70% at 24% 12%,#fff,#fff0 60%),linear-gradient(115deg,#0000 55%,#8fa0ab2e 100%)}
-#ink{position:absolute;inset:0;filter:url(#chalk)}
+/* the writing is laid out on a 3185 x 1430 sheet and shrunk onto the 2450 x 1100 board (K) */
+#ink{position:absolute;left:0;top:0;width:3185px;height:1430px;transform:scale(.76923);transform-origin:0 0;filter:url(#chalk)}
 .wb #ink{filter:url(#marker)}
 #ink svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.4}
 .n{position:absolute;white-space:pre;font:34px/1.16 Mynerve;color:var(--c1);transform-origin:0 0;-webkit-text-stroke:.5px currentColor}
@@ -38,7 +39,7 @@ T(36,482,`${fr('$50,000','$50,000 per dog')} = 1 guide dog`,{s:31,r:-1});T(36,58
 // giving
 T(486,440,'10% × $80k',{s:31,r:1,c:'c3'});T(486,480,'  × 40 yrs',{s:31,r:1,c:'c3'});T(486,522,'≈ 40 lives!!',{s:33,r:1,c:'c3'});O(582,546,64,26,2);
 // trolley
-G(0,-12);C([[48,742],[250,734],[430,700]]);C([[60,756],[250,748],[436,714]]);C([[250,736],[310,748],[366,752]]);[80,120,160,200,300,350,400].forEach((x,i)=>C([[x,736-(i>3?(x-250)*.2:0)],[x+6,758-(i>3?(x-250)*.2:0)]]));B(64,692,62,36,3);B(72,700,18,14,3);B(100,700,18,14,3);O(82,734,6,6,3);O(112,732,6,6,3);A(140,708,184,706,3);
+M(0,330);G(0,-12);C([[48,742],[250,734],[430,700]]);C([[60,756],[250,748],[436,714]]);C([[250,736],[310,748],[366,752]]);[80,120,160,200,300,350,400].forEach((x,i)=>C([[x,736-(i>3?(x-250)*.2:0)],[x+6,758-(i>3?(x-250)*.2:0)]]));B(64,692,62,36,3);B(72,700,18,14,3);B(100,700,18,14,3);O(82,734,6,6,3);O(112,732,6,6,3);A(140,708,184,706,3);
 [0,1,2,3,4].forEach(i=>{O(352+i*17,682-i*4,5,5,4);C([[352+i*17,688-i*4],[354+i*17,704-i*4]],4)});O(352,730,5,5,2);C([[352,736],[353,751]],2);T(474,686,'pull the lever?',{alt:1,s:33,r:-2});
 // brain + heart = bulb
 G(0,112);
@@ -50,7 +51,7 @@ G();
 T(36,918,'40 yrs × 50 wks × 40 hrs',{s:33,r:-.8});T(36,958,'= 80,000 hours',{s:48,c:'c2',r:-.8});C([[42,1022],[200,1016],[345,1018]],2);T(52,1034,'what will you do with yours?',{alt:1,s:36,r:-1});
 T(412,920,'marginal $1',{s:31,r:-2});T(412,960,'≠ average $1',{s:31,r:-2});
 // ---------- top middle
-T(694,26,`${fr('∂ (moral worth)','∂ (distance)')} = 0`,{s:33,r:-1});T(712,122,'— Singer, basically',{alt:1,s:31,r:-1});
+M(250,0);T(694,26,`${fr('∂ (moral worth)','∂ (distance)')} = 0`,{s:33,r:-1});T(712,122,'— Singer, basically',{alt:1,s:31,r:-1});
 G(24,0);man(1030,62,1.15);C([[1006,132],[1056,134],[1076,146]]);C([[1078,150],[1096,158],[1114,150],[1132,158],[1150,150],[1168,158],[1186,150],[1204,157]],3);C([[1090,172],[1108,180],[1126,172],[1144,180],[1162,172],[1182,179]],3);O(1140,132,8,9,1);C([[1148,140],[1160,118]]);C([[1132,140],[1120,120]]);T(1172,88,'help!',{alt:1,s:33,c:'c2',r:-8});T(1056,28,'shoes: $100 :(',{alt:1,s:32,r:-2});G();
 // shapley
 T(690,180,`φ<sub>i</sub> = ${sum('S ⊆ N∖{i}')} ${fr('|S|! (n−|S|−1)!','n!')} [ v(S∪{i}) − v(S) ]`,{s:31,r:.3});T(850,270,'who gets the credit? (Shapley)',{alt:1,s:34,c:'c4',r:-.5});
@@ -64,7 +65,7 @@ T(1370,236,`EC(A) = ${sum('i')} P(T<sub>i</sub>) · C<sub>i</sub>(A)`,{s:33,r:-1
 // bayes
 T(1480,318,`P(H|E) = ${fr('P(E|H) P(H)','P(E)')}`,{s:30,r:.5,c:'c3'});T(1486,384,'update!!',{alt:1,s:33,r:-3});
 // ---------- top right: moral circle
-G(196,-4);[[25,1],[52,1],[80,3],[108,3],[136,2]].forEach(([r,c])=>O(1886,158,r,r*.96,c));
+M(735,0);G(196,-4);[[25,1],[52,1],[80,3],[108,3],[136,2]].forEach(([r,c])=>O(1886,158,r,r*.96,c));
 T(1873,146,'me',{alt:1,s:27,r:0});T(1860,108,'family',{alt:1,s:24,r:-2});T(1852,81,'country',{alt:1,s:24,r:2});T(1848,54,'all people',{alt:1,s:24,r:-1});T(1856,26,'animals',{alt:1,s:24,r:0});G();
 T(2186,286,'future people?',{alt:1,s:33,c:'c2',r:-4});A(2210,290,2186,262,2,.2);T(1948,290,'AIs??',{alt:1,s:34,c:'c2',r:4});A(1980,290,1994,262,2,-.2);
 // power law
@@ -79,11 +80,11 @@ T(1770,324,'still to come?',{alt:1,s:33,r:-1});T(1770,354,'100 trillion??',{s:30
 T(1790,512,'10<sup>−6</sup> × 10<sup>14</sup> = 10<sup>8</sup> lives',{s:34,r:-.6});T(1796,554,'(0.0001% less risk!!)',{alt:1,s:34,r:-.6});
 T(1790,604,`(${fr('5','6')})<sup>10</sup> ≈ 16%`,{s:33,r:1});T(1994,612,'for 10 more',{alt:1,s:32,r:1});T(1994,640,'centuries :/',{alt:1,s:32,r:1});
 // ---------- under the title
-T(700,690,'1.01<sup>500</sup> ≈ 145',{s:30,r:-1});T(690,732,'so 1 life = 145 in 2526? nah',{alt:1,s:32,c:'c4',r:-1});
+M(200,205);T(700,690,'1.01<sup>500</sup> ≈ 145',{s:30,r:-1});T(690,732,'so 1 life = 145 in 2526? nah',{alt:1,s:32,c:'c4',r:-1});
 T(1060,694,'good ≠ feels good',{s:31,r:.6});
 T(1330,692,'when a measure becomes a target...',{alt:1,s:34,r:-.6});
 // ---------- bottom middle
-G(20,88);X(606,690,186,136);C([[610,796],[660,774],[690,746],[726,722],[784,698]],2);C([[662,774],[716,766],[784,760]],3);A(766,750,766,712,1);A(766,716,766,754,1);T(796,684,'with you',{alt:1,s:32,c:'c2',r:-2});T(792,716,'} your impact',{alt:1,s:33,r:0});T(796,748,'without you',{alt:1,s:32,c:'c3',r:1});T(620,832,'counterfactuals!',{alt:1,s:34,r:-1});G();
+G(20,88);X(606,690,186,136);C([[610,796],[660,774],[690,746],[726,722],[784,698]],2);C([[662,774],[716,766],[784,760]],3);A(766,750,766,712,1);A(766,716,766,754,1);T(796,684,'with you',{alt:1,s:32,c:'c2',r:-2});T(792,718,'} your impact',{alt:1,s:29,r:0});T(796,748,'without you',{alt:1,s:32,c:'c3',r:1});T(620,832,'counterfactuals!',{alt:1,s:34,r:-1});G();
 T(632,972,'10<sup>−30</sup> × 10<sup>40</sup> = ???',{s:33,r:-1,c:'c4'});T(632,1016,"don't pay the mugger",{alt:1,s:35,r:-1});T(632,1048,'(or do...)',{alt:1,s:32,r:-1});
 G(26,90);T(972,664,`W = ${sum('i')} u<sub>i</sub> ?`,{s:32,r:-1});T(966,736,`W = ${fr('1','n')} ${sum('i')} u<sub>i</sub> ?`,{s:32,r:.6});T(966,816,`W = ${sum('i')} (u<sub>i</sub> − c) ?`,{s:32,r:-1});T(966,888,`W = ${sum('i')} f(u<sub>i</sub>) ?`,{s:32,r:.5});P('M956 676q-16 4 -14 68q2 52 -14 64q16 10 14 66q-2 68 16 78',2);G();
 // unilateralist
@@ -93,14 +94,14 @@ G(6,74);P('M1216 716c26 -34 92 -32 104 6c8 30 -22 52 -52 44c-12 -4 -14 -16 -6 -2
 G();T(1226,878,'$1 → 1,400 shrimp / yr',{s:30,c:'c4',r:-1});
 // curse, laplace, 37
 T(1236,926,`E[ max X̂<sub>i</sub> ] ≥ max E[ X<sub>i</sub> ]`,{s:32,r:.6});T(1240,972,"optimiser's curse: you got lucky",{alt:1,s:33,r:.6});
-T(1590,892,`${fr('s + 1','n + 2')}`,{s:34,r:-1});T(1686,902,'will the sun',{alt:1,s:32,r:0});T(1686,932,'rise tmrw?',{alt:1,s:32,r:0});
+T(1610,892,`${fr('s + 1','n + 2')}`,{s:34,r:-1});T(1704,902,'will the sun',{alt:1,s:32,r:0});T(1704,932,'rise tmrw?',{alt:1,s:32,r:0});
 T(1474,1010,`${fr('1','e')} ≈ 37% explore, then commit`,{s:30,r:-.6});
 // goodhart rest
 T(1500,722,"...it's a bad measure",{alt:1,s:34,r:-.6});
 // smallpox
 G(50,86);X(1596,690,180,96);C([[1600,698],[1640,704],[1672,728],[1700,768],[1730,782],[1772,783]],4);T(1664,672,'smallpox',{alt:1,s:34,r:0});T(1698,704,'300M dead',{s:27,r:0});T(1738,736,'→ 0 !!!',{s:34,c:'c2',r:-4});G();
 // lead
-T(1900,716,'1 in 3 kids',{s:31,c:'c2',r:-2});T(1912,756,'has too much',{alt:1,s:33,r:-2});T(1912,786,'LEAD in their',{alt:1,s:33,r:-2});T(1912,816,'blood !?',{alt:1,s:33,r:-2});
+M(735,335);T(1900,716,'1 in 3 kids',{s:31,c:'c2',r:-2});T(1912,756,'has too much',{alt:1,s:33,r:-2});T(1912,786,'LEAD in their',{alt:1,s:33,r:-2});T(1912,816,'blood !?',{alt:1,s:33,r:-2});
 // fermi
 T(1850,876,`N = R<sub>*</sub> f<sub>p</sub> n<sub>e</sub> f<sub>l</sub> f<sub>i</sub> f<sub>c</sub> L`,{s:32,r:-.6,c:'c3'});T(1858,920,'so where is everybody?',{alt:1,s:35,r:-.6});
 // AI
@@ -109,21 +110,68 @@ G(128,32);X(1990,680,160,116);C([[1994,792],[2050,788],[2096,766],[2122,726],[21
 T(2176,908,'value = how big',{alt:1,s:34,r:1});T(2190,938,'× how long',{alt:1,s:34,r:1});T(2190,968,'× not happening anyway',{alt:1,s:30,r:.5});
 // petersburg
 T(1920,976,`${sum('n=1','∞')} ${fr('1','2<sup>n</sup>')} 2<sup>n</sup> = ∞`,{s:30,r:-1});
-// do not erase
-B(2190,1024,236,54,2);T(2203,1030,'DO NOT ERASE!!',{s:30,c:'c2',r:-1});
+T(2216,1030,'s-risks??',{s:32,c:'c2',r:-2});
 
 
 T(2150,690,'is it aligned?',{alt:1,s:32,r:-2});
 
 
-G();T(1966,1056,'(St Petersburg)',{alt:1,s:31,r:-1});
-T(500,574,'(not a typo)',{alt:1,s:30,r:1});
-T(414,1004,'think marginally',{alt:1,s:32,c:'c4',r:-2});
+M(735,335);T(1966,1056,'(St Petersburg)',{alt:1,s:31,r:-1});
+M(0,0);T(500,574,'(not a typo)',{alt:1,s:30,r:1});
+M(0,330);T(414,1004,'think marginally',{alt:1,s:32,c:'c4',r:-2});
+
+// ================= added 19 Dec 2026, in the gaps between the older groups =================
+M(0,0);
+// --- left strip: bed net, Petrov, hinge of history
+C([[724,150],[732,90],[790,42],[850,88],[860,150]],3);C([[760,66],[752,150]],3,'stroke-width="2"');C([[790,42],[790,150]],3,'stroke-width="2"');C([[822,66],[832,150]],3,'stroke-width="2"');C([[728,112],[856,112]],3,'stroke-width="2"');C([[716,152],[870,151]]);
+T(716,164,'bed net ≈ $5',{s:29,r:-1});T(716,200,'1 life ≈ $5,000',{s:29,c:'c2',r:-1});
+O(752,268,30,13,2);C([[722,270],[724,290],[752,300],[780,290],[782,270]],2);C([[706,304],[798,303]]);T(806,250,'Petrov',{alt:1,s:34,r:-2});T(806,280,'1983',{s:28,r:-2});T(716,310,'“false alarm!”',{alt:1,s:32,r:-1});
+A(716,470,922,462);C([[786,460],[786,478]]);T(746,482,'you',{alt:1,s:30,r:0});T(730,510,'are here',{alt:1,s:30,r:0});T(722,418,'hinge of history?',{alt:1,s:32,c:'c4',r:-2});
+T(724,560,'bad for',{s:30,r:-2});T(724,596,'WHOM?',{s:36,c:'c2',r:-2});
+// --- left, middle: veil, experience machine, Newcomb, prisoner's dilemma
+C([[40,712],[222,708]]);C([[54,712],[46,760],[58,800],[48,838]],3);C([[84,712],[78,760],[88,800],[80,840]],3);C([[114,712],[108,760],[120,800],[110,838]],3);C([[144,712],[138,760],[150,800],[140,840]],3);man(194,752,1.2);T(184,698,'?',{s:36,c:'c2',r:6});
+T(36,850,'veil of ignorance:',{alt:1,s:33,r:-1});T(36,882,'who will I be?',{alt:1,s:33,c:'c4',r:-1});
+B(282,752,60,78,3);O(312,774,10,10);C([[312,785],[312,815]]);C([[300,764],[290,724],[350,716],[384,736]],2);B(384,720,62,44,2);T(394,722,':)',{s:32,r:0});T(276,850,'experience machine',{alt:1,s:33,r:0});T(276,882,'plug in?',{alt:1,s:33,c:'c2',r:0});
+B(512,748,72,56,1);T(518,758,'$1k',{s:29,r:0});B(612,732,84,72,3);T(640,742,'?',{s:44,c:'c2',r:0});T(512,822,'one box or two?',{alt:1,s:34,r:-1});T(512,856,'(Newcomb)',{alt:1,s:31,r:-1,c:'c4'});
+G(-34,0);B(778,724,136,104);C([[846,724],[846,828]]);C([[778,776],[914,776]]);T(788,732,'3,3',{s:27,c:'c4',r:0});T(858,732,'0,5',{s:27,r:0});T(788,784,'5,0',{s:27,r:0});T(858,784,'1,1',{s:27,c:'c2',r:0});T(770,842,'cooperate!!',{alt:1,s:34,r:-2});G();
+T(36,936,'WELLBY = +1 life satisfaction × 1 yr',{s:25,c:'c3',r:-.6});
+T(476,912,'VOI = E[ max E[u|info] ] − max E[u]',{s:24,r:-.5});T(500,950,'look before you leap',{alt:1,s:33,r:-.5});
+// --- above the title: Linda, fence, scout, steelman
+T(960,428,'P(A ∧ B) ≤ P(A)',{s:32,r:-1});T(966,470,'sorry Linda',{alt:1,s:34,c:'c4',r:-1});
+[0,1,2,3,4,5].forEach(i=>C([[1268+i*26,520],[1268+i*26,458],[1277+i*26,446],[1286+i*26,458],[1286+i*26,520]],1,'stroke-width="2.8"',1));C([[1256,474],[1428,472]],1);C([[1256,502],[1428,500]],1);T(1440,440,'why is this',{alt:1,s:33,r:-1});T(1440,470,'fence here?',{alt:1,s:33,c:'c2',r:-1});
+T(1650,444,'scout > soldier',{s:31,c:'c3',r:1});T(1672,486,'what if I’m wrong?',{alt:1,s:33,r:1});
+T(1926,456,'steelman it!!',{s:31,r:-2});
+// --- top right gap: urn, orthogonality, Ramsey, paperclips, R0
+C([[2216,46],[2300,44]]);C([[2226,48],[2234,74],[2196,108],[2204,168],[2236,192],[2284,192],[2314,168],[2322,108],[2284,74],[2292,48]]);O(2236,160,11,11,3);O(2264,166,11,11,3);O(2290,154,11,11,3);O(2250,136,11,11,3);P('M2272 132q8 -8 14 0q2 12 -8 12q-10 -2 -6 -12M2274 138l10 -6M2276 142l10 -6',2);
+T(2330,48,'black',{alt:1,s:34,c:'c2',r:-2});T(2330,78,'ball?',{alt:1,s:34,c:'c2',r:-2});T(2196,204,'vulnerable world',{alt:1,s:32,r:-1});
+X(2450,34,186,134);O(2594,142,8,8,2);O(2484,60,8,8,4);T(2462,172,'how smart',{alt:1,s:31,r:0});T(2470,78,'nice',{alt:1,s:29,c:'c4',r:0});T(2542,106,'yikes',{alt:1,s:29,c:'c2',r:0});T(2442,204,'smart ≠ kind',{s:30,r:-1});
+T(2200,268,'r = δ + ηg',{s:36,c:'c3',r:-1});T(2392,262,'is the future',{alt:1,s:32,r:-1});T(2392,292,'worth less?',{alt:1,s:32,r:-1});
+P('M2204 420l0 -44q2 -18 20 -18q18 0 20 18l0 62q-2 14 -14 14q-12 0 -13 -14l0 -52q2 -8 8 -8q7 0 8 8l0 44',3);P('M2266 432l0 -44q2 -18 20 -18q18 0 20 18l0 62q-2 14 -14 14q-12 0 -13 -14l0 -52q2 -8 8 -8q7 0 8 8l0 44',3);
+T(2326,356,'“make more',{alt:1,s:33,r:-1});T(2326,386,'paperclips”',{alt:1,s:33,r:-1});T(2326,422,'→ oh no',{s:31,c:'c2',r:-1});
+T(2262,500,'R<sub>0</sub> < 1',{s:40,c:'c4',r:-2});T(2262,556,'stop the next one',{alt:1,s:33,r:-1});T(2262,588,'before it starts',{alt:1,s:33,r:-1});
+// --- right, middle: lock-in, utility monster, precipice, insects, great filter, Moloch
+B(2272,742,74,56,2);P('M2286 740q-2 -44 23 -44q25 0 24 44',2);O(2309,764,6,6,2);C([[2309,770],[2309,784]],2);T(2362,710,'value',{alt:1,s:34,r:-1});T(2362,740,'lock-in?',{alt:1,s:34,r:-1});
+P('M2512 798q-12 -84 18 -92l-6 -20l20 14q20 -6 40 0l20 -14l-6 20q34 12 20 92q-14 -14 -26 0q-12 -14 -26 0q-14 -14 -28 0q-12 -14 -26 0',4);O(2544,728,6,6);O(2584,728,6,6);P('M2536 754q28 20 56 0M2548 760l4 10l6 -7M2572 763l5 8l5 -10',4);T(2636,708,'utility monster',{alt:1,s:34,r:-1});T(2636,742,'“MORE”',{s:30,c:'c2',r:-2});
+C([[2858,790],[2890,758],[2960,752],[2972,790],[2968,850],[2984,900]]);man(2942,696,1);T(2990,720,'the',{alt:1,s:34,r:1});T(2990,750,'PRECIPICE',{s:31,c:'c2',r:1});T(2990,792,'(don’t fall)',{alt:1,s:32,r:1});
+P('M2280 876q4 -22 30 -22q30 0 32 22q-4 22 -32 22q-28 -2 -30 -22M2342 874q4 -14 18 -12q12 4 8 16q-8 12 -24 4M2288 892l-10 18M2310 898l0 18M2332 892l10 18M2366 864l12 -14M2358 862l4 -16',1);T(2394,850,'10<sup>19</sup> insects',{s:31,r:-1});T(2394,892,'can they suffer?',{alt:1,s:33,c:'c4',r:-1});
+C([[2640,846],[2676,884],[2676,926]],3);C([[2760,844],[2722,884],[2722,926]],3);[[2672,846],[2694,834],[2716,848],[2700,866]].forEach(([x,y])=>O(x,y,5,5,1));O(2699,948,5,5,2);T(2774,852,'great filter:',{alt:1,s:34,r:0});T(2774,884,'behind us??',{alt:1,s:34,c:'c2',r:0});
+T(2340,932,'80 billion farm animals / yr',{s:29,c:'c2',r:-.5});
+T(2800,958,'a world where nobody has malaria',{alt:1,s:32,c:'c4',r:-.6});
+// --- right of the bottom middle: worms, butterfly, worldviews, infinity
+P('M2158 946q14 -30 30 0t30 0t30 0t28 -8',4);O(2281,934,7,7,4);T(2156,972,'deworming ≈ $1 / kid',{s:28,r:-1});T(2156,1008,'(worm wars!)',{alt:1,s:33,r:-1});
+P('M2196 1098c-30 -40 -54 -18 -42 4c6 14 28 12 42 4c-28 4 -32 28 -18 34c12 4 20 -18 20 -32M2200 1098c30 -40 54 -18 42 4c-6 14 -28 12 -42 4c28 4 32 28 18 34c-12 4 -20 -18 -20 -32M2198 1092l0 34M2197 1092l-10 -16M2199 1092l10 -16',3);T(2264,1072,'→ tornado??',{alt:1,s:34,r:-1});T(2264,1106,'we’re so clueless',{alt:1,s:34,c:'c4',r:-1});
+O(2212,1226,50,50,1);C([[2212,1226],[2212,1176]]);C([[2212,1226],[2256,1252]]);C([[2212,1226],[2168,1250]]);T(2226,1192,'$',{s:28,c:'c2',r:0});T(2202,1234,'$',{s:28,c:'c3',r:0});T(2178,1194,'$',{s:28,c:'c4',r:0});T(2280,1186,'worldview',{alt:1,s:34,r:0});T(2280,1218,'diversification',{alt:1,s:34,r:0});
+T(2160,1300,'∞ + 1 = ∞ ?',{s:34,c:'c2',r:-1});T(2160,1346,'infinite ethics',{alt:1,s:34,r:-1});T(2160,1378,'(headache)',{alt:1,s:32,r:-1});
+// --- along the bottom: Brier, Kelly, side constraints, burnout
+T(826,1308,'Brier = (p − o)<sup>2</sup>',{s:30,r:-1});T(826,1352,'how wrong was I?',{alt:1,s:33,c:'c4',r:-1});
+T(1110,1310,`f = p − ${fr('1 − p','b')}`,{s:30,r:-.5});T(1310,1314,'never bet',{alt:1,s:33,r:-1});T(1310,1344,'it all',{alt:1,s:33,c:'c2',r:-1});
+T(1450,1316,'max good',{s:31,r:.5});T(1450,1354,'s.t. no lying, no stealing',{s:28,c:'c3',r:.5});
+T(1850,1312,'burnout → 0 impact',{s:28,r:-1});T(1880,1350,'go to sleep!!',{alt:1,s:34,c:'c2',r:-1});
 </script>
 <script>
 const Q=new URLSearchParams(location.search),WB=Q.has('wb');if(WB)document.body.className='wb';
 let sd=7;const R=(a,b)=>{sd=(sd*16807)%2147483647;return a+(b-a)*sd/2147483647};
-const ink=document.getElementById('ink');let sv='',GX=0,GY=0;const G=(x=0,y=0)=>{GX=x;GY=y;sv+=`</g><g transform="translate(${x} ${y})">`};
+const ink=document.getElementById('ink');let sv='',GX=0,GY=0,MX=0,MY=0;const K=1/1.3,G=(x=0,y=0)=>{GX=x+MX;GY=y+MY;sv+=`</g><g transform="translate(${GX} ${GY})">`},M=(x,y)=>{MX=x;MY=y;G()};/* M moves a whole region, G a group in it */
 const fr=(a,b)=>`<span class=f><span>${a}</span><span>${b}</span></span>`,sum=(lo,hi='',s='Σ')=>`<span class=S>${hi?`<small>${hi}</small>`:''}<b>${s}</b><small>${lo}</small></span>`;
 const SEQ=[];function T(x,y,h,o={}){const d=document.createElement('div');d.className='n '+(o.c||'')+(o.alt?' alt':'');d.style.cssText=`left:${x+GX}px;top:${y+GY}px;rotate:${o.r??R(-1.4,1.4).toFixed(2)}deg;${o.s?`font-size:${o.s}px;`:''}${o.w?`white-space:pre-wrap;width:${o.w}px;`:''}${o.a?`text-align:${o.a};`:''}`;d.innerHTML=h;
  const w=document.createTreeWalker(d,4),L=[];while(w.nextNode())L.push(w.currentNode);
@@ -137,9 +185,9 @@ function B(x,y,w,h,c=1){C([[x-3,y],[x+w+3,y+1]],c);C([[x+w,y-3],[x+w,y+h+3]],c);
 const X=(x,y,w,h,c=1)=>{C([[x,y-4],[x,y+h]],c);C([[x-4,y+h],[x+w,y+h]],c)};
 const hat=(x,y,w,h,c)=>{let p=[];for(let i=0;i<=w/7;i++)p.push([x+i*7,y+(i%2?h:0)]);C(p,c,'stroke-width="2.4"',1.5)};
 const man=(x,y,s=1,c=1)=>{O(x,y,9*s,9*s,c);C([[x,y+10*s],[x,y+36*s]],c);C([[x-13*s,y+58*s],[x,y+36*s],[x+12*s,y+58*s]],c,'',.5);C([[x-15*s,y+26*s],[x,y+17*s],[x+15*s,y+26*s]],c,'',.5)};
-Function('T','P','C','O','A','B','X','hat','man','fr','sum','R','G',CONTENT())(T,P,C,O,A,B,X,hat,man,fr,sum,R,G);
-ink.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 2450 1100"><g>${sv}</g></svg>`);
+Function('T','P','C','O','A','B','X','hat','man','fr','sum','R','G','M',CONTENT())(T,P,C,O,A,B,X,hat,man,fr,sum,R,G,M);
+ink.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 3185 1430"><g>${sv}</g></svg>`);
 document.fonts.ready.then(()=>{const r=[...document.querySelectorAll('.n')].map(e=>[e.textContent.slice(0,26),e.getBoundingClientRect()]),o=[];r.forEach(([a,p],i)=>{if(p.right>2445||p.bottom>1098)o.push('OUT '+a+' '+(p.right|0)+','+(p.bottom|0));if(p.right>725&&p.left<1725&&p.bottom>428&&p.top<672)o.push('HOLE '+a);r.slice(i+1).forEach(([b,q])=>{const w=Math.min(p.right,q.right)-Math.max(p.left,q.left),v=Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top);if(w>6&&v>9)o.push(a+' X '+b+' '+(w|0)+'x'+(v|0))})});const e=document.createElement('pre');e.id='rep';e.style.display='none';e.textContent=o.join('\n');document.body.append(e)});
-document.fonts.load('34px Mynerve').then(()=>document.fonts.load('34px "Nanum Pen Script"')).then(()=>document.fonts.ready).then(()=>{const f=v=>Math.round(v);const out=SEQ.map(q=>Array.isArray(q)?{p:[q[0].replace(/(\d+\.\d)\d+/g,'$1'),q[1],q[2]]}:{b:[...q.querySelectorAll('i,.f>span+span')].map(e=>{const r=e.getBoundingClientRect();return e.tagName=='I'?[f(r.left),f(r.top),f(r.width),f(r.height)]:[f(r.left),f(r.top-2),f(r.width),7]})});const e=document.createElement('script');e.type='application/json';e.id='seq';e.textContent=JSON.stringify(out);document.body.append(e)});
+document.fonts.load('34px Mynerve').then(()=>document.fonts.load('34px "Nanum Pen Script"')).then(()=>document.fonts.ready).then(()=>{const f=v=>Math.round(v);/* a line = length, x, y, points 7 apart (site.js draws through them) */const pts=q=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',q[0]);const n=p.getTotalLength(),k=Math.max(1,Math.ceil(n*K/7)),o=[];for(let i=0;i<=k;i++){const c=p.getPointAtLength(n*i/k);o.push(f(c.x*K),f(c.y*K))}return [f(n*K),f(q[1]*K),f(q[2]*K),o]};const out=SEQ.map(q=>Array.isArray(q)?{p:pts(q)}:{b:[...q.querySelectorAll('i,.f>span+span')].map(e=>{const r=e.getBoundingClientRect();return e.tagName=='I'?[f(r.left),f(r.top),f(r.width),f(r.height)]:[f(r.left),f(r.top-2),f(r.width),7]})});const e=document.createElement('script');e.type='application/json';e.id='seq';e.textContent=JSON.stringify(out);document.body.append(e)});
 function CONTENT(){return document.getElementById('content').textContent}
 </script>

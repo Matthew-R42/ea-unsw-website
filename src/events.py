@@ -7,6 +7,7 @@ To change an event: edit WEEKS (name, poster, alt text, when) or COPY (the event
 Then run: python3 build.py
 """
 import html, re
+import os
 from syllabus import SESSIONS, DATES, TIME, SESSION_PAGES
 
 E = lambda s: html.escape(s, quote=True)
@@ -355,6 +356,13 @@ BOARD = [
 ]
 
 
+def poster_set(img, sizes):
+    """srcset with the phone-sized copy (tools/small_posters.sh makes them); nothing if there isn't one."""
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../assets/events/a4/small', img + '.webp')):
+        return ''
+    return f' srcset="assets/events/a4/small/{img}.webp 480w, assets/events/a4/{img}.webp 840w" sizes="{sizes}"'
+
+
 def board():
     """Decoration with hover only: the posters are not links (user, 17 Dec)."""
     out = []
@@ -362,7 +370,7 @@ def board():
         for i, (img, x, top, w, tilt, *phone) in enumerate(row):
             name = img.split('-', 1)[1].replace('-', ' ').capitalize()
             out.append(f'<li class="r{r + 1}{" ph" if phone else ""}" style="--x:{x}%;--y:{top}vw;--w:{w}vw;--r:{tilt}deg;--n:{i * 2 + r}">'
-                       f'<img src="assets/events/a4/{img}.webp" width="840" height="1188" alt="{name}"></li>')
+                       f'<img{"" if phone else " loading=\"lazy\""} src="assets/events/a4/{img}.webp"{poster_set(img, "(max-width: 800px) 31vw, 14vw")} width="840" height="1188" alt="{name}"></li>')
     return '<ul class="board-posters" aria-label="Posters for this term\u2019s events">' + ''.join(out) + '</ul>'
 
 

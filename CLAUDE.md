@@ -19,7 +19,7 @@ user asks; otherwise work on a branch and show them first.
 | `src/fellowship.py` | Builds `fellowship.html` and `fellowship-session-N.html` from the syllabus. Fellowship boxes on the events page/home come from the syllabus too (by `week`). `build.py` HOLD keeps `fellowship.html` at its committed (live, older) version until released: empty HOLD and rebuild. |
 | `assets/site.css` | All styles. Colour tokens at the top; later sections override earlier ones (appended over time), so search for every rule on a selector before changing it. |
 | `assets/site.js` | All behaviour, one commented block per feature (menu, theme, hero bulb dots, What-is-EA interactives, carousels, team pop-ups...). |
-| `assets/events/` | Landscape posters 800x400 (`a4/` = portrait 840x1188, `past/` = past events). Made by the poster pipeline in the private vault repo (`ea-unsw-vault/posters/`, local clone `/home/deck/Vault/ea-unsw-vault`); export as WebP into these folders. |
+| `assets/events/` | Landscape posters 800x400 (`a4/` = portrait 840x1188, `past/` = past events). Made by the poster pipeline in the private vault repo (`ea-unsw-vault/posters/`, local clone `/home/deck/Vault/ea-unsw-vault`); export as WebP into these folders. Then run `tools/small_posters.sh` (phone-sized copies in `a4/small/`). |
 | `assets/fellowship/` | Session item images 960x540 WebP + Twemoji `i-*.svg`. Credits are in an HTML comment on each session page. |
 | `functions/api/`, `lib/mail.js` | Cloudflare Pages Functions for the sign-up / cancel emails. `mail-relay/Code.gs` = the Google Apps Script relay (not served; set-up in README). |
 | `tools/` | `serve.py` (preview), `shot.sh` (headless screenshot), `css_dead.py` (find/delete CSS that can't match), `tests/` (below). |

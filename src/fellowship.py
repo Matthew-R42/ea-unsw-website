@@ -4,7 +4,7 @@ Edit the data in syllabus.py, not the HTML, then run: python3 build.py
 """
 import html
 from syllabus import SESSIONS, DATES, TIME, SESSION_PAGES
-from events import WEEKS as TERM_WEEKS, week_items, box, CAR_NAV
+from events import WEEKS as TERM_WEEKS, week_items, box, CAR_NAV, poster_set
 
 E = lambda s: html.escape(s, quote=True)
 
@@ -235,7 +235,7 @@ def fellowship_page():
                 pre_main='\n\n\n<!-- Icons in assets/fellowship/i-*.svg: Twemoji by Twitter, Inc and other contributors, CC BY 4.0 (https://github.com/jdecked/twemoji). Session images: EA UNSW posters. -->\n')
     out = []
     # 17 Dec: the seven session covers fanned out like books
-    fan = ''.join(f'<li style="--i:{i - 3};--a:{abs(i - 3)}"><img src="assets/events/a4/{x["poster"]}.webp" width="840" height="1188" alt="{E(x["title"])}"></li>' for i, x in enumerate(SESSIONS))
+    fan = ''.join(f'<li style="--i:{i - 3};--a:{abs(i - 3)}"><img src="assets/events/a4/{x["poster"]}.webp"{poster_set(x["poster"], "(max-width: 800px) 34vw, min(19vw, 270px)")} width="840" height="1188" alt="{E(x["title"])}"></li>' for i, x in enumerate(SESSIONS))
     out.append(f'''<section class="ti ti-books">
   <h1>The Intro Program.</h1>
   <div class="actions">
