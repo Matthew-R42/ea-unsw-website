@@ -73,8 +73,6 @@
     function show(el) {
       if (el.classList.contains('in')) return;
       el.classList.add('in'); io.unobserve(el);
-      /* the footer row rises with "Come say hi" (it is too close to the bottom of the page to be seen by the observer itself) */
-      if (el.closest('.join') && footRow && footRow.classList.contains('later')) show(footRow);
       /* drop both classes afterwards so hover transforms on the element work again */
       setTimeout(function () { el.classList.remove('reveal', 'in'); }, 1400);
     }
@@ -90,16 +88,10 @@
       $$('.reveal:not(.in)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.top < window.innerHeight * (atEnd ? 1.05 : 0.95) && r.bottom > 0) show(el); });
     }
     window.addEventListener('scroll', function () { if (!sweeping) { sweeping = true; setTimeout(sweep, 150); } }, { passive: true });
-    var footRow = $('.foot-row[data-reveal]'), joinLater = false;
     $$('[data-reveal]').forEach(function (el) {
-      if (el === footRow) {   /* hidden only if "Come say hi" is, and shown with it (18 Dec 2026); otherwise it rises on load */
-        if (joinLater) el.classList.add('reveal', 'later');
-        return;
-      }
       if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
         el.classList.add('reveal', 'later');
         io.observe(el);
-        if (el.closest('.join')) joinLater = true;
       }
     });
   }
@@ -992,23 +984,3 @@
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', check);
 })();
 
-/* Spinning badges: spread the letters so the text exactly fills the ring, leaving no gap where it wraps round.
-   The textLength attribute does this in Chrome, but Firefox (and LibreWolf) ignore it on <textPath>. */
-(function () {
-  'use strict';
-  var rings = [].slice.call(document.querySelectorAll('.badge textPath[textLength]'));
-  rings.forEach(function (tp) { tp.removeAttribute('textLength'); tp.removeAttribute('lengthAdjust'); });
-  function fit() {
-    rings.forEach(function (tp) {
-      var ref = tp.getAttribute('href') || tp.getAttribute('xlink:href');
-      var path = ref && tp.ownerSVGElement.querySelector(ref), text = tp.parentNode;
-      if (!path || !path.getTotalLength) return;
-      text.style.letterSpacing = '0px';
-      var natural = text.getComputedTextLength(), n = text.getNumberOfChars();
-      if (natural && n) text.style.letterSpacing = ((path.getTotalLength() - natural) / n) + 'px';
-    });
-  }
-  fit();
-  window.addEventListener('load', fit);
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
-})();

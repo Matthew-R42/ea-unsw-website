@@ -5,7 +5,7 @@
   python3 build.py --check   exit 1 (and list files) if any page is out of date with src/
 
 Sources (see CLAUDE.md):
-  src/layout.html, src/join.html   head + navbar + footer, and the shared "Come say hi" band
+  src/layout.html                  head + navbar + footer
   src/page.py                      render(meta, body): wraps a page body in the layout
   src/pages/*.html                 hand-written pages: metadata comment + <main> content
   src/events.py                    term events table -> events timeline, home carousel, event-*.html
