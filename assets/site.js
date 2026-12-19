@@ -435,11 +435,12 @@
       last = now;
       pace += (Math.min(dt, 50) - pace) * .1;
       acc = Math.min(acc + dt, 3 * STEP);
-      var quick = pace < 13 && W >= 700, n = quick ? Math.floor(acc / STEP) : Math.round(acc / STEP);
+      var quick = pace < 13 && W >= 700, n = Math.max(0, quick ? Math.floor(acc / STEP) : Math.round(acc / STEP));
+      /* never below 0: rounding can leave acc under 0, and on screens faster than 60 Hz the loop below then never ended and froze the tab (20 Dec) */
       acc -= n * STEP;
       if (!n && !quick) return;
-      while (n--) { var res = step(now - n * STEP); settle(res.settled, res.bound); }
-      draw(quick ? acc / STEP : 1);
+      while (n-- > 0) { var res = step(now - n * STEP); settle(res.settled, res.bound); }
+      draw(quick ? Math.max(0, acc / STEP) : 1);
     }
     function step(now) {
       var el = now - t0, settled = 0, bound = 0, fastest = 0;
