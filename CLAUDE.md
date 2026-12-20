@@ -10,6 +10,7 @@ user asks; otherwise work on a branch and show them first.
 | `*.html` (root) | **Built output. Never edit by hand** — run `python3 build.py`. Committed because Pages serves the repo as-is. |
 | `build.py` | Builds every page. `--check` fails if any page is out of date with `src/`. Holds the redirects for renamed pages. |
 | `sitemap.xml`, `robots.txt` | For search engines. The sitemap is built by `build.py` (`UNLISTED` and the draft event pages are left out: empty it / set `LIST_EVENTS` once they are linked); `robots.txt` is by hand. Every page has a canonical link to eaunsw.com, and the home page carries the club's details as JSON-LD (`SCHEMA` in `src/page.py`). |
+| `_redirects` | Cloudflare Pages short addresses: `/discord` sends people to the Discord invite (used on the club Linktree). If the invite changes, change it here as well as in the pages. |
 | `src/layout.html` | `<head>`, navbar and footer (torn yellow paper, "Come say hi!" + links) shared by every page (`{{placeholders}}` filled by `src/page.py`). Asset `?v=` cache versions live here. |
 | `src/page.py` | `render(meta, body)`; the metadata keys are documented at the top. Also the font sets (`FONTS`) and navbar items (`NAV`). |
 | `src/pages/*.html` | Hand-written pages: a `<!--meta ... -->` block, then the `<main>` content. index, what-is-ea, events, team, code-of-conduct, 404 (shown by Cloudflare for any address that doesn't exist; its links are made absolute). |
