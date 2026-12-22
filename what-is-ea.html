@@ -32,7 +32,7 @@ e.viewTransition.ready.then(function(){return Promise.all([].map.call(document.i
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&amp;family=Merriweather:ital,opsz,wght@0,18..144,400..900;1,18..144,400..900&amp;family=Figtree:wght@400;500;600;700;800&amp;family=Shantell+Sans:wght@500..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261222j">
+<link rel="stylesheet" href="assets/site.css?v=20261222k">
 </head>
 <body class="paper">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,8 +58,8 @@ e.viewTransition.ready.then(function(){return Promise.all([].map.call(document.i
 <!-- The board is drawn by tools/board.html (add ?wb for the whiteboard). To be replaced by a photo of a real board. -->
 <section class="ti ti-wie">
   <div class="wie-board">
-    <img class="wie-white" src="assets/wie/whiteboard-2880.webp?v=7" srcset="assets/wie/whiteboard-1600.webp?v=7 1600w, assets/wie/whiteboard-2880.webp?v=7 2880w, assets/wie/whiteboard-4900.webp?v=7 4900w" sizes="(max-width: 800px) 900px, 100vw" width="4900" height="2200" loading="lazy" alt="">
-    <img class="wie-black" src="assets/wie/blackboard-2880.webp?v=7" srcset="assets/wie/blackboard-1600.webp?v=7 1600w, assets/wie/blackboard-2880.webp?v=7 2880w, assets/wie/blackboard-4900.webp?v=7 4900w" sizes="(max-width: 800px) 900px, 100vw" width="4900" height="2200" loading="lazy" alt="">
+    <picture><source media="(max-width: 500px)" srcset="assets/wie/whiteboard-phone.webp?v=7"><img class="wie-white" src="assets/wie/whiteboard-2880.webp?v=7" srcset="assets/wie/whiteboard-1600.webp?v=7 1600w, assets/wie/whiteboard-2880.webp?v=7 2880w, assets/wie/whiteboard-4900.webp?v=7 4900w" sizes="(max-width: 800px) 1203px, 100vw" width="4900" height="2200" loading="lazy" alt=""></picture>
+    <picture><source media="(max-width: 500px)" srcset="assets/wie/blackboard-phone.webp?v=7"><img class="wie-black" src="assets/wie/blackboard-2880.webp?v=7" srcset="assets/wie/blackboard-1600.webp?v=7 1600w, assets/wie/blackboard-2880.webp?v=7 2880w, assets/wie/blackboard-4900.webp?v=7 4900w" sizes="(max-width: 800px) 1203px, 100vw" width="4900" height="2200" loading="lazy" alt=""></picture>
     <h1>What <i>is</i> Effective<br>Altruism, anyway?</h1>
   </div>
 </section>
@@ -276,6 +276,6 @@ e.viewTransition.ready.then(function(){return Promise.all([].map.call(document.i
     </ul>
   </div>
 </footer>
-<script src="assets/site.js?v=20261222j" defer></script>
+<script src="assets/site.js?v=20261222k" defer></script>
 </body>
 </html>

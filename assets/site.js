@@ -858,23 +858,23 @@
     window.addEventListener('themechange', end);
     load('assets/wie/' + (dark ? 'black' : 'white') + 'board-blank.webp?v=5').then(show, show);
     var late = setTimeout(end, 6000);   /* slow connection: give up on the writing and show whatever has loaded */
-    /* How the board sits: the canvas is only as big as the part of the board that shows (phones show the middle third), at 2x at most on phones */
+    /* How the board sits: the canvas is only as big as the part of the board that shows (phones show the middle third), at 3x at most on phones (22 Dec: 2x looked blurry) */
     var cw, ch, fit, dpr, offX, offY;
     function place() {
       cw = b.clientWidth; ch = b.clientHeight; fit = Math.max(cw / 2450, ch / 1100);
-      dpr = Math.min(window.devicePixelRatio || 1, cw < 800 ? 2 : 6, 2880 / (2450 * fit));
+      dpr = Math.min(window.devicePixelRatio || 1, cw < 800 ? 3 : 6, (cw < 800 ? 4900 : 2880) / (2450 * fit));
       offX = (cw / fit - 2450) / 2; offY = (ch / fit - 1100) / 2;
     }
     /* Only the part that shows is unpacked, and away from the main thread, so the page doesn't stall just as the writing starts.
        Gives back the picture, its scale, and where its corner is on the board. */
     function cut(i) {
       place();
-      var q = i.naturalWidth / 2450, whole = { pic: i, q: q, x: 0, y: 0 };
+      var part = i.naturalWidth < i.naturalHeight * 2, q = part ? i.naturalHeight / 1100 : i.naturalWidth / 2450, left = part ? (2450 - i.naturalWidth / q) / 2 : 0, whole = { pic: i, q: q, x: left, y: 0 };   /* phones get only the middle of the board (board-phone.webp) */
       if (!window.createImageBitmap) return whole;
-      var x0 = Math.max(0, Math.floor(-offX * q) - 40), y0 = Math.max(0, Math.floor(-offY * q) - 40);
-      var w = Math.min(i.naturalWidth, Math.ceil((cw / fit - offX) * q) + 40) - x0, h = Math.min(i.naturalHeight, Math.ceil((ch / fit - offY) * q) + 40) - y0;
+      var x0 = Math.max(0, Math.floor((-offX - left) * q) - 40), y0 = Math.max(0, Math.floor(-offY * q) - 40);
+      var w = Math.min(i.naturalWidth, Math.ceil((cw / fit - offX - left) * q) + 40) - x0, h = Math.min(i.naturalHeight, Math.ceil((ch / fit - offY) * q) + 40) - y0;
       return fetch(i.src).then(function (f) { return f.blob(); }).then(function (f) { return createImageBitmap(f, x0, y0, w, h); })
-        .then(function (m) { return { pic: m, q: q, x: x0 / q, y: y0 / q }; }, function () { return whole; });
+        .then(function (m) { return { pic: m, q: q, x: x0 / q + left, y: y0 / q }; }, function () { return whole; });
     }
     Promise.all([
       loaded(im).then(function () { return load(im.currentSrc || im.src); }).then(cut),   /* the same file without srcset, so its size is in real pixels */
