@@ -237,8 +237,9 @@ a:hover { color: var(--deep); }
 @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } 85% { transform: rotate(-2deg); } }
 @keyframes drop { from { transform: translateY(-340%); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vt-out .2s ease both; }
-::view-transition-new(root) { animation: vt-in .34s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-old(root) { animation: vt-out .26s cubic-bezier(.4, 0, .6, 1) both; }
+::view-transition-new(root) { animation: vt-in .4s cubic-bezier(.3, .3, .2, 1) both; }
+:root.vt-wait::view-transition-old(root), :root.vt-wait::view-transition-new(root), :root.vt-wait::view-transition-group(*), :root.vt-wait::view-transition-old(*), :root.vt-wait::view-transition-new(*), :root.vt-wait .rise, :root.vt-wait .hero-art, :root.vt-wait .wie-board, :root.vt-wait .ti, :root.vt-wait .ti * { animation-play-state: paused !important; }   /* see the script in layout.html */
 @keyframes vt-out { to { opacity: 0; transform: translateY(-10px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
 
@@ -998,7 +999,7 @@ a.ev-box:hover, a.ev-box:focus-visible { transform: translate(-3px, -3px); box-s
 .page-hero.band-night a.evp-back { color: #fff; }
 .evp { padding-block: 64px 80px; }
 .evp-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px; align-items: center; }
-.evp-poster { margin: 0; position: sticky; top: 100px; }
+.evp-poster { margin: 0; position: sticky; top: 100px; align-self: start; }
 .evp-poster img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 10px; background: var(--wash); }
 .evp-main h2 { font-size: clamp(28px, 3.2vw, 36px); margin: 44px 0 20px; }
 .evp-when { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 6px 30px; margin: 0; padding: 18px 22px; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); }
@@ -1496,12 +1497,7 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 #prioritise .lens { align-items: start; }
 #prioritise .upcoming-head h2 { margin-bottom: 24px; }
 /* 8 Dec: graphic "read more" box under the problem card; the ITN sentence sits under the circles */
-.itn-more { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 16px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; color: #111; text-decoration: none; }
-.itn-more img { display: block; width: 100%; height: auto; }
-.itn-more span { font-size: 18px; line-height: 1.4; text-align: center; }
-.itn-more b { text-decoration: underline; text-underline-offset: 3px; }
 .itn-say { margin: 8px auto 0; max-width: 30em; text-align: center; font-size: 18px; line-height: 1.55; color: var(--ink); text-wrap: balance; }
-@media (max-width: 480px) { .itn-more { grid-template-columns: 120px minmax(0, 1fr); gap: 12px; } .itn-more span { font-size: 16px; } }
 /* 8 Dec: ITN sentence under the problem card (left), read-more box under the circles (right) */
 .itn-say { margin: 20px 0 0; max-width: none; text-align: left; text-wrap: wrap; }
 .itn-more { max-width: 440px; margin: 8px auto 0; }
@@ -1527,7 +1523,6 @@ header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb
 /* 8 Dec: left column tightened so the ITN paragraph ends level with the bottom of the formula box */
 #prioritise .lens-tap { margin-bottom: 22px; }
 @media (min-width: 981px) { #prioritise .itn-say { padding-top: 24px; margin-bottom: -5px; } }
-.itn-more b { font-weight: inherit; text-decoration: none; }
 #prioritise .toggles { margin-bottom: 0; }
 /* 8 Dec: question buttons: white when ticked, faded and dashed when not (no yellow) */
 #prioritise .toggle[aria-pressed="true"], #prioritise .toggle[aria-pressed="true"]:hover { background: #fff; color: #111; border: 2px solid #111; }
@@ -2055,8 +2050,6 @@ a.lens-ex .lens-text { grid-area: text; display: block; font: 16px/1.5 var(--ser
 :root[data-theme="dark"] a.lens-ex .lens-text { color: #bfd5d6; }
 :root[data-theme="dark"] .lens-art { background: #3a3920; border-color: rgba(246, 242, 226, .3); }
 /* 11 Dec 2026: dark mode for the "Read more about the ITN framework" box: dark card, and the white formula diagram is inverted (hue kept) to match */
-:root[data-theme="dark"] .itn-more { background: #10303a; color: #e4f1f0; border-color: rgba(228, 241, 240, .45); }
-:root[data-theme="dark"] .itn-more img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }
 /* 11 Dec 2026: the "adapted from" credit now sits with the intro text at the top of the fellowship page */
 .fs-about-text .fs-credit { text-align: left; margin: 18px 0 0; max-width: none; }
 
@@ -2175,17 +2168,25 @@ div.fs-sess:hover .fs-sess-title, :root[data-theme="dark"] div.fs-sess:hover .fs
 .vid-box button.yt .play { border-color: #111; }
 .vid-box button.yt .play::after { border-left-color: #111; }
 @media (max-width: 640px) { .vid-box { --f: 16px; } }
-/* 17 Dec: home page photos fade at the edges with rounded corners. --m is a blurred rounded rectangle used as the mask: it
-   has no viewBox, so it follows the photo's size and the corners never stretch. The black stroke insets it
-   (calc() on the rect's size would be simpler, but Chromium draws nothing). Fade width = 4 x stdDeviation = --f. */
-.ea-photo { --f: 8px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='32' fill='%23fff' stroke='%23000' stroke-width='8'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E"); border: 0; border-radius: 0; background: none; }
-@media (max-width: 640px) { .ea-photo { --f: 8px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='24' fill='%23fff' stroke='%23000' stroke-width='8'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E"); } }
-.ea-photo picture, .ea-photo::after { -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }   /* ::after = its dark tint */
+/* Home page photos fade at the edges with rounded corners (--r), over --f. The mask is 7 plain gradients: four corners, the top and bottom between them, and
+   everything in the middle (edge to edge: overlapping them shows as a thin notch). 22 Dec: it was a blurred SVG, which LibreWolf and Firefox blurred again for every
+   frame, so scrolling the home page ran at half speed. */
+.ea-photo, .intro-photo img, .more-card .more-pic img {
+  --fade: transparent, rgba(0, 0, 0, .16) calc(var(--f) * .25), rgba(0, 0, 0, .5) calc(var(--f) * .5), rgba(0, 0, 0, .84) calc(var(--f) * .75), #000 var(--f);
+  --round: #000 calc(var(--r) - var(--f)), rgba(0, 0, 0, .84) calc(var(--r) - var(--f) * .75), rgba(0, 0, 0, .5) calc(var(--r) - var(--f) * .5), rgba(0, 0, 0, .16) calc(var(--r) - var(--f) * .25), transparent var(--r);
+  --m: radial-gradient(circle at 100% 100%, var(--round)) 0 0 / var(--r) var(--r) no-repeat, radial-gradient(circle at 0 100%, var(--round)) 100% 0 / var(--r) var(--r) no-repeat,
+    radial-gradient(circle at 100% 0, var(--round)) 0 100% / var(--r) var(--r) no-repeat, radial-gradient(circle at 0 0, var(--round)) 100% 100% / var(--r) var(--r) no-repeat,
+    linear-gradient(var(--fade)) 50% 0 / calc(100% - 2 * var(--r)) var(--r) no-repeat, linear-gradient(to top, var(--fade)) 50% 100% / calc(100% - 2 * var(--r)) var(--r) no-repeat,
+    linear-gradient(90deg, var(--fade), #000 calc(100% - var(--f)), rgba(0, 0, 0, .84) calc(100% - var(--f) * .75), rgba(0, 0, 0, .5) calc(100% - var(--f) * .5), rgba(0, 0, 0, .16) calc(100% - var(--f) * .25), transparent) 0 50% / 100% calc(100% - 2 * var(--r)) no-repeat;
+}
+.ea-photo { --f: 8px; --r: 32px; border: 0; border-radius: 0; background: none; }
+@media (max-width: 640px) { .ea-photo { --r: 24px; } }
+.ea-photo picture, .ea-photo::after { -webkit-mask: var(--m); mask: var(--m); }   /* ::after = its dark tint */
 /* Photos without an outline: the same, over 4px, with no shadow. Left alone: photos with
    an outline (white in dark mode: .hero-photo, .charity-photo, .about-photo, team photos; the charity and about ones are pen-drawn, see .pen), all event and Intro Program posters, the cause card videos, and drawings, logos and diagrams. A new kind of photo: add its selector to this list. */
 .intro-photo img, .more-card .more-pic img {
-  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='1'/%3E%3C/filter%3E%3Cmask id='k'%3E%3Crect width='100%25' height='100%25' rx='18' fill='%23fff' stroke='%23000' stroke-width='4'/%3E%3C/mask%3E%3Cg filter='url(%23f)'%3E%3Crect width='100%25' height='100%25' mask='url(%23k)'/%3E%3C/g%3E%3C/svg%3E");
-  border: 0; border-radius: 0; box-shadow: none; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
+  --f: 4px; --r: 18px;
+  border: 0; border-radius: 0; box-shadow: none; -webkit-mask: var(--m); mask: var(--m);
 }
 .ea-photo .ea-credit { right: calc(var(--f) + 8px); bottom: calc(var(--f) + 4px); }
 @media (min-width: 311px) and (max-width: 359px) { .page-hero h1.whatis-h { font-size: 38px; } }   /* so "Effective Altruism" fits on one line */
@@ -2306,12 +2307,11 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
 .ti-link:hover { color: inherit; text-decoration-thickness: 4px; }
 /* events: a blue felt noticeboard (tools/make_pinboard.py) with an aluminium frame. The posters only react to the cursor, they are
    not links. Each hangs from its pin: the tilt and the hover zoom turn around the pin, and the pin itself never moves. */
-.ti-board { --dim: 1; height: 49.6vw; overflow-x: clip; overflow-y: visible; z-index: 1; background: #5482a4 url(events/pinboard-light.webp) 50% 50% / cover; }
+.ti-board { --dim: 1; height: 42.4vw; overflow-x: clip; overflow-y: visible; z-index: 1; background: #5482a4 url(events/pinboard-light.webp) 50% 50% / cover; }
 .ti-board::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 11px solid; border-color: #dfe3e5 #b4babd #a6adb1 #cdd3d6; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), inset 4px 7px 12px rgba(0, 0, 0, .38), 0 1px 0 rgba(0, 0, 0, .3); }
 :root[data-theme="dark"] .ti-board { --dim: .84; background: #184250 url(events/pinboard-dark.webp) 50% 50% / cover; }
 :root[data-theme="dark"] .ti-board::after { border-color: #67767b #46545a #3b484d #586970; }
 .board-posters li { position: absolute; left: calc(var(--x) - var(--w) / 2); top: var(--y); width: var(--w); }
-.board-posters li:nth-child(odd) { z-index: 1; }
 .board-posters img { display: block; width: 100%; height: auto; rotate: var(--r); transform-origin: 50% 1vw; filter: brightness(var(--dim)); box-shadow: 0 1px 1px rgba(0, 0, 0, .3), 2px 6px 9px rgba(0, 0, 0, .36); transition: rotate .22s ease, scale .22s ease, filter .22s ease, box-shadow .22s ease; }
 /* drawing pins: round plastic heads lit from the upper left, like the board */
 .board-posters li::after, .board-note::before, .board-note::after { content: ""; position: absolute; left: 50%; top: 1vw; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .85) 0 9%, transparent 24%), radial-gradient(circle at 46% 44%, transparent 34%, rgba(0, 0, 0, .28) 37%, transparent 50%), var(--pin, #cf3a32); box-shadow: inset -2px -2px 3px rgba(0, 0, 0, .28), 3px 5px 4px rgba(0, 0, 0, .42); pointer-events: none; }
@@ -2320,13 +2320,17 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
 .board-posters li:nth-child(5n+3) { --pin: #2f9a58; }
 .board-posters li.up { z-index: 20; --dim: 1; }
 .board-posters li.up img { rotate: 0deg; scale: 1.28; box-shadow: 0 2px 3px rgba(0, 0, 0, .3), 6px 16px 26px rgba(0, 0, 0, .5); }
-.board-posters li.r3.up img { scale: 1.16; }
+.board-posters li.low.up img { scale: 1.16; }
+/* not every poster has a pin: some hang from a strip of masking tape (22 Dec), and .none brings its own */
+.board-posters li.none::after { content: none; }
+.board-posters li.tape::after { top: .1vw; width: 3.6vw; height: 1.25vw; margin: -.62vw -1.8vw; rotate: calc(var(--r) * -1.4); border-radius: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .25), transparent 12% 88%, rgba(255, 255, 255, .25)), rgba(238, 226, 188, .82); box-shadow: 0 1px 2px rgba(0, 0, 0, .3); clip-path: polygon(0 0, 3% 22%, 0 45%, 3% 70%, 0 100%, 100% 100%, 97% 74%, 100% 50%, 97% 24%, 100% 0); }
 /* the title: a sheet of paper held by two pins */
-.board-note { position: absolute; left: 50%; top: 24.8vw; translate: -50% -50%; rotate: -1.2deg; z-index: 10; padding: 3.1vw 3.6vw 3.3vw; background: linear-gradient(100deg, rgba(0, 0, 0, .035), transparent 30% 49.7%, rgba(0, 0, 0, .05) 50%, transparent 53%), #fdfcf7; box-shadow: 0 1px 1px rgba(0, 0, 0, .3), 3px 9px 14px rgba(0, 0, 0, .4); }
+.board-note { position: absolute; left: 50%; top: 20.9vw; translate: -50% -50%; rotate: -2deg; z-index: 10; padding: 2.2vw 3.4vw 2.9vw; background: linear-gradient(100deg, rgba(0, 0, 0, .035), transparent 30% 49.7%, rgba(0, 0, 0, .05) 50%, transparent 53%), #fdfcf7; box-shadow: 0 1px 1px rgba(0, 0, 0, .3), 3px 9px 14px rgba(0, 0, 0, .4); }
 .board-note::before { left: 4%; top: 15px; --pin: #cf3a32; }
 .board-note::after { left: 96%; top: 15px; --pin: #f2c81b; }
 :root[data-theme="dark"] .board-note { background-color: #d9d6cb; --ink: #14191a; }
-.board-note h1 { font-size: 4.9vw; white-space: nowrap; }
+.board-note h1 { position: relative; font-size: 4.9vw; white-space: nowrap; }
+.board-note h1::after { content: ""; position: absolute; left: -1%; right: 13%; bottom: -.32em; height: .3em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 26' preserveAspectRatio='none'%3E%3Cpath d='M4 12C120 5 300 4 596 7C420 9 220 13 90 20C240 16 380 15 520 17' fill='none' stroke='%23cf3a32' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 .coc-top { padding-top: 22px; }
 /* Intro Program: the seven session covers */
 .ti-books { --table: var(--paper); height: 634px; padding: 48px 20px 0; background: var(--table); color: var(--ink); text-align: center; }
@@ -2347,11 +2351,11 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
 :root[data-theme="dark"] .ti-us img { filter: brightness(.78); }
 .ti-us h1 { position: absolute; z-index: 1; inset: auto 16px 30px; text-align: center; font-size: min(5.2vw, 80px); line-height: 1.1; }
 @media (max-width: 800px) {
-  .ti-board { height: 136vw; }
-  .board-posters li { display: none; width: 30.5vw; left: calc(50% + (var(--x) - 50%) * .72 - 15.25vw); }
+  .ti-board { height: 122vw; }
+  .board-posters li { display: none; width: var(--pw); left: calc(var(--px) - var(--pw) / 2); top: var(--py); }
   .board-posters li.ph { display: block; }
-  .board-posters .r1 { top: calc(var(--y) + 2vw); } .board-posters .r2 { top: calc(var(--y) + 28vw); } .board-posters .r3 { top: calc(var(--y) + 56.5vw); }
-  .board-note { top: 67vw; padding: 24px 26px 26px; }
+  .board-posters li.tape::after { width: 11vw; height: 3.6vw; margin: -1.8vw -5.5vw; }
+  .board-note { top: 60vw; padding: 18px 24px 28px; }
   .board-note h1 { font-size: min(9.2vw, 62px); }
   .ti-books { height: auto; padding: 36px 16px 0; }
   .fan { height: 250px; margin-top: 30px !important; --w: 34vw; --step: 12.5vw; --drop: 5px; }
@@ -2413,7 +2417,8 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
   .strip a { padding: 9px 0; min-width: 25px; text-align: center; }
   .strip .wk-l { display: none; }
   .strip .wk-s { display: inline; }
-  .strip .loop, .strip li[data-wk="ow"] .loop { inset: 1px -3px; width: calc(100% + 6px); height: calc(100% - 2px); }
+  .strip .loop { inset: 1px -3px; width: calc(100% + 6px); height: calc(100% - 2px); }
+  .strip li[data-wk="ow"] .loop { inset: 1px -8px; width: calc(100% + 16px); height: calc(100% - 2px); }
   .strip .loop path { stroke-width: 2.8; }
 }
 
@@ -2445,8 +2450,8 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
 }
 .ti .wie-board h1, .ti.ti-us h1 { animation: none; }
 /* while the board writes itself (site.js): the empty board behind, the writing on a canvas, the finished picture hidden */
-.wie-board.writing { background: url(wie/whiteboard-blank.webp) 50% / cover; }
-:root[data-theme="dark"] .wie-board.writing { background: url(wie/blackboard-blank.webp) 50% / cover; }
+.wie-board.writing { background: url(wie/whiteboard-blank.webp?v=5) 50% / cover; }
+:root[data-theme="dark"] .wie-board.writing { background: url(wie/blackboard-blank.webp?v=5) 50% / cover; }
 .wie-board.writing img { visibility: hidden; }   /* not opacity: 0, or the browser unpacks the whole picture for nothing */
 .wie-board canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .wie-board h1 { z-index: 1; }
@@ -2732,3 +2737,43 @@ html .paper .strip-bar { background: url(paper/grain.webp) 50% 0 / 560px, var(--
 }
 /* What is EA, phones: "Does this interest you?": its two sentences run on as one paragraph */
 @media (max-width: 800px) { #more .more-card p { text-align: left; padding-inline: 0; } #more .more-card p br { display: none; } }
+
+/* 22 Dec 2026: What is EA: the formula is text, not a picture (the picture could not be read in dark mode), with no box round it */
+#prioritise a.itn-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: center; max-width: none; padding: 6px 0 0; color: var(--ink); text-align: center; text-decoration: none; }
+.itn-eq { --f: 18px; display: flex; align-items: flex-start; justify-content: center; gap: calc(var(--f) * .6); font: 600 var(--f)/1.25 var(--hand); white-space: nowrap; }
+.itn-eq .fr { display: grid; justify-items: center; gap: 5px; }
+.itn-eq .fr i { justify-self: stretch; height: 2.5px; margin-inline: -3px; border-radius: 2px; background: currentColor; rotate: -1.2deg; }
+.itn-eq .fr b { margin-top: 5px; font-weight: 700; color: #a86f00; }
+:root[data-theme="dark"] .itn-eq .fr b { color: var(--sun); }
+.itn-eq .op { padding-top: calc(var(--f) * .78); }
+#prioritise .itn-link { font-size: 18px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+#prioritise a.itn-more:hover .itn-link { text-decoration-thickness: 3px; }
+@media (min-width: 981px) and (max-width: 1180px) { .itn-eq { --f: 16px; } }
+@media (min-width: 981px) and (max-width: 1060px) { .itn-eq { --f: 15px; gap: 7px; } }
+@media (max-width: 560px) { .itn-eq { --f: calc((100vw - 32px) / 27.2); gap: calc(var(--f) * .35); } }   /* 27.2: its width in letters, so it always just fits */
+
+/* 22 Dec 2026: phones: the syllabus is two books to a row (it was seven full-screen posters, one under the other, with tiny names) */
+@media (max-width: 760px) { .fs-sess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; } }
+@media (max-width: 640px) {
+  .fs-sess-grid .ev-info { gap: 4px; padding: 10px 11px 12px; }
+  .fs-sess-grid .ev-info h3 { font-size: 15px; }
+  .fs-sess-grid .ev-date { font-size: 13px; }
+  /* events page: a week's row runs to the edges of the screen, like the one on the home page (it was cut off at the margin) */
+  .pg-body .ev-car { margin-inline: calc(var(--gutter) * -1); }
+  .pg-body .ev-car-track { padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .pg-body .ev-car-btn.prev { left: 6px; }
+  .pg-body .ev-car-btn.next { right: 6px; }
+}
+
+/* 22 Dec 2026: home: "Effective" and "Altruism" stuck out of their yellow crayon patches on tablets and on very small phones */
+@media (min-width: 761px) and (max-width: 900px) {
+  .ea-word { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 28px 26px 32px 20px; }
+  .ea-word .word-art { width: 84px; height: 84px; }
+  .ea-word h3 { font-size: 34px; }
+  .ea-word .def { font-size: 17.5px; }
+}
+@media (max-width: 360px) {
+  .ea-word { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+  .ea-word .word-art { width: 64px; height: 64px; }
+  .ea-word h3 { font-size: 32px; }
+}

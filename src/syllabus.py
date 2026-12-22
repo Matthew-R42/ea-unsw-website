@@ -26,7 +26,7 @@ def R(title, by, mins, url, img, note='', extra=None, cw=None, kind='Reading', m
 SESSIONS = [
 dict(
     n=1, week=1, part=1, slug='fellowship-session-1.html', poster='f1-effectiveness-mindset',
-    title='The effectiveness mindset',
+    title='The Effectiveness Mindset',
     q='If you want to help, how do you help the most?',
     quote='We are always in triage. I fervently hope that one day we will be able to save everyone. In the meantime, it is irresponsible to pretend that we aren’t making life and death decisions with the allocation of our resources.',
     quote_by='Holly Elmore',
@@ -64,7 +64,7 @@ dict(
 ),
 dict(
     n=2, week=2, part=1, slug='fellowship-session-2.html', poster='f2-differences-in-impact',
-    title='Differences in impact',
+    title='Differences in Impact',
     q='Some ways of helping do a hundred times more good than others.',
     quote='If we are to do the most good we can with our limited resources, we need to be concerned with cost-effectiveness. Indeed, failing to do so has a moral cost.',
     quote_by='Toby Ord',
@@ -104,7 +104,7 @@ dict(
 ),
 dict(
     n=3, week=3, part=1, slug='fellowship-session-3.html', poster='f3-radical-empathy',
-    title='Radical empathy',
+    title='Radical Empathy',
     q='Who counts?',
     quote='The question is not, Can they reason? nor, Can they talk? but, Can they suffer?',
     quote_by='Jeremy Bentham, 1789',
@@ -143,7 +143,7 @@ dict(
 ),
 dict(
     n=4, week=4, part=1, slug='fellowship-session-4.html', poster='f4-whats-the-deal-with-ai',
-    title='What\u2019s the deal with AI?',
+    title='What\u2019s the Deal with AI?',
     q='Could the most powerful technology we build turn out to be the most dangerous?',
     quote='Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.',
     quote_by='Statement on AI Risk, signed by hundreds of AI researchers, 2023',
@@ -187,7 +187,7 @@ dict(
 ),
 dict(
     n=5, week=5, part=1, slug='fellowship-session-5.html', poster='f5-long-view',
-    title='The long view',
+    title='The Long View',
     q='What do we owe people who haven’t been born yet?',
     quote='If we drop the baton, succumbing to an existential catastrophe, we would fail our ancestors in a multitude of ways.',
     quote_by='Toby Ord, The Precipice',
@@ -224,7 +224,7 @@ dict(
 ),
 dict(
     n=6, week=7, part=2, slug='fellowship-session-6.html', poster='f6-what-might-we-be-missing',
-    title='What might we be missing?',
+    title='What Might We Be Missing?',
     q='What if effective altruism is wrong?',
     quote='Engaging with critics is hard. They tell us that we are wrong, and that we are behaving badly. […] Argumentative engagement with critics is essential to the effective altruist project.',
     quote_by='David Thorstad, Reflective Altruism',
@@ -264,7 +264,7 @@ dict(
 ),
 dict(
     n=7, week=8, part=2, slug='fellowship-session-7.html', poster='f7-putting-it-into-practice',
-    title='Putting it into practice',
+    title='Putting It into Practice',
     q='You’ll spend around 80,000 hours working. What should they be for?',
     quote='When you make a decision, be clear with yourself about which goals you’re pursuing. You don’t have to argue that your choice is the best way of improving the world if that isn’t actually the goal.',
     quote_by='Julia Wise',

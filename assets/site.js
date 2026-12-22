@@ -28,6 +28,11 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.textContent = open ? 'Close' : 'Menu';
     });
+    /* a tap on the page behind it, Escape, or coming Back to this page also closes the open menu */
+    var shut = function () { if (head.classList.contains('nav-open')) toggle.click(); };
+    doc.addEventListener('click', function (e) { if (!head.contains(e.target)) shut(); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && head.classList.contains('nav-open')) { shut(); toggle.focus(); } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) shut(); });
   }
   /* Light / dark switch in the header. The choice is remembered in this browser only. */
   var themeBtn = $('.theme-toggle'), themeMeta = $('meta[name="theme-color"]');
@@ -222,9 +227,9 @@
     }
     function lift(p, need) { for (var i = 0; i < 4 && above(p.x, p.y) < need; i++) { p.x += at.nx * (need - at.d); p.y += at.ny * (need - at.d); } }
     /* the dot has just moved from (x0, y0): if its edge went into the line, find where it touched, bounce it there, and let it finish its move */
-    function bounce(p, x0, y0) {
+    function bounce(p, x0, y0, h) {
       var need = p.r + HALF;
-      if (!floor || p.y + need < floorTop || above(p.x, p.y) >= need) return;
+      if (above(p.x, p.y) >= need) return;
       if (above(x0, y0) < need) { above(p.x, p.y); }   /* it was already touching (page just opened or resized) */
       else {
         var lo = 0, hi = 1, x1 = p.x, y1 = p.y;
@@ -232,7 +237,7 @@
         p.x = x0 + (x1 - x0) * lo; p.y = y0 + (y1 - y0) * lo; above(p.x, p.y);
       }
       var into = p.vx * at.nx + p.vy * at.ny;
-      if (into < 0) { p.vx -= 1.7 * into * at.nx; p.vy -= 1.7 * into * at.ny; if (hi) { p.x += p.vx * (1 - lo); p.y += p.vy * (1 - lo); } }
+      if (into < 0) { p.vx -= 1.7 * into * at.nx; p.vy -= 1.7 * into * at.ny; if (hi) { p.x += p.vx * (1 - lo) * h; p.y += p.vy * (1 - lo) * h; } }
       lift(p, need);
     }
 
@@ -250,7 +255,6 @@
       dpr = sharpness(W, H);
       layFloor(hr);
       var cw = Math.round(W * dpr), ch = Math.round(H * dpr);
-      idle = 0;
       if (gl) { glc.width = cw; glc.height = ch; }
       else { loose.width = cw; loose.height = ch; lx.setTransform(dpr, 0, 0, dpr, 0, 0); look(0, 0, W, H); }
       var bw = ar.width, bh = ar.height, bx = ar.left - hr.left, by = ar.top - hr.top;
@@ -312,7 +316,7 @@
       lamp.addColorStop(0, 'rgba(255,236,120,1)'); lamp.addColorStop(.22, 'rgba(255,214,30,.95)'); lamp.addColorStop(.5, 'rgba(255,196,0,.5)');
       lamp.addColorStop(.78, 'rgba(255,186,0,.13)'); lamp.addColorStop(1, 'rgba(255,186,0,0)');
       paintGlow();
-      if (calm) { glow.a = 1; draw(1); }
+      if (calm) { glow.a = 1; draw(); }
     }
 
     /* the glow sits on its own canvas behind the dots and is painted once per theme; each frame only changes how strongly it shows,
@@ -320,14 +324,13 @@
     var glowEl = doc.createElement('canvas'); glowEl.setAttribute('aria-hidden', 'true'); glowEl.style.opacity = 0; hero.insertBefore(glowEl, canvas);
     /* The loose dots have their own canvas, and the bulb's canvas shrinks around its dots as they gather (and grows back when a click flings them).
        The browser handles a canvas as one whole picture every frame, so a hero-sized one cost phones far more than the dots in it (20 Dec). */
-    var loose = doc.createElement('canvas'), lx = loose.getContext('2d'), view = { x: 0, y: 0, w: 0, h: 0 }, frames = 0, speed = 1, idle = 0;
+    var loose = doc.createElement('canvas'), lx = loose.getContext('2d'), view = { x: 0, y: 0, w: 0, h: 0 }, speed = 1, stir = 1, drew = 0, drewLoose = 0;   /* speed, stir: the fastest bulb dot and loose dot, squared; drew: when each was last drawn */
     loose.setAttribute('aria-hidden', 'true'); hero.insertBefore(loose, canvas);
     function look(x, y, w, h) {
       view = { x: x, y: y, w: w, h: h };
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       var st = canvas.style; st.left = x + 'px'; st.top = y + 'px'; st.width = canvas.width / dpr + 'px'; st.height = canvas.height / dpr + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, -x * dpr, -y * dpr);
-      idle = 0;   /* a resized canvas is empty: draw it now */
     }
     /* Where the browser offers it, the graphics chip draws the dots (WebGL): they all go over in one piece, so the processor hardly works, however many
        there are. It draws the same circles with the same soft 1px edge. No graphics chip, or WebGL switched off (LibreWolf): gl stays null and the two
@@ -353,10 +356,10 @@
       hero.insertBefore(glc, canvas); canvas.style.visibility = loose.style.visibility = 'hidden';
       gl = g;
       /* the chip can take it back (a phone short of memory does): carry on with the ordinary canvases */
-      glc.addEventListener('webglcontextlost', function () { gl = null; glc.remove(); canvas.style.visibility = loose.style.visibility = ''; builtFor = ''; build(); draw(1); });
+      glc.addEventListener('webglcontextlost', function () { gl = null; glc.remove(); canvas.style.visibility = loose.style.visibility = ''; builtFor = ''; build(); draw(); });
     })();
     function rgb(c) { var m = c.charAt(0) === '#' ? c.slice(1).match(/../g).map(function (h) { return parseInt(h, 16); }) : c.match(/[\d.]+/g).map(Number); return m; }
-    function drawGl(k, lit) {
+    function drawGl(lit) {
       var i, p, c;
       if (glFor !== parts || glN !== parts.length || glLook.lit !== lit) {
         /* sizes and colours only change with the theme or a new layout */
@@ -369,24 +372,17 @@
         gl.bindBuffer(gl.ARRAY_BUFFER, glLook); gl.bufferData(gl.ARRAY_BUFFER, look, gl.STATIC_DRAW);
         gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 20, 4);
       }
-      for (i = 0; i < glN; i++) {
-        p = parts[i];
-        if (k < 1 && p.ox !== undefined && Math.abs(p.x - p.ox) < 100 && Math.abs(p.y - p.oy) < 100) { glPos[i * 2] = p.ox + (p.x - p.ox) * k; glPos[i * 2 + 1] = p.oy + (p.y - p.oy) * k; }
-        else { glPos[i * 2] = p.x; glPos[i * 2 + 1] = p.y; }
-      }
+      for (i = 0; i < glN; i++) { p = parts[i]; glPos[i * 2] = p.x; glPos[i * 2 + 1] = p.y; }
       gl.bindBuffer(gl.ARRAY_BUFFER, glBuf); gl.bufferData(gl.ARRAY_BUFFER, glPos, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       gl.viewport(0, 0, glc.width, glc.height); gl.uniform3f(glSize, W, H, dpr);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, glN);
     }
-    function frameDots(k) {
+    function frameDots() {
       var l = 1e9, t = 1e9, r = -1e9, b = -1e9;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
-        p.sx = p.x; p.sy = p.y;
-        /* between two steps on fast screens (see tick) */
-        if (k < 1 && p.ox !== undefined && Math.abs(p.x - p.ox) < 100 && Math.abs(p.y - p.oy) < 100) { p.sx = p.ox + (p.x - p.ox) * k; p.sy = p.oy + (p.y - p.oy) * k; }
         if (p.free) continue;
-        if (p.sx < l) l = p.sx; if (p.sx > r) r = p.sx; if (p.sy < t) t = p.sy; if (p.sy > b) b = p.sy;
+        if (p.x < l) l = p.x; if (p.x > r) r = p.x; if (p.y < t) t = p.y; if (p.y > b) b = p.y;
       }
       l = Math.max(0, l - 4); t = Math.max(0, t - 4); r = Math.min(W, r + 4); b = Math.min(H, b + 4);
       if (l < view.x || t < view.y || r > view.x + view.w || b > view.y + view.h) look(0, 0, W, H);
@@ -400,25 +396,28 @@
       if (!glow.lit) { g.drawImage(glow.spr, 0, 0); return; }
       g.setTransform(gd, 0, 0, gd, 0, 0); g.fillStyle = lamp; g.fillRect(0, 0, W, H);
     }
-    function draw(k) {
+    /* draws the dots where they are. now: the frame's time; without it (resize, theme switch) everything is drawn at once.
+       At rest a bulb dot moves less than 3 px a second and a loose one about 10, so drawing them about 20 and 60 times a second (loose dots on phones: 20) looks
+       exactly the same as every frame and leaves the device nearly idle. Any push, click or flight home is faster than that, and it is back to every frame. */
+    function draw(now) {
       var lit = isLit(), i, p, c, was = '';
       if (!glow.spr) return;
-      var fresh = glow.lit !== lit;
-      if (fresh) paintGlow();
+      var fresh = glow.lit !== lit || !now || !running;
+      if (glow.lit !== lit) paintGlow();
       var ga = (glow.a > 0.01 ? glow.a * (lit ? 1 : 0.54) : 0).toFixed(2);
       if (ga !== glow.shown) { glow.shown = ga; glowEl.style.opacity = ga; }
+      var bulb = fresh || speed >= .0025 || now - drew > 45, dust = fresh || stir > .16 || now - drewLoose > (W < 700 ? 45 : 13);
       if (gl) {
-        if (fresh || !running || speed >= .0025 || W >= 700 || !(idle++ % 3)) drawGl(k, lit);   /* phones at rest: every 3rd time, see below */
+        if (bulb || dust) { drew = drewLoose = now || 0; drawGl(lit); }
         return;
       }
-      frameDots(k);
-      /* At rest every bulb dot moves less than 3 px a second, so drawing the bulb every 3rd time looks exactly the same and leaves the device nearly idle.
-         Any push, click or flight home makes a dot faster than that, and it is back to every frame. */
-      var rest = !fresh && running && speed < .0025 && idle++ % 3;
+      if (bulb) frameDots();
       /* while the bulb's canvas still covers the whole hero, the loose dots go on it too: a second canvas that size would cost as much again */
       var one = view.w === W && view.h === H, on = one ? ctx : lx;
-      if (one !== glow.one) { glow.one = one; loose.style.display = one ? 'none' : ''; frames = 0; }
-      if (!rest) {
+      if (one !== glow.one) { glow.one = one; loose.style.display = one ? 'none' : ''; dust = true; }
+      if (one) bulb = dust = bulb || dust;
+      if (bulb) {
+        drew = now || 0;
         ctx.clearRect(view.x, view.y, view.w, view.h);
         ctx.globalAlpha = 0.95;
         for (i = 0; i < parts.length; i++) {
@@ -426,53 +425,52 @@
           if (p.free) continue;
           c = lit ? p.colL : p.col;
           if (c !== was) ctx.fillStyle = was = c;
-          ctx.beginPath(); ctx.arc(p.sx, p.sy, p.r, 0, 6.2832); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
         }
       }
-      if (one) { if (rest) return; }
-      else {
-        if (!fresh && running && frames++ % (W < 700 ? 3 : 1)) return;   /* they drift about 10 px a second: phones redraw them every 3rd frame */
-        lx.clearRect(0, 0, W, H);
-      }
+      if (!dust) return;
+      drewLoose = now || 0;
+      if (!one) lx.clearRect(0, 0, W, H);
       on.fillStyle = lit ? '#a8a598' : '#a9dfe6';
       for (i = 0; i < parts.length; i++) {
         p = parts[i];
         if (!p.free) continue;
-        on.globalAlpha = p.a; on.beginPath(); on.arc(p.sx, p.sy, p.r, 0, 6.2832); on.fill();
+        on.globalAlpha = p.a; on.beginPath(); on.arc(p.x, p.y, p.r, 0, 6.2832); on.fill();
       }
     }
 
-    /* The dots move in steps of 1/60 s, whatever the screen: a slow phone does up to 3 steps per drawn frame (so the bulb never forms in slow motion),
-       and a 120 or 144 Hz screen draws the in-between positions (it used to run everything at 2x speed and 2x work). Phones draw at most 60. */
-    var last = 0, acc = 0, pace = 16.7, STEP = 1000 / 60, TRIP = 560;   /* TRIP: ms after a dot sets off that it counts towards writing the words; smaller = sooner */
+    /* Every drawn frame moves the dots by exactly the time since the last one (h, in 60ths of a second), so they go at the same speed on a 60, 120 or 144 Hz screen
+       and what is drawn is always where they are right now (22 Dec: they moved in fixed steps of 1/60 s and fast screens drew the places in between, up to a step
+       late). A slow frame is split into up to 3 moves, so nothing jumps and the bulb never forms in slow motion. Phones with a very fast screen skip every other frame. */
+    var last = 0, STEP = 1000 / 60, TRIP = 560;   /* TRIP: ms after a dot sets off that it counts towards writing the words; smaller = sooner */
+    var TEMPO = 2.2;   /* dots the pointer pushes live this much faster (out of the way and back), so they answer it at once; the bulb still forms at its own pace */
     function tick(now) {
       if (!running) return;
       raf = requestAnimationFrame(tick);
-      if (!t0) t0 = now;
       var dt = last ? now - last : STEP;
-      last = now;
-      pace += (Math.min(dt, 50) - pace) * .1;
-      acc = Math.min(acc + dt, 3 * STEP);
-      var quick = pace < 13 && W >= 700, n = Math.max(0, quick ? Math.floor(acc / STEP) : Math.round(acc / STEP));
-      /* never below 0: rounding can leave acc under 0, and on screens faster than 60 Hz the loop below then never ended and froze the tab (20 Dec) */
-      acc -= n * STEP;
-      if (!n && !quick) return;
-      while (n-- > 0) { var res = step(now - n * STEP); settle(res.settled, res.bound, res.due); }
-      draw(quick ? Math.max(0, acc / STEP) : 1);
+      if (dt < 0) last = now;   /* some browsers' clocks can step back a little */
+      if (dt <= 0 || (W < 700 && dt < 10)) return;
+      if (!t0) t0 = now;
+      last = now; dt = Math.min(dt, 3 * STEP);
+      var n = clamp(Math.round(dt / STEP), 1, 3), res;
+      for (var i = n - 1; i >= 0; i--) { res = step(now - i * dt / n, dt / n / STEP); settle(res, dt / n / STEP); }
+      draw(now);
     }
-    function step(now) {
-      var el = now - t0, settled = 0, bound = 0, fastest = 0, due = 0;
+    var drag = [1, 1], grip = [1, 1];   /* glide and spring damping over h, for the ordinary and the fast tempo */
+    function step(now, h) {
+      var el = now - t0, settled = 0, bound = 0, fastest = 0, drift = 0, due = 0;
+      drag[0] = Math.pow(.985, h); drag[1] = Math.pow(.985, h * TEMPO); grip[0] = Math.pow(.88, h); grip[1] = Math.pow(.88, h * TEMPO);
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         if (!p.free && el > p.delay + TRIP) due++;
         var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < 4000 && d2 > 0.01) { var f = (1 - d2 / 4000) * 1.6, d = Math.sqrt(d2); p.vx += dx / d * f; p.vy += dy / d * f; }
-        var flung = p.scat && now < p.scat, x0 = p.x, y0 = p.y;
-        p.ox = x0; p.oy = y0;
+        var flung = p.scat && now < p.scat, x0 = p.x, y0 = p.y, near = d2 < 4000 && d2 > 0.01;
+        if (near) p.hot = now + 600;
+        var fast = !flung && p.hot > now ? 1 : 0, u = fast ? h * TEMPO : h;
+        if (near) { var d = Math.sqrt(d2), f = (1 - d2 / 4000) * 1.6 * u / d; p.vx += dx * f; p.vy += dy * f; }
         if (p.free || el < p.delay || flung) {
-          p.vx += Math.cos(now / 2300 + p.seed) * 0.004; p.vy += Math.sin(now / 2700 + p.seed) * 0.004;
-          var drag = flung ? 0.985 : 0.985; p.vx *= drag; p.vy *= drag;   /* 14 Dec: flung dots glide (was 0.95) */
-          p.x += p.vx; p.y += p.vy;
+          p.vx = (p.vx + Math.cos(now / 2300 + p.seed) * 0.004 * u) * drag[fast]; p.vy = (p.vy + Math.sin(now / 2700 + p.seed) * 0.004 * u) * drag[fast];
+          p.x += p.vx * u; p.y += p.vy * u;
           if (flung) {
             /* scattered bulb dots bounce off the top and sides (and the pen line, see bounce) instead of wrapping to the other side */
             if (p.x < p.r) { p.x = p.r; p.vx = Math.abs(p.vx) * 0.7; } else if (p.x > W - p.r) { p.x = W - p.r; p.vx = -Math.abs(p.vx) * 0.7; }
@@ -487,42 +485,44 @@
           var tx = p.tx + Math.sin(now / 1500 + p.seed) * 1.1, ty = p.ty + Math.cos(now / 1700 + p.seed) * 1.1;
           /* after a click scatter, the pull back starts weak and builds up over ~1.8 s, so the dots drift home slowly */
           var k = p.scat ? 0.014 * Math.min(1, 0.3 + 0.7 * (now - p.scat) / 1800) : 0.014;
-          p.vx = (p.vx + (tx - p.x) * k) * 0.88; p.vy = (p.vy + (ty - p.y) * k) * 0.88;
-          p.x += p.vx; p.y += p.vy;
+          p.vx = (p.vx + (tx - p.x) * k * u) * grip[fast]; p.vy = (p.vy + (ty - p.y) * k * u) * grip[fast];
+          p.x += p.vx * u; p.y += p.vy * u;
           if (Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) < 6) settled++;
         }
-        bounce(p, x0, y0);
-        if (!p.free) fastest = Math.max(fastest, p.vx * p.vx + p.vy * p.vy);
+        if (floor && p.y + p.r + HALF >= floorTop) bounce(p, x0, y0, u);
+        var v2 = p.vx * p.vx + p.vy * p.vy;
+        if (p.free) { if (v2 > drift) drift = v2; } else if (v2 > fastest) fastest = v2;
       }
-      speed = fastest;
+      speed = fastest; stir = drift;
       return { settled: settled, bound: bound, due: due };
     }
-    function settle(settled, bound, due) {
+    function settle(res, h) {
+      var bound = res.bound;
       if (bound && !gone) { gone = true; hero.classList.add('go'); }   /* starts the headline's crossing-out (17 Dec) */
       if (now2 && wrote < 1) {
         /* share of the bulb's dots that are due in place by now (the last few stragglers don't count). It goes by the clock, not by where the dots
            are, so clicking the bulb and flinging them about doesn't hold the words up (20 Dec) */
         if (!bulbN) parts.forEach(function (q) { if (!q.free) bulbN++; });
-        wrote = Math.max(wrote, wrote + (clamp(due / (bulbN * .96), 0, 1) - wrote) * .3);
+        wrote = Math.max(wrote, wrote + (clamp(res.due / (bulbN * .96), 0, 1) - wrote) * (1 - Math.pow(.7, h)));
         if (wrote > .985) wrote = 1;
         now2.style.clipPath = wrote < 1 ? 'inset(-20% ' + (100 - 103 * wrote).toFixed(1) + '% -30% -3%)' : '';
         if (wrote === 1) hero.classList.add('written');
       }
-      var want = bound ? clamp((settled / (parts.length * 0.8)), 0, 1) : 0;
-      glow.a += (want - glow.a) * 0.03;
+      var want = bound ? clamp(res.settled / (parts.length * 0.8), 0, 1) : 0;
+      glow.a += (want - glow.a) * (1 - Math.pow(.97, h));
     }
-    function start() { if (calm || running || !visible || doc.hidden) return; running = true; last = acc = 0; raf = requestAnimationFrame(tick); }
+    function start() { if (calm || running || !visible || doc.hidden) return; running = true; last = 0; raf = requestAnimationFrame(tick); }
     function stop() { running = false; cancelAnimationFrame(raf); }
 
     if (calm) hero.classList.add('go', 'written');
     window.addEventListener('themechange', function () {
-      draw(1);   /* at once, even while running, so the theme's cross-fade shows the same dots in their new colour */
+      draw();   /* at once, even while running, so the theme's cross-fade shows the same dots in their new colour */
     });
     build();
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(build);
     /* rebuild once per frame while resizing or zooming (not 150 ms later), and redraw straight away so the canvas is never shown stretched */
     var rq = false;
-    function resized() { if (rq) return; rq = true; requestAnimationFrame(function () { rq = false; build(); draw(1); }); }
+    function resized() { if (rq) return; rq = true; requestAnimationFrame(function () { rq = false; build(); draw(); }); }
     window.addEventListener('resize', resized);
     if (window.ResizeObserver) new ResizeObserver(resized).observe(hero);
     hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
@@ -856,7 +856,7 @@
     if (calm || !window.fetch || !window.DOMMatrix || !window.Path2D) { loaded(im).then(show, show); return; }
     b.classList.add('writing');
     window.addEventListener('themechange', end);
-    load('assets/wie/' + (dark ? 'black' : 'white') + 'board-blank.webp').then(show, show);
+    load('assets/wie/' + (dark ? 'black' : 'white') + 'board-blank.webp?v=5').then(show, show);
     var late = setTimeout(end, 6000);   /* slow connection: give up on the writing and show whatever has loaded */
     /* How the board sits: the canvas is only as big as the part of the board that shows (phones show the middle third), at 2x at most on phones */
     var cw, ch, fit, dpr, offX, offY;
@@ -878,7 +878,7 @@
     }
     Promise.all([
       loaded(im).then(function () { return load(im.currentSrc || im.src); }).then(cut),   /* the same file without srcset, so its size is in real pixels */
-      fetch('assets/wie/board-strokes.json?v=4').then(function (r) { return r.json(); })
+      fetch('assets/wie/board-strokes.json?v=7').then(function (r) { return r.json(); })
     ]).then(function (got) {
       clearTimeout(late);
       if (ended) return;

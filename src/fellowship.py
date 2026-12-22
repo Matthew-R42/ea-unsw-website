@@ -262,7 +262,7 @@ def fellowship_page():
                  2: 'In Part 2 we&rsquo;ll turn the questions back on effective altruism itself, and then onto you. What might EA be getting wrong? And with around 80,000 hours in your working life, what will you do with them? People in EA disagree a lot about which problems matter most, and we hope you&rsquo;ll take the ideas seriously and make up your own mind.'}
     parts = []
     for p in PARTS:
-        boxes = '\n'.join('      ' + box(fe[x['n']], fe[x['n']]['when']) for x in SESSIONS if x['part'] == p)
+        boxes = '\n'.join('      ' + box(fe[x['n']], fe[x['n']]['when'], phone='46vw') for x in SESSIONS if x['part'] == p)
         parts.append(f'''    <div class="fs-part" data-reveal>
       <h3>{PART_HEAD[p]}</h3>
     </div>

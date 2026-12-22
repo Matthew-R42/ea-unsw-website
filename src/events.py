@@ -44,9 +44,9 @@ FELLOW_ALT = {
 # Fellowship sessions are added after the club events of their week automatically.
 WEEKS = [
     ('ow', 'O-Week', 'Mon 8 to Fri 12 Feb', [
-        tb('e1-o-week', 'Find us at O-Week', 'Poster: Find us at O-Week. Free food. Come say hi, tell us what you would fix first. Look for the lightbulb.')]),
+        tb('e1-o-week', 'Find Us at O-Week', 'Poster: Find us at O-Week. Free food. Come say hi, tell us what you would fix first. Look for the lightbulb.')]),
     ('w1', 'Week 1', '15 to 21 Feb', [
-        ev('e2-welcome-night', 'Welcome night', 'Poster: Welcome Night, Week 1. Pizza, new faces, icebreakers with stakes. Free for members.'),
+        ev('e2-welcome-night', 'Welcome Night', 'Poster: Welcome Night, Week 1. Pizza, new faces, icebreakers with stakes. Free for members.'),
         tb('t6-moral-dilemmas-in-real-life', 'Moral Dilemmas in Real Life', 'Poster: Moral Dilemmas in Real Life. The trolley problem and friends, built for real. Come and pull the lever. Free snacks.')]),
     ('w2', 'Week 2', '22 to 28 Feb', [
         ev('e3-extinction-level-event', 'Extinction Level Event', 'Poster: Extinction Level Event, Week 2. A discussion night on how the world might end, and how to stop it.'),
@@ -56,20 +56,20 @@ WEEKS = [
     ('w4', 'Week 4', '8 to 14 Mar', [
         tb('t1-ballpark', 'Ballpark', 'Poster: Ballpark. Three big questions, one sticker each. How close can you get? Free snacks.')]),
     ('w5', 'Week 5', '15 to 21 Mar', [
-        ev('e4-mid-term-night-out', 'Mid-term night out', 'Poster: Mid-term Night Out, Week 5. Midterms are rough, come outside. Non-drinkers very welcome.'),
+        ev('e4-mid-term-night-out', 'Mid-term Night Out', 'Poster: Mid-term Night Out, Week 5. Midterms are rough, come outside. Non-drinkers very welcome.'),
         tb('t2-charity-and-chill', 'Charity and Chill', 'Poster: Charity and Chill. Free snacks, good chat, no pressure. Hang out and talk about charities that actually work.')]),
     ('w6', 'Week 6', '22 to 28 Mar', [
         on('i1-inkweek', 'Inkweek', 'Poster: Inkweek. Blog every day for a week. Seven days, seven posts, any topic, no AI. Finish all 7 and win a prize. Your blog gets featured on eaunsw.com. Week 6, flex week.',
            when='Mon 22 to Sun 28 Mar, online')]),
     ('w7', 'Week 7', '29 Mar to 4 Apr', [
-        ev('e5-guest-speaker-night', 'Guest speaker night', 'Poster: Guest speaker night, Week 7. Speaker to be announced. Bring awkward questions.'),
+        ev('e5-guest-speaker-night', 'Guest Speaker Night', 'Poster: Guest speaker night, Week 7. Speaker to be announced. Bring awkward questions.'),
         tb('t8-change-my-mind', 'Change My Mind: AI Will Kill Us All', 'Poster: Change my mind: AI will kill us all. Pull up a chair and argue with us. Snacks either way.', card='Change My Mind: AI Doom')]),
     ('w8', 'Week 8', '5 to 11 Apr', [
-        tb('e6-shrimp-social', 'Shrimp social', 'Poster: Shrimp Social. Good people, great food, real shrimp. A relaxed get-together with the guests of honour. All are welcome.')]),
+        tb('e6-shrimp-social', 'Shrimp Social', 'Poster: Shrimp Social. Good people, great food, real shrimp. A relaxed get-together with the guests of honour. All are welcome.')]),
     ('w9', 'Week 9', '12 to 18 Apr', [
         tb('t3-what-5-dollars-buys', 'What $5 Buys', 'Poster: What $5 Buys. The food is free. Every price tag shows what that money could do instead.')]),
     ('w10', 'Week 10', '19 to 25 Apr', [
-        ev('e7-end-of-term-send-off', 'End-of-term send-off', 'Poster: End of Term Send-off, Week 10. One last hurrah before exams.'),
+        ev('e7-end-of-term-send-off', 'End of Term Send-off', 'Poster: End of Term Send-off, Week 10. One last hurrah before exams.'),
         tb('t4-how-will-we-die', 'How Will We Die?', 'Poster: How Will We Die? Six ways the world could end. Vote with a sticker. Free snacks.')]),
 ]
 
@@ -219,8 +219,12 @@ def week_items(wid, events):
     return out
 
 
-def box(x, date, lazy=True, attrs='', when_cls=''):
-    img = (f'<picture><source media="(max-width: 640px)" srcset="assets/events/a4/{x["img"]}.webp" width="840" height="1188">'
+def box(x, date, lazy=True, attrs='', when_cls='', phone='64vw'):
+    """phone: how wide the portrait poster is on a phone, so it can pick the small copy."""
+    small = f'assets/events/a4/small/{x["img"]}.webp'
+    has = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', small))
+    a4 = f'{small} 480w, assets/events/a4/{x["img"]}.webp 840w" sizes="{phone}' if has else f'assets/events/a4/{x["img"]}.webp'
+    img = (f'<picture><source media="(max-width: 640px)" srcset="{a4}" width="840" height="1188">'
            f'<img class="ev-poster" src="assets/events/{x["img"]}.webp" width="800" height="400"{" loading=\"lazy\"" if lazy else ""} decoding="async" alt="{E(x["alt"])}"></picture>')
     # a shorter title on the box when 'card' is set; the full name shows on hover and on the event's page
     h3 = f'<h3 title="{E(x["name"])}">{E(x["card"])}</h3>' if x.get('card') else f'<h3>{E(x["name"])}</h3>'
@@ -345,14 +349,17 @@ def event_pages():
     return out
 
 
-# 17 Dec: the poster board at the top of the events page. Each poster: (poster, centre x %, top in vw, width in vw, tilt).
-# Three rows; the middle one is at the two sides of the title. Phones show only the posters marked 1 (a 3 x 3 grid).
+# The poster board at the top of the events page (22 Dec: overlapping like a real campus noticeboard, it was three straight rows). Bottom of the pile first.
+# Each poster: (poster, centre x %, top in vw, width in vw, tilt, how it is put up, and for the ones phones show: centre x %, top in vw, width in vw).
 BOARD = [
-    [('t4-how-will-we-die', 6, 1.5, 10.9, -3, 1), ('e6-shrimp-social', 17.1, .9, 10.6, 2), ('t1-ballpark', 28, 1.7, 11, -1.5), ('t3-what-5-dollars-buys', 39.2, 1, 10.7, 2.5),
-     ('e2-welcome-night', 50.2, 1.4, 11, -2, 1), ('f1-effectiveness-mindset', 61.2, .9, 10.6, 1.5), ('t6-moral-dilemmas-in-real-life', 72.2, 1.6, 10.9, -1), ('i1-inkweek', 83.2, 1, 10.7, 2.5), ('t8-change-my-mind', 94.1, 1.7, 10.8, -2.5, 1)],
-    [('e8-intro-fellowship', 5.8, 17.6, 10.8, 2.5, 1), ('f3-radical-empathy', 17, 16.9, 10.8, -2.5), ('f5-long-view', 83.1, 17.1, 10.8, -2), ('f4-whats-the-deal-with-ai', 94.2, 17.8, 10.7, 3, 1)],
-    [('e3-extinction-level-event', 6.1, 33.4, 10.8, -2, 1), ('t5-see-the-difference', 17.2, 32.9, 10.7, 3), ('e7-end-of-term-send-off', 28.1, 31.9, 11, -2.5), ('t2-charity-and-chill', 39.2, 32.6, 10.7, 1),
-     ('e1-o-week', 50.1, 31.8, 11, -1.5, 1), ('f7-putting-it-into-practice', 61.2, 32.5, 10.6, 2.5), ('e5-guest-speaker-night', 72.1, 31.9, 10.9, -2), ('e4-mid-term-night-out', 83, 33.1, 10.8, 1.5), ('t7-creative-writing-session', 94, 33.5, 10.7, -3, 1)],
+    ('f5-long-view', 79.6, 13.6, 9.6, -7, 'pin'), ('f3-radical-empathy', 20.4, 14.2, 9.8, 6, 'pin'), ('f1-effectiveness-mindset', 60.4, 1.3, 9.4, 5, 'pin'),
+    ('f7-putting-it-into-practice', 61.2, 26, 9.6, -6, 'pin'), ('e8-intro-fellowship', 8, 13.4, 10.6, -4, 'pin', 20, 37, 32), ('f4-whats-the-deal-with-ai', 92, 14.8, 10.2, 5, 'pin', 80, 38, 31),
+    ('e6-shrimp-social', 18.2, 1.6, 10, 4, 'tape'), ('t3-what-5-dollars-buys', 38.6, 1.2, 10.2, 4, 'pin'), ('i1-inkweek', 81.6, 1.4, 10, 5, 'pin'),
+    ('t5-see-the-difference', 17.8, 26.6, 10, 7, 'tape'), ('t2-charity-and-chill', 39.6, 25.2, 10.6, 5, 'pin'), ('e4-mid-term-night-out', 82.2, 25.4, 11, -6, 'pin'),
+    ('t4-how-will-we-die', 7.4, 1.3, 10.8, -6, 'pin', 19, 4, 33), ('t1-ballpark', 28, 1.9, 11.2, -4, 'pin'), ('e2-welcome-night', 49.4, 1.5, 11.6, -3, 'tape', 50, 6, 32),
+    ('t6-moral-dilemmas-in-real-life', 70.2, 1.5, 11, -4, 'pin'), ('t8-change-my-mind', 92.2, 1.4, 11, -3, 'none', 80, 3.5, 31.5),
+    ('e3-extinction-level-event', 7.6, 25.6, 11, -5, 'pin', 19.5, 73, 32), ('e7-end-of-term-send-off', 28.4, 25, 11.4, -4, 'tape'), ('e5-guest-speaker-night', 71.6, 24.8, 11.4, 4, 'tape'),
+    ('t7-creative-writing-session', 92.4, 25.8, 10.8, 5, 'pin', 80.5, 74, 32), ('e1-o-week', 50.6, 25.3, 11.4, -2, 'pin', 50, 71, 33),
 ]
 
 
@@ -366,11 +373,12 @@ def poster_set(img, sizes):
 def board():
     """Decoration with hover only: the posters are not links (user, 17 Dec)."""
     out = []
-    for r, row in enumerate(BOARD):
-        for i, (img, x, top, w, tilt, *phone) in enumerate(row):
-            name = img.split('-', 1)[1].replace('-', ' ').capitalize()
-            out.append(f'<li class="r{r + 1}{" ph" if phone else ""}" style="--x:{x}%;--y:{top}vw;--w:{w}vw;--r:{tilt}deg;--n:{i * 2 + r}">'
-                       f'<img{"" if phone else " loading=\"lazy\""} src="assets/events/a4/{img}.webp"{poster_set(img, "(max-width: 800px) 31vw, 14vw")} width="840" height="1188" alt="{name}"></li>')
+    for n, (img, x, top, w, tilt, up, *phone) in enumerate(BOARD):
+        name = img.split('-', 1)[1].replace('-', ' ').capitalize()
+        cls = ' '.join([up] + (['low'] if top > 20 else []) + (['ph'] if phone else []))
+        at = f'--x:{x}%;--y:{top}vw;--w:{w}vw;--r:{tilt}deg;--n:{n}' + (f';--px:{phone[0]}%;--py:{phone[1]}vw;--pw:{phone[2]}vw' if phone else '')
+        out.append(f'<li class="{cls}" style="{at}">'
+                   f'<img{"" if phone else " loading=\"lazy\""} src="assets/events/a4/{img}.webp"{poster_set(img, "(max-width: 800px) 33vw, 14vw")} width="840" height="1188" alt="{name}"></li>')
     return '<ul class="board-posters" aria-label="Posters for this term\u2019s events">' + ''.join(out) + '</ul>'
 
 
