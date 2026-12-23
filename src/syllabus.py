@@ -3,6 +3,8 @@
 # with ideas from EA Monash (Scholars Program 2026) and EA UWA (Intro Program 2025).
 # 9 Dec 2026 (later): split into Part 1 (Weeks 1 to 5, with a new AI safety session in Week 4) and
 # Part 2 (Weeks 7 and 8). Each session has a checklist (check) and one required activity (try_ = title, text, minutes).
+# 23 Dec 2026 (user): six sessions, Part 1 = Weeks 3 to 5, Part 2 = Weeks 7 to 9. The old sessions 6 (What Might We Be Missing?)
+# and 7 (Putting It into Practice) are one session now; the links that no longer fit are kept in the vault's syllabus note.
 # 9 Dec 2026 (latest): reading times re-checked by word count at 238 words a minute (Brysbaert 2019, non-fiction average).
 # EA Forum posts and GiveWell could not be fetched, so their times are unchanged estimates.
 # Rules the user set: max 4 compulsory links and max 8 links in total per week, max 1 hour of
@@ -10,7 +12,7 @@
 # Images live in assets/fellowship/ (960x540 webp).
 
 # Session dates (Tuesdays, see the vault note on event times) and time; used by fellowship.py and events.py
-DATES = {1: 'Tue 16 Feb', 2: 'Tue 23 Feb', 3: 'Tue 2 Mar', 4: 'Tue 9 Mar', 5: 'Tue 16 Mar', 6: 'Tue 30 Mar', 7: 'Tue 6 Apr'}
+DATES = {1: 'Tue 2 Mar', 2: 'Tue 9 Mar', 3: 'Tue 16 Mar', 4: 'Tue 30 Mar', 5: 'Tue 6 Apr', 6: 'Tue 13 Apr'}
 TIME = '5 to 6:30pm'
 
 FORUM = 'https://forum.effectivealtruism.org/posts/'
@@ -25,7 +27,7 @@ def R(title, by, mins, url, img, note='', extra=None, cw=None, kind='Reading', m
 
 SESSIONS = [
 dict(
-    n=1, week=1, part=1, slug='fellowship-session-1.html', poster='f1-effectiveness-mindset',
+    n=1, week=3, part=1, slug='fellowship-session-1.html', poster='f1-effectiveness-mindset',
     title='The Effectiveness Mindset',
     q='If you want to help, how do you help the most?',
     quote='We are always in triage. I fervently hope that one day we will be able to save everyone. In the meantime, it is irresponsible to pretend that we aren’t making life and death decisions with the allocation of our resources.',
@@ -63,7 +65,7 @@ dict(
     ],
 ),
 dict(
-    n=2, week=2, part=1, slug='fellowship-session-2.html', poster='f2-differences-in-impact',
+    n=2, week=4, part=1, slug='fellowship-session-2.html', poster='f2-differences-in-impact',
     title='Differences in Impact',
     q='Some ways of helping do a hundred times more good than others.',
     quote='If we are to do the most good we can with our limited resources, we need to be concerned with cost-effectiveness. Indeed, failing to do so has a moral cost.',
@@ -103,7 +105,7 @@ dict(
     ],
 ),
 dict(
-    n=3, week=3, part=1, slug='fellowship-session-3.html', poster='f3-radical-empathy',
+    n=3, week=5, part=1, slug='fellowship-session-3.html', poster='f3-radical-empathy',
     title='Radical Empathy',
     q='Who counts?',
     quote='The question is not, Can they reason? nor, Can they talk? but, Can they suffer?',
@@ -142,7 +144,7 @@ dict(
     ],
 ),
 dict(
-    n=4, week=4, part=1, slug='fellowship-session-4.html', poster='f4-whats-the-deal-with-ai',
+    n=4, week=7, part=2, slug='fellowship-session-4.html', poster='f4-whats-the-deal-with-ai',
     title='What\u2019s the Deal with AI?',
     q='Could the most powerful technology we build turn out to be the most dangerous?',
     quote='Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.',
@@ -174,7 +176,7 @@ dict(
            'Give one reason AI researchers think aligning AI is hard.',
            'State the strongest argument that the worry is overblown.'],
     try_=('Make a forecast',
-          'Write down two things: your gut estimate of the chance that advanced AI goes very badly this century, as a percentage, and one piece of evidence that would change your mind. Keep it somewhere safe. We’ll come back to it in Week 7.', 5),
+          'Write down two things: your gut estimate of the chance that advanced AI goes very badly this century, as a percentage, and one piece of evidence that would change your mind. Keep it somewhere safe. We’ll come back to it in Week 9.', 5),
     more=[
         V('pYXy-A4siMw', 'Intro to AI safety, remastered', 'Rob Miles', 18, ''),
         R('Why AI alignment could be hard with modern deep learning', 'Ajeya Cotra, Cold Takes', 18,
@@ -186,7 +188,7 @@ dict(
     ],
 ),
 dict(
-    n=5, week=5, part=1, slug='fellowship-session-5.html', poster='f5-long-view',
+    n=5, week=8, part=2, slug='fellowship-session-5.html', poster='f5-long-view',
     title='The Long View',
     q='What do we owe people who haven’t been born yet?',
     quote='If we drop the baton, succumbing to an existential catastrophe, we would fail our ancestors in a multitude of ways.',
@@ -223,34 +225,34 @@ dict(
     ],
 ),
 dict(
-    n=6, week=7, part=2, slug='fellowship-session-6.html', poster='f6-what-might-we-be-missing',
-    title='What Might We Be Missing?',
-    q='What if effective altruism is wrong?',
+    n=6, week=9, part=2, slug='fellowship-session-6.html', poster='f6-doubts-and-next-steps',
+    title='Doubts and Next Steps',
+    q='What if effective altruism is wrong? And what will you do with what you’ve learned?',
     quote='Engaging with critics is hard. They tell us that we are wrong, and that we are behaving badly. […] Argumentative engagement with critics is essential to the effective altruist project.',
     quote_by='David Thorstad, Reflective Altruism',
-    idea='Now that you’ve seen the core ideas, it’s time to push back. This week is about the strongest criticisms of effective altruism, forming your own views before deferring to anyone, and changing your mind by the right amount.',
+    idea='The last session has two halves. First we push back: the strongest criticisms of effective altruism, and what you actually think of them. Then we look at your degree, your career, your donations and your time, and finish by going round the group with everyone’s next step. Nobody expects a full plan. One good next step is plenty.',
     words=[
         ('Independent impression', 'What you’d believe from your own reasoning alone, before taking other people’s opinions into account.'),
-        ('Deference', 'Going along with someone else’s view because you trust their judgement.'),
-        ('Bayesian updating', 'Changing how confident you are by an amount that matches how strong the new evidence is.'),
         ('Maximisation', 'Trying to do the most good possible, not just some good. Powerful, and risky when taken too far.'),
+        ('Personal fit', 'How good you’d be at something, which matters a lot for how much good you can do in it.'),
+        ('Counterfactual impact', 'The difference you make compared with what would have happened anyway.'),
     ],
     must=[
-        R('Independent impressions', 'Michael Aird, EA Forum', 2, FORUM + '2WS3i7eY4CdLH99eg/independent-impressions', 's5-indep',
-          'Why it helps to keep track of what you think, separately from what you’ve been told.'),
         R('EA is about maximization, and maximization is perilous', 'Holden Karnofsky, EA Forum', 8,
           FORUM + 'T975ydo3mx8onH3iS/ea-is-about-maximization-and-maximization-is-perilous', 's5-max',
           'A leading EA figure on what can go wrong when you try to do the most good.'),
         R('Notes on effective altruism', 'Michael Nielsen', 30, 'https://michaelnotebook.com/eanotes/', 's5-nielsen',
           'An outsider’s mix of admiration and serious criticism.'),
-        V('HZGCoVF3YvM', 'Bayes’ theorem, the geometry of changing beliefs', '3Blue1Brown', 15,
-          'How much should new evidence change your mind? A beautiful visual answer.'),
+        V('GOH0g_xJNHs', 'Can one person make a difference?', '80,000 Hours', 8,
+          'How much good one career can do, in numbers.'),
+        R('The 80,000 Hours career guide in one minute', '80,000 Hours', 3, 'https://80000hours.org/career-guide/summary/', 's6-summary',
+          'A whole book of career advice, boiled down.'),
     ],
-    check=['Explain the difference between an independent impression and deferring to someone.',
-           'Describe why trying to maximise can be dangerous.',
-           'Explain Bayesian updating in plain words: changing your mind by the right amount.'],
-    try_=('An honest assessment',
-          'Write down what you think effective altruism gets right, what it gets wrong, and the criticism you find most convincing. Then look back at your AI estimate from Week 4: would you change it now? Bring your notes.', 15),
+    check=['Describe why trying to maximise can be dangerous.',
+           'State the criticism of effective altruism you find most convincing.',
+           'Name one option for your career, your giving and your time that you could actually try.'],
+    try_=('An honest assessment, and one next step',
+          'Write down what you think effective altruism gets right, what it gets wrong, and whether you’d change your AI estimate from Week 7. Then write one concrete thing you could do in the next month, like booking a careers chat, trying the student pledge or coming to another event. “Not yet” is fine too, but write one line on why.', 15),
     more=[
         R('The deaths of effective altruism', 'Leif Wenar, Wired', 33,
           'https://www.wired.com/story/deaths-of-effective-altruism/', 's5-wenar',
@@ -258,48 +260,10 @@ dict(
         R('In continued defense of effective altruism', 'Scott Alexander, Astral Codex Ten', 13,
           'https://www.astralcodexten.com/p/in-continued-defense-of-effective', 's5-scott',
           'What EA has achieved, written after its worst year.'),
-        R('Big list of cause candidates', 'Nuño Sempere, EA Forum', 10,
-          FORUM + 'SCqRu6shoa8ySvRAa/big-list-of-cause-candidates', 's5-biglist', mins_text='Skim it'),
-    ],
-),
-dict(
-    n=7, week=8, part=2, slug='fellowship-session-7.html', poster='f7-putting-it-into-practice',
-    title='Putting It into Practice',
-    q='You’ll spend around 80,000 hours working. What should they be for?',
-    quote='When you make a decision, be clear with yourself about which goals you’re pursuing. You don’t have to argue that your choice is the best way of improving the world if that isn’t actually the goal.',
-    quote_by='Julia Wise',
-    idea='The last session is about what you might actually do with your degree, your career, your donations and your time. We’ll finish by going round the group with everyone’s next step. Nobody expects a full plan. One good next step is plenty.',
-    words=[
-        ('Personal fit', 'How good you’d be at something, which matters a lot for how much good you can do in it.'),
-        ('Career capital', 'Skills, connections and credentials that help you do more good later on.'),
-        ('Counterfactual impact', 'The difference you make compared with what would have happened anyway.'),
-        ('Effective giving', 'Donating where the evidence says your money will do the most good.'),
-    ],
-    must=[
-        R('The 80,000 Hours career guide in one minute', '80,000 Hours', 3, 'https://80000hours.org/career-guide/summary/', 's6-summary',
-          'A whole book of career advice, boiled down.'),
-        V('GOH0g_xJNHs', 'Can one person make a difference?', '80,000 Hours', 8,
-          'How much good one career can do, in numbers.'),
         R('College advice', '80,000 Hours', 13, 'https://80000hours.org/articles/college-advice/', 's6-college',
           'What to focus on while you’re still at uni.'),
-        R('You have more than one goal, and that’s fine', 'Julia Wise, EA Forum', 5,
-          FORUM + 'zu28unKfTHoxRWpGn/you-have-more-than-one-goal-and-that-s-fine', 's6-goals',
-          'You don’t have to optimise every part of your life for impact.'),
-    ],
-    check=['Explain what personal fit and career capital mean.',
-           'Explain why your impact is the difference you make compared with what would have happened anyway.',
-           'Name one option for your career, your giving and your time that you could actually try.'],
-    try_=('Your next step',
-          'Pick one: your career, your giving or your time. Write down one concrete thing you could do in the next month, like booking a careers chat, trying the student pledge or coming to another event. “Not yet” is fine too, but write one line on why. We’ll go round the group with these.', 10),
-    more=[
-        R('The 10% Pledge', 'Giving What We Can', None, 'https://www.givingwhatwecan.org/pledge', 's6-pledge', kind='Website',
-          note='Students usually give 1% of their spending money while they study.'),
-        R('Effective Thesis', 'Effective Thesis', None, 'https://effectivethesis.org/', 's6-thesis', kind='Website',
-          note='Free help choosing a thesis topic that matters.'),
         R('EA Opportunities Board', 'Centre for Effective Altruism', None, 'https://www.effectivealtruism.org/opportunities', 's6-opps', kind='Website',
           note='Internships, fellowships and jobs, many open to students.'),
-        R('EAGxAustralasia', 'Effective Altruism Australia', None, 'https://effectivealtruism.org.au/eagx/', 's6-eagx', kind='Event',
-          note='The yearly EA conference for Australia and New Zealand.'),
     ],
 ),
 ]

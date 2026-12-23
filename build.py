@@ -22,7 +22,11 @@ import page, events, fellowship, sponsors  # noqa: E402
 
 # old page -> (new page, its title)
 REDIRECTS = {
-    'event-creative-writing-contest.html': ('event-creative-writing-session.html', 'Creative Writing Session'),
+    # 23 Dec 2026: pages of the old Term 1 2027 program
+    **{f'event-{n}.html': ('events.html', 'Term 1 2027 events') for n in (
+        'ballpark change-my-mind charity-and-chill creative-writing-contest creative-writing-session end-of-term-send-off '
+        'extinction-level-event guest-speaker-night how-will-we-die mid-term-night-out moral-dilemmas-in-real-life '
+        'see-the-difference welcome-night what-5-dollars-buys').split()},
 }
 
 # Built pages that are NOT rebuilt: the committed file stays as it is (the live version), so the new one can

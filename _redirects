@@ -1,3 +1,6 @@
 # Short addresses. /discord is the one used on the club's Linktree: if the invite ever changes, change it here too.
 /discord https://discord.gg/EmkWTpc3vR 302
 /discord/ https://discord.gg/EmkWTpc3vR 302
+# The QR codes on the Intro Program session posters. While there are no session pages (SESSION_PAGES in src/syllabus.py) they open
+# the program page. DELETE these lines when the session pages come back, or nobody will reach them.
+/fellowship-session-* /fellowship 302

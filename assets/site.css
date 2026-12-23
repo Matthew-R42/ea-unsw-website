@@ -2384,7 +2384,7 @@ body.nf { display: flex; flex-direction: column; min-height: 100vh; min-height: 
   .board-note h1 { animation: none; }
   .ti-books .ti-bulb { --d: .1s; }
   .ti-books .actions { --d: .2s; }
-  .fan li { --d: calc(.3s + (var(--i) + 3) * .07s); }
+  .fan li { --d: calc(.3s + var(--n) * .07s); }
 }
 @keyframes ti-in { from { opacity: 0; transform: translateY(18px); } }
 @keyframes ti-fade { from { opacity: 0; } }
@@ -2789,3 +2789,12 @@ html .paper .strip-bar { background: url(paper/grain.webp) 50% 0 / 560px, var(--
   .ea-word .word-art { width: 64px; height: 64px; }
   .ea-word h3 { font-size: 32px; }
 }
+
+/* Events page, "Also coming up" (23 Dec 2026): tabling and the video competition, side by side; one under the other on phones */
+.also-band .upcoming-head h2 { margin-bottom: 36px; }
+.also-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.also-item img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.also-item h3 { margin: 18px 0 6px; font-size: 24px; }
+.also-item p { margin: 0; }
+:root[data-theme="dark"] .also-item img { filter: brightness(.9); }
+@media (max-width: 700px) { .also-grid { grid-template-columns: 1fr; gap: 36px; } }

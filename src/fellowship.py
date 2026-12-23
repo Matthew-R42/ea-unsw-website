@@ -1,4 +1,4 @@
-"""EA Intro Program pages: fellowship.html and fellowship-session-1..7.html, built from src/syllabus.py.
+"""EA Intro Program pages: fellowship.html and fellowship-session-1..6.html, built from src/syllabus.py.
 
 Edit the data in syllabus.py, not the HTML, then run: python3 build.py
 """
@@ -91,11 +91,11 @@ def counts(s):
 N = len(SESSIONS)
 NWORD = {6: 'six', 7: 'seven', 8: 'eight'}[N]
 # 14 Dec: part headings on the program page (plain text, no pill)
-PART_HEAD = {1: 'Weeks 1 - 5: The core ideas', 2: 'Weeks 7 - 8: Your own view'}
+PART_HEAD = {1: 'Weeks 3 - 5: The core ideas', 2: 'Weeks 7 - 9: The big risks, and your own view'}
 # session questions as shown on the program page, where the syllabus's 'q' isn't a question
 QUESTION = {2: 'Why do some ways of helping do a hundred times more good than others?'}
-PARTS = {1: ('Part 1', 'The core ideas', 'Weeks 1 to 5'), 2: ('Part 2', 'Your own view', 'Weeks 7 and 8')}
-WEEKS = 'Weeks 1 to 5, 7 and 8'
+PARTS = {1: ('Part 1', 'The core ideas', 'Weeks 3 to 5'), 2: ('Part 2', 'The big risks, and your own view', 'Weeks 7 to 9')}
+WEEKS = 'Weeks 3 to 5 and 7 to 9'
 CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 def week_label(s):
@@ -129,7 +129,7 @@ def session_page(s):
         <a class="btn btn-sun form-link" href="{SIGNUP}" target="_blank" rel="noopener">Sign up for the EA Intro Program</a>
       </div>
     </div>
-    <div class="page-hero-art hero-poster"><img src="assets/events/a4/{s['poster']}.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: {E(s['title'])}, book {s['n']} of {N} of the EA Intro Program."></div>
+    <div class="page-hero-art hero-poster"><img src="assets/events/a4/{s['poster']}.webp" width="840" height="1188" style="width:100%;height:auto" decoding="async" alt="Poster: {E(s['title'])}, session {s['n']} of {N} of the EA Intro Program."></div>
   </div>
   {EDGE}
 </section>''')
@@ -212,8 +212,8 @@ HOW = [
     ('1f465', 'Small groups', 'You’ll meet the same small group each week, with a student facilitator.'),
     ('1f4d6', 'Under an hour of prep', 'Each week has up to four readings and videos (an hour at most), plus one short activity to bring. Extras are optional.'),
     ('1f4ac', 'One discussion a week', 'It’s a conversation, not a lecture. Nobody expects you to know the answers.'),
-    ('1f4c5', 'Tuesdays, 5 to 6:30pm', 'Part 1 runs in Weeks 1 to 5 of Term 1. After the Week 6 break, Part 2 is Weeks 7 and 8.'),
-    ('1f381', 'A certificate and a free book', 'Come to 6 of the 7 sessions and they’re yours.'),
+    ('1f4c5', 'Tuesdays, 5 to 6:30pm', 'Part 1 runs in Weeks 3 to 5 of Term 1. After the Week 6 break, Part 2 is Weeks 7 to 9.'),
+    ('1f381', 'A certificate and a free book', 'Come to 5 of the 6 sessions and they’re yours.'),
 ]
 APPROACH = [   # 14 Dec 2026: four, expanded (user); 'Keep exploring' dropped (it's the last section's name)
     ('1f914', 'Take the ideas seriously', 'Effective altruism makes some big claims, and some of them might really change how you think about your time, money, or career. Rather than just nodding along, ask yourself: how would I tell if this is true? And if it is, what would I do&nbsp;differently?'),
@@ -225,18 +225,18 @@ FAQ = [
     ('Do I need any background?', 'No. If you’re curious and like talking ideas through, you’re qualified. Every degree is welcome.'),
     ('How much work is it?', 'Under an hour of readings and videos before each session, one short activity to bring, and one discussion a week. No essays, no marks.'),
     ('What if I miss a week?', 'You can miss one session and still get your certificate and book.'),
-    ('Can I just do Part 1?', 'Please sign up for both. Part 2 is where you push back on the ideas and work out what you think, and it’s only two sessions.'),
+    ('Can I just do Part 1?', 'Please sign up for both. Part 2 is where you push back on the ideas and work out what you think, and it’s only three sessions.'),
     ('Can I come to events without doing the program?', 'Yes. Events are separate, and you’re welcome at all of them.'),
 ]
 
 def fellowship_page():
-    desc = 'EA UNSW’s EA Intro Program, Term 1 2027: seven small-group sessions in two parts on how to do the most good, with under an hour of readings and videos each week.'
+    desc = 'EA UNSW’s EA Intro Program, Term 1 2027: six small-group sessions in two parts on how to do the most good, with under an hour of readings and videos each week.'
     meta = dict(title='Intro Program | EA UNSW', description=E(desc), url='fellowship', fonts='italic', nav='fellowship.html',
                 pre_main='\n\n\n<!-- Icons in assets/fellowship/i-*.svg: Twemoji by Twitter, Inc and other contributors, CC BY 4.0 (https://github.com/jdecked/twemoji). Session images: EA UNSW posters. -->\n')
     out = []
-    # 17 Dec: the seven session covers fanned out like books
+    # 17 Dec: the session covers fanned out like books
     # 23 Dec (user's mock-up): title on the left in three lines, the glowing bulb on the right, no line of text under the title
-    fan = ''.join(f'<li style="--i:{i - 3};--a:{abs(i - 3)}"><img src="assets/events/a4/{x["poster"]}.webp"{poster_set(x["poster"], "(max-width: 800px) 34vw, min(19vw, 270px)")} width="840" height="1188" alt="{E(x["title"])}"></li>' for i, x in enumerate(SESSIONS))
+    fan = ''.join(f'<li style="--n:{i};--i:{i - (N - 1) / 2:g};--a:{abs(i - (N - 1) / 2):g}"><img src="assets/events/a4/{x["poster"]}.webp"{poster_set(x["poster"], "(max-width: 800px) 34vw, min(19vw, 270px)")} width="840" height="1188" alt="{E(x["title"])}"></li>' for i, x in enumerate(SESSIONS))
     out.append(f'''<section class="ti ti-books">
   <div class="wrap ti-intro">
     <h1><span>Intro to</span> <span>Effective</span> <span>Altruism</span></h1>
@@ -255,15 +255,15 @@ def fellowship_page():
     <h2 id="about-h">What is the format?</h2>
   </div>
   <div class="wrap fs-prose" data-reveal>
-    <p>The EA Intro Program is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of seven 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s around <b>an hour of pre-readings and videos</b>, as well as a few short activities. We ask all participants to do the pre-readings to have the relevant background for the discussion (but don&rsquo;t stress too much if it&rsquo;s been a busy week and you don&rsquo;t have the time.)</p>
-    <p>The program is split into two parts. Part 1 runs in Weeks 1 to 5 of Term 1, and Part 2 is Weeks 7 and 8. If you come to at least six of those sessions, you&rsquo;ll get <b>a certificate and a free book</b>. Light refreshments will be provided at every session.</p>
+    <p>The EA Intro Program is a free reading and discussion group where you&rsquo;ll explore the core ideas of Effective Altruism over the course of six 90-minute sessions. Each week, you&rsquo;ll meet at the same location, same time with a small group and a student facilitator. Before each session, there&rsquo;s around <b>an hour of pre-readings and videos</b>, as well as a few short activities. We ask all participants to do the pre-readings to have the relevant background for the discussion (but don&rsquo;t stress too much if it&rsquo;s been a busy week and you don&rsquo;t have the time.)</p>
+    <p>The program is split into two parts. Part 1 runs in Weeks 3 to 5 of Term 1, and Part 2 is Weeks 7 to 9, after the Week 6 break. If you come to at least five of the six sessions, you&rsquo;ll get <b>a certificate and a free book</b>. Light refreshments will be provided at every session.</p>
     <p class="small fs-credit">Our syllabus is adapted from the Centre for Effective Altruism&rsquo;s <a href="https://www.effectivealtruism.org/virtual-programs/introductory-program">Introductory EA Program</a>, by way of <a href="https://effectivealtruism.org.au/">EA Australia</a>&rsquo;s 2026 Intro Course. Thank you!</p>
   </div>
 </section>''')
     # the two parts: what each covers, its questions (from our own sessions), then its sessions as events-page boxes
     fe = {x['n']: x for wid, *_ in TERM_WEEKS for x in week_items(wid, []) if x['k'] == 'fe'}
-    part_text = {1: 'In Part 1 we&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, who we should care about, the risks from advanced AI, and what could derail humanity&rsquo;s future. Along the way we&rsquo;ll ask questions like: if you want to help, how do you help the most? Why do some ways of helping do a hundred times more good than others? Who counts? Could the most powerful technology we build turn out to be the most dangerous? And what do we owe people who haven&rsquo;t been born yet?',
-                 2: 'In Part 2 we&rsquo;ll turn the questions back on effective altruism itself, and then onto you. What might EA be getting wrong? And with around 80,000 hours in your working life, what will you do with them? People in EA disagree a lot about which problems matter most, and we hope you&rsquo;ll take the ideas seriously and make up your own mind.'}
+    part_text = {1: 'In Part 1 we&rsquo;ll dig into the core ideas: how to think clearly about doing good, why some ways of helping do far more than others, and who we should care about. Along the way we&rsquo;ll ask questions like: if you want to help, how do you help the most? Why do some ways of helping do a hundred times more good than others? And who counts?',
+                 2: 'In Part 2 we&rsquo;ll look at the risks from advanced AI, and at what else could derail humanity&rsquo;s future. Could the most powerful technology we build turn out to be the most dangerous? And what do we owe people who haven&rsquo;t been born yet? In the last session we&rsquo;ll turn the questions back on effective altruism itself, and then onto you. What might EA be getting wrong? And with around 80,000 hours in your working life, what will you do with them? People in EA disagree a lot about which problems matter most, and we hope you&rsquo;ll take the ideas seriously and make up your own mind.'}
     parts = []
     for p in PARTS:
         boxes = '\n'.join('      ' + box(fe[x['n']], fe[x['n']]['when'], phone='46vw') for x in SESSIONS if x['part'] == p)

@@ -1,5 +1,5 @@
 """Term 1 2027 events: one table that builds the events timeline, the week strip, the home-page carousel
-and one page per club event (event-*.html). Fellowship sessions are not listed here: they come from
+and a page (event-*.html) for each club event that has words in COPY. Fellowship sessions are not listed here: they come from
 src/syllabus.py (their week, title, poster, date), so a session moved there moves everywhere.
 
 To change an event: edit WEEKS (name, poster, alt text, when) or COPY (the event page's hook, steps,
@@ -31,51 +31,62 @@ def on(img, name, alt, card=None, when='Details TBD'):
 
 # Poster alt text for each fellowship session's landscape poster (assets/events/fN-*.webp)
 FELLOW_ALT = {
-    1: "Poster: The Intro Program, part 1, session 1 of 7: The effectiveness mindset. Why does how you help matter so much? Week 1, Term 1 2027.",
-    2: "Poster: The Intro Program, part 1, session 2 of 7: Differences in impact. How much better is the best option? Week 2, Term 1 2027.",
-    3: "Poster: The Intro Program, part 1, session 3 of 7: Radical empathy. Who counts? Week 3, Term 1 2027.",
-    4: "Poster: The Intro Program, part 1, session 4 of 7: What’s the deal with AI? Could our most powerful technology be our most dangerous? Week 4, Term 1 2027.",
-    5: "Poster: The Intro Program, part 1, session 5 of 7: The long view. What do we owe people who don't exist yet? Week 5, Term 1 2027.",
-    6: "Poster: The Intro Program, part 2, session 6 of 7: What might we be missing? What if we're wrong? Week 7, Term 1 2027.",
-    7: "Poster: The Intro Program, part 2, session 7 of 7: Putting it into practice. What will you do with your 80,000 hours? Week 8, Term 1 2027.",
+    1: "Poster: The Intro Program, part 1, session 1 of 6: The effectiveness mindset. Why does how you help matter so much? Week 3, Term 1 2027.",
+    2: "Poster: The Intro Program, part 1, session 2 of 6: Differences in impact. How much better is the best option? Week 4, Term 1 2027.",
+    3: "Poster: The Intro Program, part 1, session 3 of 6: Radical empathy. Who counts? Week 5, Term 1 2027.",
+    4: "Poster: The Intro Program, part 2, session 4 of 6: What’s the deal with AI? Could our most powerful technology be our most dangerous? Week 7, Term 1 2027.",
+    5: "Poster: The Intro Program, part 2, session 5 of 6: The long view. What do we owe people who don't exist yet? Week 8, Term 1 2027.",
+    6: "Poster: The Intro Program, part 2, session 6 of 6: Doubts and next steps. What if we're wrong? And what will you do next? Week 9, Term 1 2027.",
 }
 
 # (id, label, dates, [club events in display order]); events=None marks a flex week with no events.
 # Fellowship sessions are added after the club events of their week automatically.
+# 23 Dec 2026: the program from the 23 December exec meeting. No speakers or partner clubs are named
+# until everything is confirmed.
+def ai():
+    """The AI safety course, on one poster. Weeks 4, 5, 7 and 8 for now, until Matthew has the details (user, 23 Dec 2026)."""
+    return ev('c1-ai-safety-course', 'AI Safety Course', 'Poster: Someone has to build the off switch. The AI Safety Course: alignment, evaluations, interpretability and control. Based on BlueDot Impact\u2019s curriculum.')
+
+
 WEEKS = [
     ('ow', 'O-Week', 'Mon 8 to Fri 12 Feb', [
-        tb('e1-o-week', 'Find Us at O-Week', 'Poster: Find us at O-Week. Free food. Come say hi, tell us what you would fix first. Look for the lightbulb.')]),
+        tb('o1-o-week', 'Find Us at O-Week', 'Poster: You are here. Free food is there. A campus map with a dotted line from you to our stall. Find us at O-Week and look for the lightbulb.')]),
     ('w1', 'Week 1', '15 to 21 Feb', [
-        ev('e2-welcome-night', 'Welcome Night', 'Poster: Welcome Night, Week 1. Pizza, new faces, icebreakers with stakes. Free for members.'),
-        tb('t6-moral-dilemmas-in-real-life', 'Moral Dilemmas in Real Life', 'Poster: Moral Dilemmas in Real Life. The trolley problem and friends, built for real. Come and pull the lever. Free snacks.')]),
+        ev('w01-launch-talk', 'So You Want to Change the World?', 'Poster: So you want to change the world? Our launch talk: guest speaker and free pizza.')]),
     ('w2', 'Week 2', '22 to 28 Feb', [
-        ev('e3-extinction-level-event', 'Extinction Level Event', 'Poster: Extinction Level Event, Week 2. A discussion night on how the world might end, and how to stop it.'),
-        tb('t7-creative-writing-session', 'Creative Writing Session', 'Poster: Creative Writing Session. Write a letter to someone very special. First place wins a book, second and third win prizes too. Free snacks.')]),
+        ev('w02-is-ai-safe', 'Is AI Safe?', 'Poster: Is AI safe? An intro to AI safety with a guest speaker. No coding needed. In a chat, someone asks an AI if it will be good for humanity. It answers: Great question!')]),
     ('w3', 'Week 3', '1 to 7 Mar', [
-        tb('t5-see-the-difference', 'See the Difference', 'Poster: See the Difference. Try simple tasks blindfolded, then find out what sight costs. Free snacks.')]),
+        ev('w03-dear-mp', 'Write to Your MP for Animals', 'Poster: Dear MP, we don\u2019t get a vote, so we\u2019ve asked some students to write to you for us. Please make our lives better. Love, the chickens. Write to your MP for animals, with a guest speaker.')]),
     ('w4', 'Week 4', '8 to 14 Mar', [
-        tb('t1-ballpark', 'Ballpark', 'Poster: Ballpark. Three big questions, one sticker each. How close can you get? Free snacks.')]),
+        ev('w04-ai-tabletop-game', 'The AI Tabletop Game', 'Poster: The AI Tabletop Game. You run a government, an AI lab, or the AI itself. Try not to end the world.'), ai()]),
     ('w5', 'Week 5', '15 to 21 Mar', [
-        ev('e4-mid-term-night-out', 'Mid-term Night Out', 'Poster: Mid-term Night Out, Week 5. Midterms are rough, come outside. Non-drinkers very welcome.'),
-        tb('t2-charity-and-chill', 'Charity and Chill', 'Poster: Charity and Chill. Free snacks, good chat, no pressure. Hang out and talk about charities that actually work.')]),
+        ev('w05-trivia-night', 'Trivia Night', 'Poster: Trivia Night, drawn as an exam paper. Bring a team or find one there. No prior learning assumed.'), ai()]),
     ('w6', 'Week 6', '22 to 28 Mar', [
-        on('i1-inkweek', 'Inkweek', 'Poster: Inkweek. Blog every day for a week. Seven days, seven posts, any topic, no AI. Finish all 7 and win a prize. Your blog gets featured on eaunsw.com. Week 6, flex week.',
+        ev('w06-roti-workshop', 'Roti Workshop', 'Poster: Let\u2019s roll! A hands-on vegan roti workshop.'),
+        on('i2-inkweek', 'Inkweek', 'Poster: Inkweek. One blog post a day for a week. Any topic. No AI. Monday 22 to Sunday 28 March, online.',
            when='Mon 22 to Sun 28 Mar, online')]),
     ('w7', 'Week 7', '29 Mar to 4 Apr', [
-        ev('e5-guest-speaker-night', 'Guest Speaker Night', 'Poster: Guest speaker night, Week 7. Speaker to be announced. Bring awkward questions.'),
-        tb('t8-change-my-mind', 'Change My Mind: AI Will Kill Us All', 'Poster: Change my mind: AI will kill us all. Pull up a chair and argue with us. Snacks either way.', card='Change My Mind: AI Doom')]),
+        ev('w07-ai-debate', 'The Big AI Safety Debate', 'Poster: How will AI kill us all? Rogue AI versus bad humans. The big AI safety debate. Which one should scare you more?'), ai()]),
     ('w8', 'Week 8', '5 to 11 Apr', [
-        tb('e6-shrimp-social', 'Shrimp Social', 'Poster: Shrimp Social. Good people, great food, real shrimp. A relaxed get-together with the guests of honour. All are welcome.')]),
+        tb('w08-shrimp-social', 'Shrimp Social', 'Poster: Shrimp Social. Come meet a shrimp. Snacks, games and a surprisingly good chat about them.'), ai()]),
     ('w9', 'Week 9', '12 to 18 Apr', [
-        tb('t3-what-5-dollars-buys', 'What $5 Buys', 'Poster: What $5 Buys. The food is free. Every price tag shows what that money could do instead.')]),
+        ev('w09-global-health-panel', 'Can We Fix Global Health?', 'Poster: Can we fix global health? A panel of people who work on it. Bring questions, eat free pizza.')]),
     ('w10', 'Week 10', '19 to 25 Apr', [
-        ev('e7-end-of-term-send-off', 'End of Term Send-off', 'Poster: End of Term Send-off, Week 10. One last hurrah before exams.'),
-        tb('t4-how-will-we-die', 'How Will We Die?', 'Poster: How Will We Die? Six ways the world could end. Vote with a sticker. Free snacks.')]),
+        ev('w10-blood-donation', 'Give Blood With Us', 'Poster: All types welcome. We\u2019re giving blood together. Come along, bring a friend, and stay for the free snacks.')]),
 ]
 
-# Words on each club event's own page (keyed by poster name)
+# "Also coming up", under the week-by-week list on the events page: (poster, heading, text, alt text)
+ALSO = [
+    ('t0-tabling', 'Find us on campus', 'We&rsquo;ll also have a table on campus in <b>Weeks 1, 3, 5, 7 and 9</b>. Grab a free cold drink, ask us anything, or just have a chat. Days, times and places announced soon.',
+     'Poster: Cold drinks. Warm people. Find our table on campus in Weeks 1, 3, 5, 7 and 9. Grab a drink, have a chat. Look for the lightbulb.'),
+    ('v1-ea-video-competition', 'The EA Video Competition', 'Film a video about effective altruism and post it. We&rsquo;ll pick the best one, and it wins a prize. Dates and rules announced soon.',
+     'Poster: I did some good (gone right). Make a video about effective altruism, win a prize.'),
+]
+
+# Words on each club event's own page (keyed by poster name). An event without an entry here has no page of its own: its box
+# points at its week on the events page (23 Dec 2026: most events have no details yet).
 COPY = {
- 'e1-o-week': dict(
+ 'o1-o-week': dict(
    hook="Free food, a quick vote, and a chat if you've got time. Look for the lightbulb.",
    steps=[("Grab some food", "It's free. You don't have to sign up to eat it."),
           ("Cast your vote", "Drop a token in the cup for the problem you'd fix first: global health, animals, AI or something else. We count them every evening."),
@@ -84,42 +95,7 @@ COPY = {
    good=["Sign up at the stall: 100% of the money we get from sign-ups goes to effective charities.",
          "Drop by for a minute or stay for half an hour.",
          "No EA knowledge needed. Most people haven't heard of it."]),
- 'e2-welcome-night': dict(
-   hook="Pizza, new faces, and icebreakers with stakes.",
-   steps=[("Grab a slice", "Pizza and drinks are on us. Come by yourself: everyone else is new too."),
-          ("Icebreakers with stakes", "Quick questions with no right answer and strong opinions on both sides. Pick a side and defend it."),
-          ("Meet the club", "Hear what's on this term, and what the EA Intro Program actually is."),
-          ("Hang around", "Stay as long as you like. Nobody gets quizzed.")],
-   good=[f'Free for members. <a href="{RUBRIC}">Joining</a> takes a minute.',
-         "No EA knowledge needed.",
-         "Bring a friend, or come and make one."]),
- 'e3-extinction-level-event': dict(
-   hook="How might the world end? And what could anyone actually do to stop it?",
-   steps=[("Grab a snack and a seat", "You'll join a small group, so it's a conversation, not a lecture."),
-          ("Take on a catastrophe", "Each group gets a different way things could go badly wrong. How likely is it? What would it look like?"),
-          ("Find the off switch", "Then the better question: who's working on stopping it, and what would help most?"),
-          ("Report back", "Every group shares its scariest thought and its most hopeful one.")],
-   good=["Snacks provided.",
-         "No reading needed beforehand.",
-         "You don't need to be an expert, or an optimist."]),
- 'e4-mid-term-night-out': dict(
-   hook="Midterms are rough. Come outside.",
-   steps=[("Meet on campus", "We head off together, so you won't walk in anywhere alone."),
-          ("Hop between a few spots", "A handful of places nearby for food and drinks. Where exactly is a surprise for now."),
-          ("Switch off", "No talks, no agenda. Just a break from study with good people.")],
-   good=["Non-drinkers very welcome.",
-         "Come for one stop or all of them.",
-         "Venues announced closer to the date."]),
- 'e5-guest-speaker-night': dict(
-   hook="Someone working on one of the world's biggest problems, in conversation with us. Bring awkward questions.",
-   steps=[("Settle in", "Grab a seat and a snack."),
-          ("The conversation", "We sit down with our guest and ask what their work is actually like, and why they chose it."),
-          ("Your turn", "Then it's over to the room. The more awkward the question, the better."),
-          ("Stick around", "Chat with the speaker afterwards.")],
-   good=["Speaker announced soon.",
-         "Free entry.",
-         "No background needed."]),
- 'e6-shrimp-social': dict(
+ 'w08-shrimp-social': dict(
    hook="Good people, great food, real shrimp. A relaxed get-together with the guests of honour.",
    steps=[("Meet the guests of honour", "Real, live shrimp. Say hello. They're very small and very busy."),
           ("Eat", "Food provided. (Not the shrimp.)"),
@@ -127,15 +103,7 @@ COPY = {
    good=["All are welcome.",
          "Food provided.",
          "No shrimp are harmed. That's the point."]),
- 'e7-end-of-term-send-off': dict(
-   hook="One last hurrah before exams.",
-   steps=[("Celebrate", "Food, music and everyone you've met this term."),
-          ("Look back", "What we did, who came, and what we learned along the way."),
-          ("Look ahead", "What's coming next term, and how to get more involved if you want to.")],
-   good=["Everyone welcome, even if this is your first event.",
-         "Food provided.",
-         "Then go and smash your exams."]),
- 'i1-inkweek': dict(
+ 'i2-inkweek': dict(
    hook="Blog every day for a week. Seven days, seven posts, any topic. Finish all seven and win a prize.",
    date="Mon 22 to Sun 28 Mar", time="Post by midnight each day", where="Online, plus our group chat",
    steps=[("Sign up and join the group chat", "Before the week starts we add you to the Inkweek group chat, where everyone shares their posts and cheers each other on."),
@@ -149,55 +117,6 @@ COPY = {
          "Don't want your blog featured on our site? Just tell us.",
          "No writing experience needed.",
          'Inspired by <a href="https://www.inkhaven.blog/">Inkhaven</a>, a month-long blogging residency in Berkeley.']),
- 't6-moral-dilemmas-in-real-life': dict(
-   hook="The trolley problem and friends, built for real. Come and pull the lever.",
-   steps=[("Pick a dilemma", "The trolley problem and a few other famous ones, built as models on our stall."),
-          ("Make the call", "Pull the lever, or don't. Then stick your answer on the board."),
-          ("See where campus landed", "Check how everyone else voted, and argue about it with us if you like.")],
-   good=["Free snacks.", "Takes a minute, or stay for ten.", "No one gets hurt. Promise."]),
- 't7-creative-writing-session': dict(
-   hook="Write a letter to someone very special... Who? You'll find out on the day.",
-   steps=[("Short on time? Write a postcard", "We'll also have a board of postcards at the stall. Write one, pin it up, and you're part of it."),
-          ("Sit down and write", "Sit down with us for 40 minutes and write a letter. Who it's to stays a secret until you arrive."),
-          ("Read aloud, then judge", "We spend an hour reading the letters out and picking our favourites together."),
-          ("Win something", "First place wins a book. Second and third win prizes too.")],
-   good=["Free snacks.", "No writing experience needed.", "Pens and paper provided."]),
- 't5-see-the-difference': dict(
-   hook="Try simple tasks without your sight. Then find out what sight costs.",
-   steps=[("Cover your eyes", "Put on a blindfold or vision-impairment goggles."),
-          ("Try something easy", "Sort lollies by colour. Pour a drink. It's harder than it sounds."),
-          ("Find out what it costs", "Some blindness can be fixed with a short operation. We'll show you how little that can cost.")],
-   good=["Free snacks.", "Takes about a minute.", "Someone will be right next to you the whole time."]),
- 't1-ballpark': dict(
-   hook="Three big questions. One sticker each. How close can you get?",
-   steps=[("Read the question", "Big questions about the world, like what it costs to save a life."),
-          ("Stick your dot", "Put a sticker where you think the answer is. No calculator, just your gut."),
-          ("See the spread", "Your dot joins everyone else's. Then we show you the real answer.")],
-   good=["Free snacks.", "No maths needed. Just a guess.", "Come back later to see how the board looks."]),
- 't2-charity-and-chill': dict(
-   hook="Free snacks. Good chat. No pressure.",
-   steps=[("Pull up a spot", "Somewhere comfy to sit outside. Midterms can wait ten minutes."),
-          ("Grab a snack", "Help yourself."),
-          ("Talk charities", "Which ones actually work? How could anyone tell? What would you fund with a million dollars?")],
-   good=["Free snacks.", "Stay as long as you like.", "Nobody's asking you for money."]),
- 't8-change-my-mind': dict(
-   hook="The sign says AI will kill us all. Pull up a chair and argue with us.",
-   steps=[("Read the sign", "One claim: AI will kill us all."),
-          ("Pull up a chair", "Two minutes. Argue for it or against it, your choice."),
-          ("Get the last word", "You always do. Snacks either way.")],
-   good=["Free snacks.", "You don't need to know anything about AI.", "Changing your mind is allowed too."]),
- 't3-what-5-dollars-buys': dict(
-   hook="The food is free. Every price tag shows what that money could do instead.",
-   steps=[("Pick a snack", "Everything on our menu is free."),
-          ("Read the price tag", "Each one shows what the same money does through an effective charity."),
-          ("Think about your next $5", "Then decide what it's for. No wrong answers.")],
-   good=["Free snacks.", "Takes about a minute.", "Nobody's asking you for money."]),
- 't4-how-will-we-die': dict(
-   hook="Six ways the world could end. Vote with a sticker.",
-   steps=[("Meet the contenders", "Asteroid, supervolcano, nuclear war, climate change, engineered pandemic, AI."),
-          ("Vote with a sticker", "Put yours on the one you think is most likely to get us this century."),
-          ("See the results", "Watch the board fill up through the day, then see how campus compares with researchers' estimates.")],
-   good=["Free snacks.", "Takes about a minute.", "Grim topic, cheerful stall."]),
 }
 
 KIND = {'ev': 'indoor event', 'tb': 'outdoor event', 'on': 'online challenge'}
@@ -211,7 +130,7 @@ CAR_NAV = '<button type="button" class="ev-car-btn prev" aria-label="Previous ev
 def week_items(wid, events):
     """Club events of the week, then its fellowship session (if any)."""
     week_no = 0 if wid == 'ow' else int(wid[1:])
-    out = [dict(x, href=f'event-{x["img"].split("-", 1)[1]}.html') for x in events]
+    out = [dict(x, href=f'event-{x["img"].split("-", 1)[1]}.html' if x['img'] in COPY else f'events.html#{wid}') for x in events]
     for s in SESSIONS:
         if s['week'] == week_no:
             out.append(dict(k='fe', n=s['n'], img=s['poster'], name=s['title'], alt=FELLOW_ALT[s['n']], card=None,
@@ -339,8 +258,8 @@ def _event_page(x, wid, label, dates, prev, nxt):
 
 
 def event_pages():
-    """{filename: (meta, body)} for every club event, linked before/next in term order."""
-    order = [(x, wid, label, dates) for wid, label, dates, events in WEEKS if events for x in week_items(wid, events) if x['k'] != 'fe']
+    """{filename: (meta, body)} for every club event with words in COPY, linked before/next in term order."""
+    order = [(x, wid, label, dates) for wid, label, dates, events in WEEKS if events for x in week_items(wid, events) if x['img'] in COPY]
     out = {}
     for i, (x, wid, label, dates) in enumerate(order):
         prev = order[i - 1][0] if i else None
@@ -353,13 +272,13 @@ def event_pages():
 # Each poster: (poster, centre x %, top in vw, width in vw, tilt, how it is put up, and for the ones phones show: centre x %, top in vw, width in vw).
 BOARD = [
     ('f5-long-view', 79.6, 13.6, 9.6, -7, 'pin'), ('f3-radical-empathy', 20.4, 14.2, 9.8, 6, 'pin'), ('f1-effectiveness-mindset', 60.4, 1.3, 9.4, 5, 'pin'),
-    ('f7-putting-it-into-practice', 61.2, 26, 9.6, -6, 'pin'), ('e8-intro-fellowship', 8, 13.4, 10.6, -4, 'pin', 20, 37, 32), ('f4-whats-the-deal-with-ai', 92, 14.8, 10.2, 5, 'pin', 80, 38, 31),
-    ('e6-shrimp-social', 18.2, 1.6, 10, 4, 'tape'), ('t3-what-5-dollars-buys', 38.6, 1.2, 10.2, 4, 'pin'), ('i1-inkweek', 81.6, 1.4, 10, 5, 'pin'),
-    ('t5-see-the-difference', 17.8, 26.6, 10, 7, 'tape'), ('t2-charity-and-chill', 39.6, 25.2, 10.6, 5, 'pin'), ('e4-mid-term-night-out', 82.2, 25.4, 11, -6, 'pin'),
-    ('t4-how-will-we-die', 7.4, 1.3, 10.8, -6, 'pin', 19, 4, 33), ('t1-ballpark', 28, 1.9, 11.2, -4, 'pin'), ('e2-welcome-night', 49.4, 1.5, 11.6, -3, 'tape', 50, 6, 32),
-    ('t6-moral-dilemmas-in-real-life', 70.2, 1.5, 11, -4, 'pin'), ('t8-change-my-mind', 92.2, 1.4, 11, -3, 'none', 80, 3.5, 31.5),
-    ('e3-extinction-level-event', 7.6, 25.6, 11, -5, 'pin', 19.5, 73, 32), ('e7-end-of-term-send-off', 28.4, 25, 11.4, -4, 'tape'), ('e5-guest-speaker-night', 71.6, 24.8, 11.4, 4, 'tape'),
-    ('t7-creative-writing-session', 92.4, 25.8, 10.8, 5, 'pin', 80.5, 74, 32), ('e1-o-week', 50.6, 25.3, 11.4, -2, 'pin', 50, 71, 33),
+    ('f6-doubts-and-next-steps', 61.2, 26, 9.6, -6, 'pin'), ('e8-intro-fellowship', 8, 13.4, 10.6, -4, 'pin', 20, 37, 32), ('f4-whats-the-deal-with-ai', 92, 14.8, 10.2, 5, 'pin'),
+    ('w08-shrimp-social', 18.2, 1.6, 10, 4, 'tape'), ('f2-differences-in-impact', 38.6, 1.2, 10.2, 4, 'pin'), ('i2-inkweek', 81.6, 1.4, 10, 5, 'pin'),
+    ('t0-tabling', 17.8, 26.6, 10, 7, 'tape'), ('w03-dear-mp', 39.6, 25.2, 10.6, 5, 'pin', 80, 38, 31), ('v1-ea-video-competition', 82.2, 25.4, 11, -6, 'pin'),
+    ('w09-global-health-panel', 7.4, 1.3, 10.8, -6, 'pin', 19, 4, 33), ('w04-ai-tabletop-game', 28, 1.9, 11.2, -4, 'pin'), ('w01-launch-talk', 49.4, 1.5, 11.6, -3, 'tape', 50, 6, 32),
+    ('w05-trivia-night', 70.2, 1.5, 11, -4, 'pin'), ('w07-ai-debate', 92.2, 1.4, 11, -3, 'none', 80, 3.5, 31.5),
+    ('w06-roti-workshop', 7.6, 25.6, 11, -5, 'pin', 19.5, 73, 32), ('w02-is-ai-safe', 28.4, 25, 11.4, -4, 'tape'), ('c1-ai-safety-course', 71.6, 24.8, 11.4, 4, 'tape'),
+    ('w10-blood-donation', 92.4, 25.8, 10.8, 5, 'pin', 80.5, 74, 32), ('o1-o-week', 50.6, 25.3, 11.4, -2, 'pin', 50, 71, 33),
 ]
 
 
@@ -382,8 +301,18 @@ def board():
     return '<ul class="board-posters" aria-label="Posters for this term\u2019s events">' + ''.join(out) + '</ul>'
 
 
+def also():
+    """What isn't tied to one week: tabling and the video competition (ALSO)."""
+    return ''.join(f'''
+      <article class="also-item">
+        <img src="assets/events/{img}.webp" width="800" height="400" loading="lazy" decoding="async" alt="{E(alt)}">
+        <h3>{E(head)}</h3>
+        <p>{text}</p>
+      </article>''' for img, head, text, alt in ALSO)
+
+
 def fill(events_src, index_src):
     """Put the generated parts into the events and home page sources (at their <!--build:...--> markers)."""
-    events_src = events_src.replace('<!--build:strip-->', strip()).replace('<!--build:weeks-->', timeline()).replace('<!--build:board-->', board())
+    events_src = events_src.replace('<!--build:strip-->', strip()).replace('<!--build:weeks-->', timeline()).replace('<!--build:board-->', board()).replace('<!--build:also-->', also())
     index_src = index_src.replace('<!--build:home-events-->', home_carousel())
     return events_src, index_src

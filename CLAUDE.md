@@ -15,8 +15,9 @@ user asks; otherwise work on a branch and show them first.
 | `src/page.py` | `render(meta, body)`; the metadata keys are documented at the top. Also the font sets (`FONTS`) and navbar items (`NAV`). |
 | `src/pages/*.html` | Hand-written pages: a `<!--meta ... -->` block, then the `<main>` content. index, what-is-ea, events, team, code-of-conduct, 404 (shown by Cloudflare for any address that doesn't exist; its links are made absolute). |
 | `src/events.py` | Term 1 2027 events table (`WEEKS`) and event-page copy (`COPY`). Builds the events timeline + week strip (`<!--build:strip-->`, `<!--build:weeks-->` in `src/pages/events.html`), the home carousel (`<!--build:home-events-->` in `src/pages/index.html`) and every `event-*.html`. |
+| `src/events.py`, continued | An event has its own page only if it has words in `COPY`. `ALSO` = the "Also coming up" section (tabling, video competition). Don't name speakers or partner clubs until the club says they are confirmed. |
 | `src/sponsors.py` | The sponsor list: builds the "Supported by" block on the home page (EAA and CEA big on top, the rest small). Logos in `assets/sponsors/` are the groups' own files, with no boxes round them; dark mode is explained in the file. |
-| `src/syllabus.py` | EA Intro Program content: 7 sessions, dates, time. Asserts the user's rules (≤4 compulsory links, ≤8 links, ≤60 min compulsory, 1–2 videos a week). |
+| `src/syllabus.py` | EA Intro Program content: 6 sessions, dates, time. Asserts the user's rules (≤4 compulsory links, ≤8 links, ≤60 min compulsory, 1–2 videos a week). |
 | `src/fellowship.py` | Builds `fellowship.html` and `fellowship-session-N.html` from the syllabus. Fellowship boxes on the events page/home come from the syllabus too (by `week`). `build.py` HOLD keeps `fellowship.html` at its committed (live, older) version until released: empty HOLD and rebuild. |
 | `assets/site.css` | All styles. Colour tokens at the top; later sections override earlier ones (appended over time), so search for every rule on a selector before changing it. |
 | `assets/site.js` | All behaviour, one commented block per feature (menu, theme, hero bulb dots, What-is-EA interactives, carousels, team pop-ups...). |
@@ -52,7 +53,7 @@ user asks; otherwise work on a branch and show them first.
 
 - Australian English. Friendly, plain, short. No em-dash-heavy marketing voice.
 - The site presents a **general** EA club: AI safety is one cause among several, never the club's identity. Don't name specific AI-safety programs (BlueDot, Kairos, Pathfinder) in how the club describes itself.
-- The fellowship is "EA Intro Program", Tuesdays 5–6:30pm, 7 sessions in two parts (Weeks 1–5, then 7–8).
+- The fellowship is "EA Intro Program", Tuesdays 5–6:30pm, 6 sessions in two parts (Weeks 3–5, then 7–9).
 - "Creative Writing Session", never "contest".
 - Logo/lightbulb: always CEA's standard EA lightbulb (the `#bulb` symbol in `src/layout.html`); never a redrawn one.
 - No member personal data, credentials or API keys in this repo (it is public).
