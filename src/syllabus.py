@@ -11,9 +11,9 @@
 # compulsory material per week, 1-2 YouTube videos per week, every item has its own image.
 # Images live in assets/fellowship/ (960x540 webp).
 
-# Session dates (Tuesdays, see the vault note on event times) and time; used by fellowship.py and events.py
-DATES = {1: 'Tue 2 Mar', 2: 'Tue 9 Mar', 3: 'Tue 16 Mar', 4: 'Tue 30 Mar', 5: 'Tue 6 Apr', 6: 'Tue 13 Apr'}
-TIME = '5 to 6:30pm'
+# Session day and time are TBD (23 Dec 2026). When decided, put the dates and time here; used by fellowship.py and events.py
+DATES = {1: 'Week 3', 2: 'Week 4', 3: 'Week 5', 4: 'Week 7', 5: 'Week 8', 6: 'Week 9'}
+TIME = 'day and time TBD'
 
 FORUM = 'https://forum.effectivealtruism.org/posts/'
 

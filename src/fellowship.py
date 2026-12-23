@@ -87,7 +87,7 @@ def counts(s):
     if v: parts.append(f'{v} video' + ('s' if v > 1 else ''))
     return ' and '.join(parts)
 
-# Tuesdays 5 to 6:30pm (was 6 to 7:30pm until 10 Dec 2026). T1 2027 Week 1 starts Mon 15 Feb (UNSW/AGSM key dates).
+# Day and time TBD (23 Dec 2026). T1 2027 Week 1 starts Mon 15 Feb (UNSW/AGSM key dates).
 N = len(SESSIONS)
 NWORD = {6: 'six', 7: 'seven', 8: 'eight'}[N]
 # 14 Dec: part headings on the program page (plain text, no pill)
@@ -212,7 +212,7 @@ HOW = [
     ('1f465', 'Small groups', 'You’ll meet the same small group each week, with a student facilitator.'),
     ('1f4d6', 'Under an hour of prep', 'Each week has up to four readings and videos (an hour at most), plus one short activity to bring. Extras are optional.'),
     ('1f4ac', 'One discussion a week', 'It’s a conversation, not a lecture. Nobody expects you to know the answers.'),
-    ('1f4c5', 'Tuesdays, 5 to 6:30pm', 'Part 1 runs in Weeks 3 to 5 of Term 1. After the Week 6 break, Part 2 is Weeks 7 to 9.'),
+    ('1f4c5', 'Day and time TBD', 'Part 1 runs in Weeks 3 to 5 of Term 1. After the Week 6 break, Part 2 is Weeks 7 to 9.'),
     ('1f381', 'A certificate and a free book', 'Come to 5 of the 6 sessions and they’re yours.'),
 ]
 APPROACH = [   # 14 Dec 2026: four, expanded (user); 'Keep exploring' dropped (it's the last section's name)
