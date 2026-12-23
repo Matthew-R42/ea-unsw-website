@@ -235,12 +235,16 @@ def fellowship_page():
                 pre_main='\n\n\n<!-- Icons in assets/fellowship/i-*.svg: Twemoji by Twitter, Inc and other contributors, CC BY 4.0 (https://github.com/jdecked/twemoji). Session images: EA UNSW posters. -->\n')
     out = []
     # 17 Dec: the seven session covers fanned out like books
+    # 23 Dec (user's mock-up): title on the left in three lines, the glowing bulb on the right, no line of text under the title
     fan = ''.join(f'<li style="--i:{i - 3};--a:{abs(i - 3)}"><img src="assets/events/a4/{x["poster"]}.webp"{poster_set(x["poster"], "(max-width: 800px) 34vw, min(19vw, 270px)")} width="840" height="1188" alt="{E(x["title"])}"></li>' for i, x in enumerate(SESSIONS))
     out.append(f'''<section class="ti ti-books">
-  <h1>The Intro Program.</h1>
-  <div class="actions">
-    <a class="btn btn-sun form-link" href="{SIGNUP}" target="_blank" rel="noopener">Sign up</a>
-    <a class="ti-link" href="#syllabus">See the syllabus</a>
+  <div class="wrap ti-intro">
+    <h1><span>Intro to</span> <span>Effective</span> <span>Altruism</span></h1>
+    <div class="ti-bulb" aria-hidden="true"><img src="assets/bulb-colour.svg" width="153" height="240" alt=""></div>
+    <div class="actions">
+      <a class="btn btn-sun form-link" href="{SIGNUP}" target="_blank" rel="noopener">Sign up</a>
+      <a class="ti-link" href="#syllabus">See the syllabus</a>
+    </div>
   </div>
   <ul class="fan">{fan}</ul>
 </section>''')

@@ -31,13 +31,13 @@ def on(img, name, alt, card=None, when='Details TBD'):
 
 # Poster alt text for each fellowship session's landscape poster (assets/events/fN-*.webp)
 FELLOW_ALT = {
-    1: "Poster: The Intro Program, part 1, book 1 of 7: The effectiveness mindset. Why does how you help matter so much? Week 1, Term 1 2027. Free book if you finish.",
-    2: "Poster: The Intro Program, part 1, book 2 of 7: Differences in impact. How much better is the best option? Week 2, Term 1 2027. Free book if you finish.",
-    3: "Poster: The Intro Program, part 1, book 3 of 7: Radical empathy. Who counts? Week 3, Term 1 2027. Free book if you finish.",
-    4: "Poster: The Intro Program, part 1, book 4 of 7: What’s the deal with AI? Could our most powerful technology be our most dangerous? Week 4, Term 1 2027. Free book if you finish.",
-    5: "Poster: The Intro Program, part 1, book 5 of 7: The long view. What do we owe people who don't exist yet? Week 5, Term 1 2027. Free book if you finish.",
-    6: "Poster: The Intro Program, part 2, book 6 of 7: What might we be missing? What if we're wrong? Week 7, Term 1 2027. Free book if you finish.",
-    7: "Poster: The Intro Program, part 2, book 7 of 7: Putting it into practice. What will you do with your 80,000 hours? Week 8, Term 1 2027. Free book if you finish.",
+    1: "Poster: The Intro Program, part 1, session 1 of 7: The effectiveness mindset. Why does how you help matter so much? Week 1, Term 1 2027.",
+    2: "Poster: The Intro Program, part 1, session 2 of 7: Differences in impact. How much better is the best option? Week 2, Term 1 2027.",
+    3: "Poster: The Intro Program, part 1, session 3 of 7: Radical empathy. Who counts? Week 3, Term 1 2027.",
+    4: "Poster: The Intro Program, part 1, session 4 of 7: What’s the deal with AI? Could our most powerful technology be our most dangerous? Week 4, Term 1 2027.",
+    5: "Poster: The Intro Program, part 1, session 5 of 7: The long view. What do we owe people who don't exist yet? Week 5, Term 1 2027.",
+    6: "Poster: The Intro Program, part 2, session 6 of 7: What might we be missing? What if we're wrong? Week 7, Term 1 2027.",
+    7: "Poster: The Intro Program, part 2, session 7 of 7: Putting it into practice. What will you do with your 80,000 hours? Week 8, Term 1 2027.",
 }
 
 # (id, label, dates, [club events in display order]); events=None marks a flex week with no events.
