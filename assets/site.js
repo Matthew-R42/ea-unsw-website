@@ -120,8 +120,17 @@
     function inBulb(x, y) { for (var k = shapes.length - 1; k >= 0; k--) { if (probe.isPointInPath(shapes[k], x, y)) return k + 1; } return 0; }
     /* the heart filament: all of shape 3, plus the right half of the heart inside shape 4 */
     function isHeart(k, x, y) { return k === 3 || (k === 4 && x > 6.3 && y > 6.3 && y < 16.8 && x < (y > 11 ? 12.05 - (y - 11) * 0.55 : 12.1)); }
-    /* 24 Dec: no colour fade here (user): the line switches from blue straight to yellow where it becomes the heart, at x = 6.3.
-       The navbar logo and tab icon keep their fade */
+    /* how yellow a dot is, 0 to 1. The blue line runs along the bottom of the bulb and becomes the heart at x = 6.3. The colour changes
+       over a very short stretch there, SHARP units long, about three dots (24 Dec, user: much sharper than the old 4.7, but not instant).
+       The line is level at that point, so going by x cuts straight across it. The navbar logo and tab icon have their own, longer fade */
+    var SHARP = 0.8;
+    function warmth(k, x, y) {
+      if (k === 4 && y > 14.5 && y < 16.8 && Math.abs(x - 6.3) < SHARP / 2) return (x - 6.3) / SHARP + 0.5;
+      return isHeart(k, x, y) ? 1 : 0;
+    }
+    function blend(a, b, t) {
+      return '#' + [1, 3, 5].map(function (i) { var u = parseInt(a.substr(i, 2), 16), v = parseInt(b.substr(i, 2), 16); return ('0' + Math.round(u + (v - u) * t).toString(16)).slice(-2); }).join('');
+    }
     /* 8 Dec: the bulb's lines drawn 80% as thick: keep only points at least a tenth of the line width (1.68) inside the shape, i.e. the middle 80% of each line */
     var CORE = 0.168, RING = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7071, .7071], [-.7071, .7071], [.7071, -.7071], [-.7071, -.7071]];
     function core(x, y) { for (var i = 0; i < RING.length; i++) { if (!inBulb(x + RING[i][0] * CORE, y + RING[i][1] * CORE)) return false; } return true; }
@@ -149,7 +158,7 @@
       var g = Math.sqrt(AREA / n), out = [];
       for (var y = g / 2; y < 24; y += g) for (var x = g / 2; x < 15.3; x += g) {
         var jx = x + (Math.random() - 0.5) * g * 0.6, jy = y + (Math.random() - 0.5) * g * 0.6, k = inBulb(jx, jy);
-        if (k && core(jx, jy)) out.push({ x: jx, y: jy, heart: isHeart(k, jx, jy), shade: shadeAt(k, jx, jy) });
+        if (k && core(jx, jy)) out.push({ x: jx, y: jy, heart: isHeart(k, jx, jy), warm: Math.round(warmth(k, jx, jy) * 10) / 10, shade: shadeAt(k, jx, jy) });
       }
       return out;
     }
@@ -253,7 +262,7 @@
       made.forEach(function (m) {
         parts.push({
           tx: ox + m.pt.x * scale, ty: oy + m.pt.y * scale,
-          heart: m.pt.heart, col: shadeCol(m.pt.heart ? '#ffda1f' : '#1fa3bd', m.pt.shade), colL: m.pt.heart ? '#c76a00' : '#075a6a', r: m.r, seed: m.seed, delay: m.delay
+          heart: m.pt.heart, col: shadeCol(blend('#1fa3bd', '#ffda1f', m.pt.warm), m.pt.shade), colL: blend('#075a6a', '#c76a00', m.pt.warm), r: m.r, seed: m.seed, delay: m.delay
         });
       });
       made.free.forEach(function (f) { parts.push({ free: true, fx: f.fx, fy: f.fy, r: f.r, a: f.a, seed: f.seed }); });
