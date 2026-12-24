@@ -414,7 +414,7 @@ p, li, dd { text-wrap: pretty; }
 
 .path span.w { font-size: 15.5px; }
 
-.brand-text b { font-size: 13px; line-height: 1.3; letter-spacing: .06em; }
+.brand-text b { font: 600 13px/1.3 var(--mono); letter-spacing: .06em; }   /* 24 Dec 2026: UNSW in Figtree (user's pick) */
 
 .lens-t { font-size: 17px; }
 
@@ -1142,9 +1142,15 @@ a.ev-box:hover, a.ev-box:focus-visible { transform: translateY(-2px); box-shadow
 }
 /* O-Week's heading never gets the highlighter */
 
-/* 18 Nov: navbar logo is always the EA blue-green bulb with a yellow "UNSW", on every background */
+/* 24 Dec 2026: navbar logo = the EA bulb in blue with a yellow heart (as on the browser tab icon) and a yellow "UNSW", on every background.
+   --heart = the heart's yellow; it is drawn over the bulb in src/layout.html */
+header.site-head { --heart: #ffda1f; }
+:root:not([data-theme="dark"]) header.site-head.light { --heart: #eeb200; }
+.brand .bulb .heart { fill: var(--heart); transition: fill .25s ease; }
+.brand .bulb .hs { stop-color: var(--heart); transition: stop-color .25s ease; }
+.brand .bulb .hs-dim { stop-color: color-mix(in srgb, var(--heart) 77%, #000); }
 header.site-head .brand .bulb, header.site-head.light .brand .bulb, :root[data-theme="dark"] header.site-head .brand .bulb { color: #0c869b; }
-header.site-head:not(.light) .brand .bulb, :root[data-theme="dark"] header.site-head.light .brand .bulb { color: #2aa9bd; }
+header.site-head:not(.light) .brand .bulb, :root[data-theme="dark"] header.site-head.light .brand .bulb { color: #33ccda; }
 header.site-head .brand-text b, header.site-head.light .brand-text b, :root[data-theme="dark"] header.site-head .brand-text b { color: #ffda1f; }
 /* 19 Nov: in light mode the navbar is pale, so the yellow "UNSW" is a deeper golden yellow to stay readable */
 :root:not([data-theme="dark"]) header.site-head.light .brand-text b { color: #d9a300; }
@@ -1199,10 +1205,11 @@ header.site-head .brand .bulb { transform: translateY(-2px); }
 header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb {
   transform: translateY(-5px) !important;
   color: #ffd21f !important;
+  --heart: #ffd21f;
   filter: drop-shadow(0 0 5px rgba(255, 190, 0, .95)) drop-shadow(0 0 14px rgba(255, 190, 0, .6));
 }
 @media (prefers-reduced-motion: reduce) {
-  header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb { transition: none; }
+  header.site-head .brand:hover .bulb, header.site-head .brand:focus-visible .bulb, .brand .bulb .heart, .brand .bulb .hs { transition: none; }
 }
 
 /* 19 Nov: "Come to our events" and the event list are one section */
