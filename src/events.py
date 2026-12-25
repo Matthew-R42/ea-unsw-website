@@ -77,8 +77,8 @@ WEEKS = [
 
 # "Also coming up", under the week-by-week list on the events page: (poster, heading, text, alt text)
 ALSO = [
-    ('t0-tabling', 'Find us on campus', 'We&rsquo;ll also have a table on campus in <b>Weeks 1, 3, 5, 7 and 9</b>. Grab a free cold drink, ask us anything, or just have a chat. Days, times and places announced soon.',
-     'Poster: Cold drinks. Warm people. Find our table on campus in Weeks 1, 3, 5, 7 and 9. Grab a drink, have a chat. Look for the lightbulb.'),
+    ('t0-tabling', 'Find us on campus', 'We&rsquo;ll also have a table on campus <b>every Tuesday of term except Week 6</b>. Grab a free cold drink, ask us anything, or just have a chat. Times and places announced soon.',
+     'Poster: Cold drinks. Warm people. Find our table on campus every Tuesday, except in Week 6. Grab a drink, have a chat. Look for the lightbulb.'),
     ('v1-ea-video-competition', 'The EA Video Competition', 'Film a video about effective altruism and post it. We&rsquo;ll pick the best one, and it wins a prize. Dates and rules announced soon.',
      'Poster: I did some good (gone right). Make a video about effective altruism, win a prize.'),
 ]
